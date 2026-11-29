@@ -1,0 +1,77 @@
+<section class="fraction-lab" aria-label="Fraction number line lab">
+  <header>
+    <span class="eyebrow">Visual Lab · Lesson 21</span>
+    <h3>Build a fraction number line</h3>
+    <p>{{ phase }}</p>
+  </header>
+
+  <section class="model" aria-label="Build and count">
+    <figure>
+      <figcaption><strong>One whole</strong> <span>{{ parts }} equal spaces</span></figcaption>
+      <div class="segment-strip" [style.--parts]="parts" aria-hidden="true">
+        @for (n of marks.slice(1); track n) {
+          <span [class.used]="n <= hops">1/{{ parts }}</span>
+        }
+      </div>
+      <div class="numberline" aria-hidden="true">
+        <svg viewBox="0 0 100 47" preserveAspectRatio="none" focusable="false">
+          <line x1="0" y1="36" x2="100" y2="36" class="baseline"/>
+          @for (n of marks; track n) {
+            @if (n > 0 && n <= hops) { <path [attr.d]="arc(n)" class="hop-arc"/> }
+            <line [attr.x1]="x(n)" y1="32" [attr.x2]="x(n)" y2="40" class="tick"/>
+          }
+        </svg>
+        <div class="point" [style.inset-inline-start.%]="x(hops)"></div>
+        @for (n of marks; track n) {
+          <span class="tick-label" [class.landed]="n === hops" [style.inset-inline-start.%]="x(n)">{{ label(n) }}</span>
+        }
+      </div>
+      <div class="readout" role="status" aria-live="polite">
+        <strong aria-hidden="true">{{ hops }} {{ hops === 1 ? 'hop' : 'hops' }} of 1/{{ parts }} = {{ landingLabel }}</strong>
+        @if (atEnd) { <span aria-hidden="true">{{ parts }}/{{ parts }} = 1 whole.</span> }
+        <span class="sr-only">{{ positionSummary }}</span>
+      </div>
+    </figure>
+
+    <fieldset class="part-picker">
+      <legend>Split the whole into:</legend>
+      <div class="choices">
+        @for (n of partCounts; track n) {
+          <button type="button" [attr.aria-label]="n + ' equal spaces'" [attr.aria-pressed]="parts === n" (click)="chooseParts(n)">{{ n }}</button>
+        }
+      </div>
+    </fieldset>
+
+    <div class="choices hop-controls" aria-label="Hop controls">
+      <button type="button" (click)="hop(-1)" [disabled]="hops === 0">Hop back</button>
+      <button type="button" class="primary" (click)="hop(1)" [disabled]="atEnd">Hop forward</button>
+      <button type="button" (click)="resetHops()" [disabled]="hops === 0">Start at zero</button>
+    </div>
+    <p class="hint">Count the spaces you cross, not the tick marks. Zero is your starting point.</p>
+  </section>
+
+  <section class="prediction" aria-label="Practice predicting a landing point">
+    <h4>Predict the landing</h4>
+    <p>Start at zero. Take {{ target }} {{ target === 1 ? 'hop' : 'hops' }} of 1/{{ parts }}. Where will you land?</p>
+    <div class="choices" aria-label="Choose your prediction">
+      @for (n of choices; track n) {
+        <button type="button" [attr.aria-pressed]="guess === n" (click)="selectGuess(n)">{{ label(n) }}</button>
+      }
+      <button type="button" class="primary" [disabled]="guess === null" (click)="check()">Check</button>
+    </div>
+    @if (checked) {
+      @if (guess === target) {
+        <div class="success">
+          <p role="status">You got it! {{ target }} {{ target === 1 ? 'hop lands' : 'hops land' }} at {{ label(target) }}{{ target === parts ? ', one whole' : '' }}.</p>
+          <div class="choices">
+            <button type="button" (click)="showAnswer()">Show it on the line</button>
+            <button type="button" (click)="newPrediction()">Try another</button>
+          </div>
+        </div>
+      } @else {
+        <p class="hint" role="status">Try again. Begin at 0 and count {{ target }} equal {{ target === 1 ? 'space' : 'spaces' }} to the right.</p>
+      }
+    }
+    <small>Practice built for this lab, not workbook answers.</small>
+  </section>
+</section>

@@ -1,0 +1,64 @@
+<section class="story" role="tabpanel" id="fraction-story-panel" aria-labelledby="fraction-story-tab">
+  <header class="story-head">
+    <div>
+      <p class="chapter">Math Stories · Lesson 21</p>
+      <h2>Moss and the Lily Pad Leap</h2>
+    </div>
+    <p class="mission">Can Moss reach the flag at <strong>5/6</strong>?</p>
+  </header>
+
+  <figure>
+    <svg viewBox="0 0 540 266" class="pond" aria-hidden="true" focusable="false">
+      <rect width="540" height="266" fill="#f0fbff"/>
+      <circle cx="444" cy="46" r="26" fill="#ffe58f"/>
+      <path d="M31 49q8-11 18-5 5-16 21-13 14 2 17 13 14-2 19 8H28zM298 36q8-8 16-4 5-13 17-10 10 1 14 11 13-2 16 6h-64z" fill="#fff"/>
+      <path d="M0 110Q83 68 161 111T326 105T540 103V189H0Z" fill="#dbf4d0"/>
+      <path d="M0 132q80-23 165-5t178-1t197 1v65H0z" fill="#a2dce9"/>
+      <path d="M14 148q17-4 33 0m102-10q17-4 35 0m147 4q13-3 31 1m112-3q20-4 39 1m-401 20q16-3 33 0m246 3q19-5 38 0" fill="none" stroke="#e1f8ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="m19 129-6-22m8 23 6-20m494 24 5-20m-3 21-11-17" stroke="#6bb17a" stroke-width="4" stroke-linecap="round"/>
+      <rect y="184" width="540" height="82" fill="#fff9e8"/>
+      <path d="M60 190H480" stroke="#244c62" stroke-width="4" stroke-linecap="round"/>
+      @for(n of pads;track n){
+        <g [attr.transform]="'translate('+x(n)+' 169)'">
+          <path d="M21 0L3 0l12-8C6-14-17-11-23-2s8 15 24 13c9-1 17-5 20-11z" [attr.fill]="n<=landed?'#71cd8e':'#c1e7ae'" stroke="#346f53" stroke-width="1.7"/>
+          <path d="M0 12v18" stroke="#244c62" stroke-width="2.8"/>
+          <text class="number" x="0" y="53" text-anchor="middle">{{n===0?'0':n===whole?'1':n+'/6'}}</text>
+        </g>
+        @if(n>0&&n<=landed){
+          <path class="trail" [attr.d]="arc(n)" fill="none" stroke="#6d4fb5" stroke-width="3.3" stroke-dasharray="5 4" stroke-linecap="round"/>
+        }
+      }
+      <g [attr.transform]="'translate('+x(goal)+' 111)'">
+        <path d="M19 41V0" stroke="#824e43" stroke-width="3" stroke-linecap="round"/>
+        <path d="M19 1l22 7-22 7z" fill="#ff936d" stroke="#824e43" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g class="frog-anchor" [attr.transform]="'translate('+x(landed)+' 156)'">
+        <g class="frog-travel" [class.leaping]="moving">
+          <g class="frog-lift" [class.leaping]="moving" stroke="#23553e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="-14" cy="-1" rx="10" ry="5" fill="#64c580"/>
+            <ellipse cx="14" cy="-1" rx="10" ry="5" fill="#64c580"/>
+            <path d="M-18-13c0-7 5-14 10-14h16c6 0 11 7 11 14 0 9-9 14-19 14s-18-5-18-14z" fill="#87d994"/>
+            <path d="M-17-26c0-8 5-13 11-8 3-2 8-2 12 0 5-5 11 0 11 8 5 3 7 9 3 14-7 8-33 8-40 0-4-5-2-11 3-14z" fill="#9aeda0"/>
+            <circle cx="-10" cy="-25" r="4" fill="#fff9dc"/><circle cx="10" cy="-25" r="4" fill="#fff9dc"/>
+            <path d="M-10-25h.01m20 0h.01m-17 9q7 5 14 0" fill="none"/>
+            <path d="M-15-14h2m26 0h2" stroke="#e8818c" stroke-width="3"/>
+          </g>
+        </g>
+      </g>
+      @if(atGoal){
+        <path class="finish-spark" d="m359 100 6-6m-17 24-8-1m82-30 4-8m17 22 8-3" stroke="#9a6a12" stroke-width="3" stroke-linecap="round" fill="none"/>
+      }
+      <path d="M60 236v5h420v-5" fill="none" stroke="#546b71" stroke-width="1.5"/>
+      <text class="whole-label" x="270" y="258" text-anchor="middle">1 whole · 6 equal spaces</text>
+    </svg>
+    <figcaption>
+      <span class="equation"><strong>{{landed}}</strong> {{landed===1?'hop':'hops'}} of <strong>1/6</strong><span class="math-result"> = {{landed===0?'0':landed+'/6'}}</span></span>
+      <p aria-live="polite">{{readout}}</p>
+    </figcaption>
+  </figure>
+  <div class="story-controls">
+    <button type="button" class="play" (click)="playPause()">{{playing?'Pause':atGoal?'Replay':'Play story'}}</button>
+    <button type="button" (click)="step()" [disabled]="playing||moving||atGoal">Hop once</button>
+    <button type="button" class="reset" (click)="reset()" [disabled]="!landed&&!moving&&!playing">Start over</button>
+  </div>
+</section>

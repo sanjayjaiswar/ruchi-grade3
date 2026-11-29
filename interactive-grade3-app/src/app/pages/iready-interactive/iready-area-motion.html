@@ -1,0 +1,61 @@
+@if (data) {
+<section class="motion" aria-label="Animated area lesson">
+  <header>
+    <div class="motion-title"><h4>{{data.title}}</h4><span>Worktext p. {{page}}</span></div>
+    <p>{{data.story}}</p>
+  </header>
+  <div class="stage">
+    <figure>
+      <svg [class.counting]="scene===2" [attr.viewBox]="frame" role="img" [attr.aria-label]="'Area grid, ' + rows + ' rows and ' + cols + ' columns across. ' + caption">
+        @for(t of tiles;track $index) {
+          <svg:rect [attr.x]="8+t.col*38" [attr.y]="8+t.row*38" width="38" height="38" rx="2"
+            [attr.class]="'tile '+(t.part==='.'?'blank':scene===0?'neutral':t.part)"
+            [style.animation-delay.ms]="scene===2?t.row*65:0"></svg:rect>
+        }
+        @if(scene>0){
+          @for(p of parts;track p.id) {
+            <svg:rect class="outline" [attr.x]="8+p.left*38" [attr.y]="8+p.top*38" [attr.width]="p.width*38" [attr.height]="p.height*38" rx="2"></svg:rect>
+            <svg:text [attr.x]="8+(p.left+p.width/2)*38" [attr.y]="8+(p.top+p.height/2)*38" text-anchor="middle" dominant-baseline="central">{{p.id}}</svg:text>
+          }
+        }
+      </svg>
+      <figcaption>1 tile = 1 square {{data.unit === 'feet' ? 'foot' : data.unit === 'inches' ? 'inch' : 'meter'}}</figcaption>
+    </figure>
+    <div class="reasoning">
+      <p class="step-label">Step {{scene+1}} of 4 · {{scenes[scene]}}</p>
+      <p>{{caption}}</p>
+      @if(scene>=2) {
+        <ul aria-label="Area of each piece">
+          @for(p of parts;track p.id) {
+            <li><span [class]="'swatch '+p.id" aria-hidden="true"></span><strong>{{p.id}}:</strong> {{p.width}} × {{p.height}} = {{p.area}}</li>
+          }
+        </ul>
+      }
+      @if(scene===3) {
+        <p class="result">
+          @if(data.mode==='missing') { {{total}} − {{original[0].area}} = {{target}} square {{data.unit}} }
+          @else { @for (p of parts;track p.id;let first=$first) { @if(!first){ + } {{p.area}} } = {{total}} square {{data.unit}} }
+        </p>
+        @if(data.mode==='whole') { <p>Whole rectangle: {{cols}} × {{rows}} = {{total}} square {{data.unit}}.</p> }
+        @if(data.mode==='compare') { <p>First cut: @for(p of original;track p.id;let first=$first){ @if(!first){ + } {{p.area}} } = {{total}}.</p> }
+      }
+    </div>
+  </div>
+  <div class="controls" aria-label="Animation playback">
+    <button type="button" class="play" (click)="play()">{{playing ? 'Pause' : scene === 3 ? 'Replay' : 'Play'}}</button>
+    <button type="button" (click)="go(scene-1)" [disabled]="scene===0">Back</button>
+    <button type="button" (click)="go(scene+1)" [disabled]="scene===3">Next step</button>
+  </div>
+  <nav class="steps" aria-label="Jump to a math step">
+    @for(label of scenes;track label;let i=$index) { <button type="button" [attr.aria-pressed]="scene===i" (click)="go(i)">{{i+1}}. {{label}}</button> }
+  </nav>
+  <div class="predict">
+    <p><strong>Predict:</strong> {{data.prompt}}</p>
+    <div class="controls" aria-label="Choose an answer">
+      @for(option of data.options;track option) { <button type="button" [attr.aria-pressed]="guess===option" (click)="guess=option">{{option}}</button> }
+    </div>
+    <p role="status">@if(guess!==null){ {{guess===target ? 'You got it! Explain how the tiles prove it.' : 'Try again. '+data.wrong}} }</p>
+  </div>
+  <p class="bridge"><strong>Back to Worktext p. {{page}}:</strong> {{cue}} <span>Original example, not a workbook answer.</span></p>
+</section>
+}

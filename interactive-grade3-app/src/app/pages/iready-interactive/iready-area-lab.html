@@ -1,0 +1,99 @@
+@if (activity; as lessonActivity) {
+  <section class="area-lab has-area-motion compact-area-lab" role="tabpanel" aria-label="Area Lab">
+    <header class="area-compact-heading">
+      <h3>{{ example.title }}</h3>
+      <span class="eyebrow">Worktext p. {{ page }}</span>
+    </header>
+
+    <section class="card model-card">
+      <div class="models">
+        @for (model of example.models; track model[0]; let j = $index) {
+          @if (example.mode !== 'subtract' || j === 0) {
+            <figure>
+              <figcaption><strong>{{ model[0] }}</strong><span>{{ model[1] }} {{ example.unit }} across</span></figcaption>
+              @if (example.mode === 'side' && step === 0) {
+                <div class="mystery">Total: {{ model[1] * model[2] }} {{ example.squares }}<strong>How many rows?</strong></div>
+              } @else {
+                <div class="model-body">
+                  <div class="tiles" [style.--cols]="model[1]" role="img"
+                    [attr.aria-label]="model[0] + ': ' + model[2] + ' rows of ' + model[1] + ' unit squares' +
+                    (step === 0 && (example.mode === 'hidden' || !example.mode) ? '; some tiles are hidden' : '') +
+                    (example.mode === 'subtract' ? '; a flag covers ' + example.models[1][1] + ' by ' + example.models[1][2] + ' tiles' : '')">
+                    @for (tile of tiles.slice(0, model[1] * model[2]); track tile) {
+                      <i aria-hidden="true" [class.blank]="concealed(tile % model[1], (tile - tile % model[1]) / model[1])"
+                        [class.alt]="(tile - tile % model[1]) / model[1] % 2 === 1"
+                        [class.flag]="example.mode === 'subtract' && tile % model[1] >= 1 && tile % model[1] <= example.models[1][1] && tile >= 2 * model[1] && tile < (example.models[1][2] + 2) * model[1]"></i>
+                    }
+                  </div>
+                  <span>{{ model[2] }} {{ example.unit }}<br>down</span>
+                </div>
+              }
+              @if (example.mode === 'subtract') {
+                <p class="key"><span class="key-flag"></span> Flag <span class="key-wall"></span> Visible wall</p>
+              } @else if (step === 1) {
+                <p class="count"><strong>Row totals:</strong> {{ countBy(model[1], model[2]) }}</p>
+              } @else if (step === 2) {
+                <p class="equation">{{ model[1] }} × {{ model[2] }} = {{ model[1] * model[2] }} {{ example.squares }}</p>
+              }
+            </figure>
+          }
+        }
+      </div>
+      <nav class="choices steps" aria-label="Animation controls">
+        <button type="button" class="play" [attr.aria-pressed]="playing" (click)="play()">{{ playing ? 'Pause' : step === 2 ? 'Replay' : 'Play' }}</button>
+        @for (name of steps; track name; let i = $index) {
+          <button type="button" [attr.aria-pressed]="step === i" (click)="go(i)">{{ i + 1 }}. {{ name }}</button>
+        }
+      </nav>
+      <p class="ask"><strong>Predict:</strong> {{ example.prompt }}</p>
+      @if (step === 2) {
+        <p class="takeaway"><strong>What the picture shows:</strong> {{ example.insight }}</p>
+      }
+    </section>
+
+    @if (examples.length > 1) {
+      <nav class="choices" aria-label="Choose a worked example">
+        @for (item of examples; track item.title; let i = $index) {
+          <button type="button" [attr.aria-pressed]="exampleIndex === i" (click)="chooseExample(i)">{{ item.title }}</button>
+        }
+      </nav>
+    }
+    <details class="card">
+      <summary>How this connects to the selected activity</summary>
+      <p>{{ lessonActivity.focus }}</p>
+      @if (pageSupport) { <p><strong>On this page:</strong> {{ pageSupport.cue }}</p> }
+    </details>
+    <div class="apply">
+      <section class="card">
+        <h4>Build your own rectangle</h4>
+        <p>Change one side. Predict how many tiles a new row or column will add.</p>
+        <div class="sliders">
+          <label>Tiles across: <strong>{{ across }}</strong><input type="range" min="1" max="10" [(ngModel)]="across"></label>
+          <label>Tiles down: <strong>{{ down }}</strong><input type="range" min="1" max="10" [(ngModel)]="down"></label>
+        </div>
+        <div class="tiles builder-tiles" [style.--cols]="across" role="img" [attr.aria-label]="down + ' rows of ' + across + ' unit squares'">
+          @for (tile of tiles.slice(0, across * down); track tile) {
+            <i aria-hidden="true" [class.alt]="(tile - tile % across) / across % 2 === 1"></i>
+          }
+        </div>
+        <p class="equation">{{ across }} × {{ down }} = {{ across * down }} square units</p>
+        <p class="count">{{ down }} rows of {{ across }}. Row totals: {{ countBy(across, down) }}</p>
+      </section>
+      <section class="card practice">
+        <span class="eyebrow">Extra practice · Not from the workbook</span>
+        <h4>Try without the answer</h4>
+        <p>{{ lessonActivity.practice[0] }}</p>
+        <form (ngSubmit)="check()">
+          <label>Your answer<input type="text" name="areaAnswer" inputmode="numeric" maxlength="4" [(ngModel)]="answer" (ngModelChange)="feedback = ''; correct = false"></label>
+          <button type="submit">Check answer</button>
+        </form>
+        <p class="feedback" [class.correct]="correct" role="status">{{ feedback }}</p>
+        <details><summary>Get a hint</summary><p>{{ lessonActivity.practice[2] }}</p></details>
+      </section>
+    </div>
+    <details class="teacher">
+      <summary>Teaching tip: listen for the units</summary>
+      <p>Ask the learner to point to a side, then to one tile. A side measures length. Area measures the space inside, counted in square units. If they add the side lengths, have them point to the tiles that addition leaves uncounted.</p>
+    </details>
+  </section>
+}

@@ -559,3 +559,41 @@
   .compact-lesson-command .compact-view-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compact-session-heading > div { align-items: flex-start; flex-direction: column; gap: 1px; }
 }
+
+/* Let the title yield space to the five teaching and reference views. */
+.compact-lesson-command.has-visual-lab {
+  grid-template-columns: minmax(0, 1fr) minmax(38rem, 1.65fr);
+}
+.compact-lesson-command .compact-view-tabs.with-area-lab {
+  grid-template-columns: minmax(0,1.1fr) minmax(0,.78fr) minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,.88fr);
+  align-items:stretch;
+}
+.compact-lesson-command .compact-view-tabs.with-area-lab button { padding-inline:4px !important; }
+.compact-lesson-command .compact-view-tabs.with-area-lab button strong {
+  white-space:nowrap;
+  font-size:clamp(12px, 1.12vw, 16px);
+}
+.compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(5) {
+  --view-color: #3294b6;
+  --view-soft: #e2f6ff;
+  --view-dark: #194b67;
+}
+@media (max-width: 1100px) {
+  .compact-lesson-command.has-visual-lab { grid-template-columns:minmax(0,1fr); }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button strong { font-size:14px; }
+}
+@media (max-width: 650px) {
+  .compact-lesson-command .compact-view-tabs.with-area-lab {
+    display:grid;
+    grid-template-columns: repeat(12,minmax(0,1fr));
+  }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(1) { grid-column:span 5; }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(2) { grid-column:span 2; }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(3) { grid-column:span 5; }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(n+4) { grid-column:span 6; }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button strong { font-size:clamp(11px,3.45vw,14px); }
+  .compact-lesson-command .compact-view-tabs.with-area-lab button:nth-child(2) small { display:none !important; }
+}
+@media (max-width: 360px) {
+  .compact-lesson-command .compact-view-tabs.with-area-lab button small { font-size:10px; }
+}

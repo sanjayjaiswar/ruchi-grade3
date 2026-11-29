@@ -22,6 +22,8 @@
       <button type="button" role="tab" (click)="returnToTry()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'try'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'try'">Try It</button>
       <button type="button" role="tab" (click)="selectSourceEdition('student')" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'student'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'student'">Worktext</button>
       <button type="button" role="tab" (click)="selectSourceEdition('teacher')" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'teacher'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'teacher'">Teacher Guide</button>
+      <button type="button" role="tab" (click)="openAreaLab()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'area-lab'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'area-lab'">{{ selectedLessonNumber === 15 ? 'Area Lab' : 'Visual Lab' }}</button>
+      <button type="button" role="tab" (click)="openMathStory()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'story'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'story'">Math Stories</button>
     </div>
   </nav>
 
@@ -381,7 +383,7 @@
 
     <section *ngIf="lessonFocus" class="learning-workspace focused">
       <section class="lesson-stage" aria-live="polite">
-        <div class="compact-lesson-command">
+        <div class="compact-lesson-command has-visual-lab">
           <div class="compact-lesson-identity">
             <header class="lesson-heading">
               <div>
@@ -394,11 +396,13 @@
 
           <ng-container *ngIf="lessonIsInteractive">
             <ng-container *ngIf="selectedSourceProblem as commandProblem">
-              <nav class="lesson-view-tabs compact-view-tabs" role="tablist" aria-label="Teaching and exact edition views">
+              <nav class="lesson-view-tabs compact-view-tabs with-area-lab with-math-story" role="tablist" aria-label="Teaching and exact edition views">
                 <button type="button" role="tab" (click)="openVisualTeaching()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'teaching'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'teaching'"><strong>Visual Teaching</strong><small>Solved model</small></button>
                 <button type="button" role="tab" (click)="returnToTry()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'try'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'try'"><strong>Try It</strong><small>Blank workspace</small></button>
                 <button type="button" role="tab" (click)="selectSourceEdition('student')" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'student'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'student'"><strong>Student Worktext</strong><small>Official {{ printedPagesLabel(commandProblem.printedPages) }}</small></button>
                 <button type="button" role="tab" (click)="selectSourceEdition('teacher')" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'teacher'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'teacher'"><strong>Teacher Guide</strong><small>Reader pp. {{ selectedTeacherGuideReaderPages }}</small></button>
+                <button type="button" role="tab" (click)="openAreaLab()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'area-lab'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'area-lab'"><strong>{{ selectedLessonNumber === 15 ? 'Area Lab' : 'Visual Lab' }}</strong><small>Build and explain</small></button>
+                <button type="button" role="tab" (click)="openMathStory()" [class.active]="!conceptReviewOpen && lessonWorkspaceView === 'story'" [attr.aria-selected]="!conceptReviewOpen && lessonWorkspaceView === 'story'"><strong>Math Stories</strong><small>Watch and learn</small></button>
               </nav>
             </ng-container>
           </ng-container>
@@ -432,7 +436,21 @@
               <section *ngIf="conceptReviewOpen && reviewFoundation as foundation" class="source-problem-stage concept-review-stage">
                 <app-foundation-player [sequence]="foundation"></app-foundation-player>
               </section>
-              <section class="source-problem-stage" [hidden]="conceptReviewOpen">
+              <section *ngIf="!conceptReviewOpen && lessonWorkspaceView === 'area-lab'" class="source-problem-stage visual-lab-stage lesson16-motion-stage">
+                <nav *ngIf="selectedProblemStudentPages.length > 1" class="edition-page-switcher lab-page-switcher" aria-label="Choose a worktext page for visual support">
+                  <button *ngFor="let page of selectedProblemStudentPages; let pageIndex = index" type="button"
+                    (click)="selectEditionPage(pageIndex)" [class.active]="pageIndex === selectedEditionPageIndex"
+                    [attr.aria-pressed]="pageIndex === selectedEditionPageIndex">Worktext p. {{ page }}</button>
+                </nav>
+                <app-iready-area-lab *ngIf="selectedLessonNumber === 15" [activityKey]="problem.key" [session]="selectedSessionNumber"
+                  [page]="selectedStudentEditionPage || problem.viewerPage - 12"></app-iready-area-lab>
+                <app-iready-visual-lab *ngIf="selectedLessonNumber !== 15" [lesson]="selectedLessonNumber" [session]="selectedSessionNumber"
+                  [heading]="problem.title" [activity]="problem.key" [page]="selectedStudentEditionPage || problem.viewerPage - 12" [sourceVisual]="problem.solvedVisual"></app-iready-visual-lab>
+              </section>
+              <section *ngIf="!conceptReviewOpen && lessonWorkspaceView === 'story'" class="source-problem-stage lesson16-motion-stage">
+                <app-iready-storybook [lesson]="selectedLessonNumber"></app-iready-storybook>
+              </section>
+              <section class="source-problem-stage" [hidden]="conceptReviewOpen || lessonWorkspaceView === 'area-lab' || lessonWorkspaceView === 'story'">
                 <header>
                   <div>
                     <span>{{ problem.label }} · Official {{ printedPagesLabel(problem.printedPages) }}</span>
@@ -455,7 +473,7 @@
                       <div *ngIf="lessonWorkspaceView === 'student' || lessonWorkspaceView === 'teacher'" class="activity-edition-controls">
                         <span class="edition-source-actions">
                           <a
-                            [href]="lessonWorkspaceView === 'student' ? selectedSourceProblemUrl : selectedTeacherGuideSourceUrl"
+                            [href]="lessonWorkspaceView === 'student' ? selectedStudentEditionUrl : selectedTeacherGuideSourceUrl"
                             target="_blank"
                             rel="noopener"
                             [attr.aria-label]="'Open ' + (lessonWorkspaceView === 'student' ? 'Official Student Worktext' : 'Official Teacher Guide') + ' online in a new tab'"
@@ -513,7 +531,7 @@
                           <a class="edition-page-zoom" [href]="supportTeacherImage(page)" target="_blank" rel="noopener" [attr.aria-label]="'Open Teacher Guide reader page ' + page + ' at full size'">
                             <img [src]="supportTeacherImage(page)" [alt]="'Official Teacher Guide Volume 1 reader page ' + page">
                           </a>
-                          <figcaption>Teacher Guide · reader p. {{ page }} · select image to zoom</figcaption>
+                          <figcaption>Teacher Guide · reader p. {{ page }} · matches Worktext p. {{ selectedStudentEditionPage }} · select image to zoom</figcaption>
                         </figure>
                       </div>
                     </ng-container>

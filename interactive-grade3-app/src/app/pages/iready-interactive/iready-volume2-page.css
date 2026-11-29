@@ -1470,3 +1470,12 @@ section > header p {
 @media (max-width: 900px) {
   .v2-lesson-view-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Lesson 21 only: a sixth peer tab, not a card inside Visual Lab. */
+:host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story{grid-template-columns:repeat(6,minmax(0,1fr))}
+:host .compact-lesson-command .compact-view-tabs.with-math-story button:nth-child(6){--view-color:#5b9b65;--view-soft:#e3f7dc;--view-dark:#224f3a}
+:host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story button strong{white-space:normal;text-align:center;overflow-wrap:normal}
+@media(max-width:650px){
+  :host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story button{grid-column:auto}
+}

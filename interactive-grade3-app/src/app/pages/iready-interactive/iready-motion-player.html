@@ -1,0 +1,43 @@
+@if (example; as model) {
+  <section class="motion" aria-label="Animated concept example">
+    <header>
+      <h3>{{ model.title }}</h3>
+      <span>Extra example · Worktext p. {{ page }}</span>
+    </header>
+    <figure>
+      <svg viewBox="0 0 480 224" aria-hidden="true" focusable="false">
+        @for (m of model.marks; track m.key) {
+          <svg:g class="mark" [attr.data-tone]="m.tone" [attr.transform]="m.rotate || null" [class.visible]="scene >= m.at && (m.until === undefined || scene <= m.until)">
+            @switch (m.kind) {
+              @case ('rect') { <svg:rect [attr.x]="m.x" [attr.y]="m.y" [attr.width]="m.w" [attr.height]="m.h" rx="4"></svg:rect> }
+              @case ('circle') { <svg:circle [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="m.r"></svg:circle> }
+              @case ('line') { <svg:line [attr.x1]="m.x" [attr.y1]="m.y" [attr.x2]="m.w" [attr.y2]="m.h"></svg:line> }
+              @case ('path') { <svg:path [attr.d]="m.d"></svg:path> }
+              @case ('text') { <svg:text [attr.x]="m.x" [attr.y]="m.y" text-anchor="middle">{{m.t}}</svg:text> }
+            }
+          </svg:g>
+        }
+      </svg>
+      <figcaption aria-live="polite">
+        <strong>{{ steps[scene] }} <span class="sr-only">({{scene+1}} of 4)</span></strong>
+        <span>{{ model.captions[scene] }}</span>
+        @if (scene > 0) {<b class="equation">{{ model.equations[scene-1] }}</b>}
+      </figcaption>
+    </figure>
+    <div class="controls" aria-label="Animation controls">
+      <button class="play" type="button" (click)="toggle()" [attr.aria-pressed]="playing">{{ playing ? 'Pause' : scene === 3 ? 'Replay' : 'Play' }}</button>
+      @for (step of steps; track step; let i=$index) {
+        <button type="button" [attr.aria-label]="'Step '+(i+1)+': '+step" [attr.aria-pressed]="scene===i" (click)="go(i)">{{ step }}</button>
+      }
+    </div>
+    <section class="predict" aria-label="Prediction">
+      <p><strong>Predict:</strong> {{ model.prompt }}</p>
+      <div class="guesses">
+        @for (option of options; track option) {
+          <button type="button" [attr.aria-pressed]="guess===option" (click)="pick(option)">{{ option }}</button>
+        }
+      </div>
+    </section>
+    @if (guess) {<p class="feedback" role="status">{{ guess===model.answer ? 'You got it! Step through the model to see why.' : 'Not quite. Use the steps to check your thinking, then try again.' }}</p>}
+  </section>
+}

@@ -1,3 +1,7 @@
+import { IReadyFractionLab } from './iready-fraction-lab';
+import { IReadyStorybook } from './iready-storybook';
+import { IReadyFractionStory } from './iready-fraction-story';
+import { IReadyVisualLab } from './iready-visual-lab';
 import { NgFor, NgIf } from '@angular/common';
 import { Component, OnDestroy, ViewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
@@ -27,12 +31,12 @@ import {
   v2UnitIdeas,
   v2ViewerPageForPrintedPage,
   v2ViewerPagesForLibrary,
-  v2VisualForActivity
+  v2VisualForActivity, v2VisualForSession
 } from './iready-volume2';
 
 @Component({
   selector: 'app-iready-volume2-page',
-  imports: [NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent],
+  imports: [IReadyVisualLab, IReadyStorybook, IReadyFractionLab, IReadyFractionStory, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent],
   templateUrl: './iready-volume2-page.html',
   styleUrls: ['./iready-volume2-page.css', './iready-consistent-presentation.css']
 })
@@ -58,7 +62,7 @@ export class IReadyVolume2Page implements OnDestroy {
   selectedPrintedPage = 475;
   selectedLibraryKey = IREADY_VOLUME_TWO_LIBRARY[0].key;
   selectedViewerPage = 1;
-  lessonView: 'teaching' | 'try' | 'student' | 'teacher' = 'teaching';
+  lessonView: 'teaching' | 'try' | 'student' | 'teacher' | 'lab' | 'story' = 'teaching';
   lessonFeedback = 'Page-specific visual teaching is open for this activity.';
   showLessonValidation = false;
   solutionRevealCount = 1;
@@ -143,6 +147,25 @@ export class IReadyVolume2Page implements OnDestroy {
     return v2HasExactActivityVisual(this.selectedActivity);
   }
 
+  get visualLabExactModel() {
+    if (!this.hasExactActivityVisual) return undefined;
+    return this.cachedLabModel(`${this.selectedActivity.key}-lab-exact`, () => v2VisualForActivity(this.selectedSession, this.selectedActivity, true));
+  }
+
+  get visualLabSessionModel() {
+    if (this.hasExactActivityVisual) return undefined;
+    return this.cachedLabModel(`lab-${this.selectedLessonNumber}-${this.selectedSessionNumber}`, () => v2VisualForSession(this.selectedSession, true));
+  }
+
+  private cachedLabModel(key: string, build: () => ReturnType<typeof v2VisualForActivity>) {
+    let model = this.visualCache.get(key);
+    if (!model) {
+      model = build();
+      this.visualCache.set(key, model);
+    }
+    return model;
+  }
+
   get selectedActivityVisual() {
     const solved = this.lessonView === 'teaching';
     const key = `${this.selectedActivity.key}-${solved ? 'solved' : 'blank'}`;
@@ -191,9 +214,9 @@ export class IReadyVolume2Page implements OnDestroy {
     this.selectedSessionNumber = sessionNumber;
     this.selectedActivityIndex = 0;
     this.selectedPrintedPage = v2PagesForSession(this.selectedSession)[0];
-    this.lessonView = 'teaching';
+    if (this.lessonView !== 'lab' && this.lessonView !== 'story') this.lessonView = 'teaching';
     this.showLessonValidation = false;
-    this.lessonFeedback = v2HasExactActivityVisual(this.selectedActivity)
+    this.lessonFeedback = this.lessonView === 'story' ? 'Math Stories is open.' : this.lessonView === 'lab' ? 'Visual Lab is open.' : v2HasExactActivityVisual(this.selectedActivity)
       ? 'Page-specific visual teaching is open for this activity.'
       : 'No page-specific visual has passed source review; no substitute is shown.';
     this.resetTeachingStage();
@@ -205,7 +228,7 @@ export class IReadyVolume2Page implements OnDestroy {
     this.selectedActivityIndex = activityIndex;
     this.selectedPrintedPage = activity.printedPage;
     this.showLessonValidation = false;
-    this.lessonFeedback = v2HasExactActivityVisual(activity)
+    this.lessonFeedback = this.lessonView === 'story' ? 'Math Stories is open.' : this.lessonView === 'lab' ? 'Visual Lab is open.' : v2HasExactActivityVisual(activity)
       ? `${this.lessonView === 'teaching' ? 'Solved' : 'Blank'} page-specific visual is open for Student Worktext p. ${activity.printedPage}.`
       : 'No page-specific visual has passed source review; no substitute is shown.';
     this.resetTeachingStage();
@@ -217,9 +240,14 @@ export class IReadyVolume2Page implements OnDestroy {
     if (activityIndex >= 0) this.selectedActivityIndex = activityIndex;
   }
 
-  selectLessonView(view: 'teaching' | 'try' | 'student' | 'teacher'): void {
+  selectLessonView(view: 'teaching' | 'try' | 'student' | 'teacher' | 'lab' | 'story'): void {
     this.lessonView = view;
     this.showLessonValidation = false;
+    if (view === 'story') {this.lessonFeedback = 'Math Stories is open.';return;}
+    if (view === 'lab') {
+      this.lessonFeedback = 'Visual Lab is open.';
+      return;
+    }
     if (view === 'student') {
       this.lessonFeedback = `Official Student Worktext p. ${this.selectedActivity.printedPage} is open.`;
       return;

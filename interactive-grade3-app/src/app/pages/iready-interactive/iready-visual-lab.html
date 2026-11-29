@@ -1,0 +1,54 @@
+@if (lab) {
+  <section class="area-lab has-area-motion" role="tabpanel" aria-label="Visual Lab">
+    @if (lesson === 16) {
+      <app-iready-area-motion [activity]="activity" [page]="page"></app-iready-area-motion>
+    } @else {
+      <app-iready-motion-player [lesson]="lesson" [session]="session" [page]="page" [activity]="activity"></app-iready-motion-player>
+    }
+    @if (sourceVisual) {
+      <details class="card">
+        <summary>Open the existing worked model for {{ lesson >= 20 ? 'this page' : 'this activity' }}</summary>
+        <app-problem-visual-workspace [spec]="sourceVisual" mode="solved" stageLabel="Activity worked model"></app-problem-visual-workspace>
+      </details>
+    } @else if (sessionVisual) {
+      <details class="card">
+        <summary>Open the session model (not this exact worktext page)</summary>
+        <app-problem-visual-workspace [spec]="sessionVisual" mode="solved" stageLabel="Session worked model"></app-problem-visual-workspace>
+      </details>
+    }
+    <details class="card">
+      <summary>Teaching guide: ask, show, explain</summary>
+      <nav class="choices" aria-label="Teaching steps">
+        <button type="button" [attr.aria-pressed]="step === 0" (click)="step = 0">1. Notice</button>
+        <button type="button" [attr.aria-pressed]="step === 1" (click)="step = 1">2. See the model</button>
+        <button type="button" [attr.aria-pressed]="step === 2" (click)="step = 2">3. Explain the math</button>
+      </nav>
+      <p><strong>{{ heading }}:</strong> {{ activityCue }}</p>
+      @if (reviewedSessionCue) { <p><strong>Session focus:</strong> {{ reviewedSessionCue }}</p> }
+      @if (trace) { <p><strong>Session focus:</strong> {{ trace.sourceFocus }}</p> }
+      <p class="ask"><strong>Ask first:</strong> {{ lab.ask }}</p>
+      @if (trace && step > 0) {
+        <p><strong>What to point out for this session:</strong> {{ trace.moves[step] }}</p>
+      }
+      @if (model && step > 0) {
+        <span class="eyebrow">Original teaching example · not a reproduction of this worktext page</span>
+        <app-problem-visual-workspace [spec]="model" mode="solved" [revealStage]="step === 1 ? model.sections.length - (model.sections[model.sections.length - 1].kind === 'equations' ? 1 : 0) : model.sections.length" stageLabel="Supplemental visual"></app-problem-visual-workspace>
+      }
+      @if (step === 2) {
+        <p class="takeaway"><strong>Why it works:</strong> {{ lab.why }}</p>
+        @if (trace) { <p><strong>Session takeaway:</strong> {{ trace.takeaway }}</p> }
+      }
+    </details>
+    <section class="card practice">
+      <span class="eyebrow">Original practice · not a workbook answer key</span>
+      <h4>Try a fresh example</h4>
+      <p>{{ exercise.question }}</p>
+      <form (ngSubmit)="check()">
+        <label>Your answer<input type="text" name="labAnswer" maxlength="20" [(ngModel)]="answer" (ngModelChange)="feedback = ''; correct = false"></label>
+        <button type="submit">Check answer</button>
+      </form>
+      <p class="feedback" [class.correct]="correct" role="status">{{ feedback }}</p>
+      <details><summary>Get a hint</summary><p>{{ exercise.hint }}</p></details>
+    </section>
+  </section>
+}

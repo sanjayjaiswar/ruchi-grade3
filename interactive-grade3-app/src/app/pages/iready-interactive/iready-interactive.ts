@@ -1,5 +1,9 @@
 import { NgFor, NgIf } from '@angular/common';
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy } from '@angular/core';
+import { editionPages, pairedTeacherPages } from './iready-edition-page-pairs';
+import { IReadyStorybook } from './iready-storybook';
+import { IReadyVisualLab } from './iready-visual-lab';
+import { IReadyAreaLab } from './iready-area-lab';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -46,7 +50,7 @@ import {
 
 @Component({
   selector: 'app-iready-interactive-page',
-  imports: [FormsModule, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent, IReadyFamilyRoundingComponent, FoundationPlayerComponent, IReadyMathTeachingStudioComponent],
+  imports: [IReadyVisualLab, IReadyStorybook, IReadyAreaLab, FormsModule, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent, IReadyFamilyRoundingComponent, FoundationPlayerComponent, IReadyMathTeachingStudioComponent],
   templateUrl: './iready-interactive.html',
   styleUrls: ['./iready-interactive.css', './iready-consistent-presentation.css']
 })
@@ -128,7 +132,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   hundredsHigh = '';
   sessionOneFeedback = '';
   activityMode: 'try' | 'solution' = 'solution';
-  lessonWorkspaceView: 'teaching' | 'try' | 'student' | 'teacher' = 'teaching';
+  lessonWorkspaceView: 'teaching' | 'try' | 'student' | 'teacher' | 'area-lab' | 'story' = 'teaching';
   guidedStage: 'try' | 'check' | 'model' | 'solution' = 'solution';
   solutionRevealCount = 0;
   lessonStageAnnouncement = 'Source-backed visual teaching is open.';
@@ -287,21 +291,17 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   }
 
   get selectedProblemStudentPages(): readonly number[] {
-    const printedPages = this.selectedSourceProblem?.printedPages;
-    if (!printedPages) return [];
-    const pages = [...printedPages.matchAll(/\d+/g)].map((match) => Number(match[0]));
-    const start = pages[0];
-    const end = pages[1] ?? start;
-    return Array.from({ length: end - start + 1 }, (_, offset) => start + offset);
+    return editionPages(this.selectedSourceProblem?.printedPages);
   }
 
   get selectedProblemTeacherPages(): readonly number[] {
-    const readerPages = this.selectedTeacherGuideProvenance?.teacherGuidePages;
-    if (!readerPages) return [];
-    const pages = [...readerPages.matchAll(/\d+/g)].map((match) => Number(match[0]));
-    const start = pages[0];
-    const end = pages[1] ?? start;
-    return Array.from({ length: end - start + 1 }, (_, offset) => start + offset);
+    const provenance = this.selectedTeacherGuideProvenance;
+    return pairedTeacherPages(this.selectedProblemStudentPages, provenance?.studentPages, provenance?.teacherGuidePages);
+  }
+
+  get selectedStudentEditionUrl(): string {
+    const page = this.selectedStudentEditionPage;
+    return page === undefined ? this.selectedSourceProblemUrl : `https://online.flippingbook.com/view/336581625/${this.studentPdfViewerPage(page)}/`;
   }
 
   get selectedStudentEditionPage(): number | undefined {
@@ -317,8 +317,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   }
 
   get selectedTeacherGuideSourceUrl(): string {
-    const firstReaderPage = Number(this.selectedTeacherGuideReaderPages.match(/\d+/)?.[0]);
-    return supportTeacherSourceUrl(Number.isFinite(firstReaderPage) ? firstReaderPage : undefined);
+    return supportTeacherSourceUrl(this.selectedTeacherEditionPage);
   }
 
   studentPdfViewerPage(printedPage: number): number {
@@ -333,10 +332,9 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.conceptReviewOpen = false;
     this.clearSourceRevealTimers();
     this.lessonWorkspaceView = view;
-    this.selectedEditionPageIndex = 0;
     this.lessonStageAnnouncement = view === 'student'
-      ? `Official Student Worktext ${this.printedPagesLabel(this.selectedSourceProblem?.printedPages ?? '')} is open.`
-      : `Official Teacher Guide reader pages ${this.selectedTeacherGuideReaderPages} are open.`;
+      ? `Official Student Worktext page ${this.selectedStudentEditionPage ?? ''} is open.`
+      : `Official Teacher Guide reader page ${this.selectedTeacherEditionPage ?? ''} is open.`;
   }
 
   get selectedProblemHasInlineSourceImages(): boolean {
@@ -351,7 +349,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   }
 
   selectEditionPage(index: number): void {
-    const pageCount = Math.max(this.selectedProblemStudentPages.length, this.selectedProblemTeacherPages.length);
+    const pageCount = this.selectedProblemStudentPages.length;
     if (index < 0 || index >= pageCount) return;
     this.selectedEditionPageIndex = index;
   }
@@ -484,7 +482,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.prepShowAnswer = false;
     this.divisionModel = 'sharing';
     this.resetActivity();
-    this.openVisualTeaching();
+    this.keepReadingView();
   }
 
   selectSourceProblem(index: number): void {
@@ -493,10 +491,19 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
       return;
     }
     if (index < 0 || index >= this.sourceProblems.length) return;
+    if (index === this.selectedSourceProblemIndex) return;
     this.selectedSourceProblemIndex = index;
     this.selectedEditionPageIndex = 0;
     this.resetActivity();
-    this.openVisualTeaching();
+    this.keepReadingView();
+  }
+
+  private keepReadingView(): void {
+    const view = this.lessonWorkspaceView;
+    if (view === 'area-lab') this.openAreaLab();
+    else if (view === 'story') this.openMathStory();
+    else if (view === 'student' || view === 'teacher') this.selectSourceEdition(view);
+    else this.openVisualTeaching();
   }
 
   checkGuidedProblem(): void {
@@ -570,6 +577,20 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
       this.conceptFeedback = `Correct. The source-backed result is ${activity.answer}.`;
     }
     requestAnimationFrame(() => requestAnimationFrame(() => this.playVerifiedSolution()));
+  }
+
+  openMathStory(): void {
+    this.clearSourceRevealTimers();
+    this.conceptReviewOpen = false;
+    this.lessonWorkspaceView = 'story';
+    this.lessonStageAnnouncement = 'Math Stories is open.';
+  }
+
+  openAreaLab(): void {
+    this.clearSourceRevealTimers();
+    this.conceptReviewOpen = false;
+    this.lessonWorkspaceView = 'area-lab';
+    this.lessonStageAnnouncement = 'Supplemental visual lab is open for the selected activity.';
   }
 
   openVisualTeaching(): void {

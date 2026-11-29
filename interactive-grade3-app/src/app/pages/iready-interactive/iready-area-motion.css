@@ -1,0 +1,32 @@
+:host{display:block;min-width:0;color:#182443}
+.motion{background:#fff;border:1px solid #b7cbe1;border-radius:.9rem;padding:clamp(.8rem,2.2vw,1.3rem);display:grid;gap:.8rem}
+header span,.step-label{color:#4c338e;font-weight:800;font-size:.94rem}
+h4{font-size:clamp(1.28rem,2.7vw,1.73rem);line-height:1.16;margin:.25rem 0}
+p,figure,ul{margin:0} p,li{font-size:1rem;line-height:1.45}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem;padding:.8rem;background:#f0f6ff;border:1px solid #c1d4eb;border-radius:.7rem}
+figure{display:grid;justify-items:center;align-content:center;gap:.3rem;min-width:0} svg{display:block;width:min(100%,23rem);max-height:15rem}
+figcaption{color:#273750;font-weight:650;font-size:.92rem;text-align:center}
+.tile{stroke:#fff;stroke-width:1.7;transition:fill .34s ease,opacity .24s ease}.tile.neutral{fill:#bdcdea}.tile.blank{fill:transparent;stroke:#8ca2b8;stroke-width:1;stroke-dasharray:3 4}
+.A{fill:#67cce9;background:#67cce9}.B{fill:#ffca69;background:#ffca69}.C{fill:#b7a6f5;background:#b7a6f5}
+.outline{fill:none;stroke:#293655;stroke-width:2;pointer-events:none} svg text{fill:#182443;font-size:21px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:3;pointer-events:none}
+.reasoning{display:grid;align-content:center;gap:.42rem;min-width:0}ul{padding:0;list-style:none;display:flex;gap:.35rem .8rem;flex-wrap:wrap}.swatch{display:inline-block;width:.8rem;height:.8rem;border:1px solid #3a4866;border-radius:2px;margin-right:.3rem}.result{font-weight:900;color:#174b39}
+.controls,.steps{display:flex;flex-wrap:wrap;gap:.42rem}
+button{min-height:44px;padding:.35rem .68rem;border-radius:.55rem;font:inherit;font-weight:750;border:1px solid #9aafd0;color:#182f56;background:#f4f7ff;cursor:pointer}
+button.play,button[aria-pressed=true]{background:#52349a;color:#fff;border-color:#52349a}button:disabled{opacity:.56;cursor:default}button:focus-visible{outline:3px solid #8d4e00;outline-offset:2px}
+.predict{background:#fff3cf;color:#433000;padding:.65rem .75rem;border-radius:.6rem;display:grid;gap:.45rem}.predict p:empty{display:none}
+.bridge{color:#273750}.bridge span{font-size:.93rem}
+@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr)} figure svg{max-height:10rem} }
+@keyframes count-row { 0%{opacity:.35} 100%{opacity:1} }
+.counting .tile:not(.blank){animation:count-row .42s ease both}
+@media(prefers-reduced-motion:reduce){.tile{transition:none!important;animation:none!important}}
+
+/* Keep the example title and page on one row when they fit. Never shrink the text. */
+.motion-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.15rem 1rem;margin-bottom:.25rem}
+.motion-title h4{margin:0}
+.motion-title span{white-space:nowrap}
+.predict{display:flex;align-items:center;gap:.4rem .8rem;flex-wrap:wrap}
+.predict p:first-child{flex:1 1 14rem}
+.predict p[role=status]:not(:empty){flex:1 0 100%}
+
+/* Math boards keep their teaching palette even with a dark device theme. */
+.motion{color-scheme:light}

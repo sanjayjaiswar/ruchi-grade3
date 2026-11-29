@@ -1,0 +1,88 @@
+@if(story){
+<section class="storybook" role="tabpanel" aria-label="Math Stories" [attr.data-world]="story.world">
+  <header>
+    <div><p class="eyebrow">Math Stories · Lesson {{lesson}}</p><h2>{{story.title}}</h2></div>
+    <p class="goal">{{story.goal}}</p>
+  </header>
+  <figure>
+    <svg class="scene" viewBox="0 0 540 245" aria-hidden="true" focusable="false">
+      <rect width="540" height="245" class="scene-sky"></rect>
+      @switch(story.world){
+        @case('workshop'){
+          <path d="M0 207H540V245H0Z" fill="#dfa87f" opacity=".37"/>
+          <path d="M18 23h53v37H18zm26 0v37M18 42h53" fill="#fff1ce" stroke="#ccaf7b" stroke-width="2"/>
+          <path d="M14 211h514m-486 16h108m152 0h155" stroke="#b9886f" opacity=".45" stroke-width="2"/>
+        }
+        @case('market'){
+          <path d="M0 218h540v27H0z" fill="#f8d4a5"/>
+          <path d="M0 0h540v19H0z" fill="#ffd5bc"/>
+          <path d="M0 19h540" stroke="#d9927c" stroke-width="2" stroke-dasharray="18 12"/>
+        }
+        @case('pond'){
+          <path d="M0 219q90-25 173-5t180 1t187-4v34H0z" fill="#a5dfe9"/>
+          <path d="M27 232q21-8 43 0m359-2q20-8 43 0" fill="none" stroke="#fbffff" stroke-width="3"/>
+        }
+        @default{
+          <circle cx="480" cy="28" r="17" fill="#ffdf86"/>
+          <path d="M20 36q6-8 17-5 7-11 17-2 11-1 15 7zM364 25q6-7 17-3 6-9 15-1 9-1 13 4z" fill="#fff"/>
+          <path d="M0 223q90-16 162-3t161-3t217 3v25H0z" class="scene-ground"/>
+        }
+      }
+      @for(m of frame.marks;track m.key){
+        <g class="prop" [attr.data-tone]="m.tone || 'teal'" [style.transform]="'translate('+m.x+'px,'+m.y+'px)'">
+          @switch(m.kind){
+            @case('rect'){<rect x="0" y="0" [attr.width]="m.w ?? 20" [attr.height]="m.h ?? 20" rx="4"/>}
+            @case('dot'){<circle [attr.r]="m.w ?? 8"/>}
+            @case('line'){<line x1="0" y1="0" [attr.x2]="(m.w ?? m.x)-m.x" [attr.y2]="(m.h ?? m.y)-m.y"/>}
+            @case('arc'){<path class="jump" [attr.d]="'M0 0 q '+((m.w ?? 40)/2)+' '+(-(m.h ?? 30))+' '+(m.w ?? 40)+' 0'"/>}
+            @case('text'){<text text-anchor="middle">{{m.text}}</text>}
+          }
+        </g>
+      }
+      <g class="actor-travel" [style.transform]="place">
+        <g stroke="#382b49" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="0" cy="1" rx="18" ry="4" fill="#514258" opacity=".12" stroke="none"/>
+          @if(story.actor==='robot'){
+            <path d="M0-34v-8m-4 0h8M-13-7l-3 7h8m21-7 3 7H8" fill="none"/>
+            <rect x="-17" y="-33" width="34" height="27" rx="9" fill="#76d9db"/>
+            <rect x="-11" y="-27" width="22" height="15" rx="5" fill="#474877"/>
+            <path d="M-6-21h1m10 0h1m-10 3q4 3 8 0" fill="none" stroke="#fff5cb"/>
+          }@else if(story.actor==='owl'){
+            <path d="M-16-16-17-35l11 7q7-3 12 0l11-7-1 19C24 3-23 5-16-16z" fill="#edb9fa"/>
+            <circle cx="-7" cy="-20" r="6" fill="#fff6cc"/><circle cx="7" cy="-20" r="6" fill="#fff6cc"/>
+            <path d="M-7-20h.1m14 0h.1" stroke-width="3"/><path d="m-3-14 3 5 3-5z" fill="#ffce7b"/>
+          }@else if(story.actor==='fox'){
+            <path d="M10-5q17-1 15-14 10 11-2 18H11" fill="#f9a26c"/>
+            <path d="M-16-17-20-35l15 10h10l15-10-4 18C19 1-17 3-16-17z" fill="#f8a575"/>
+            <path d="M-15-13q7-4 15 5 8-9 15-5Q8-1 0 0q-10-3-15-13z" fill="#fff7df"/>
+            <path d="M-8-17h.1m16 0h.1m-10 7h4" stroke-width="2.6"/>
+          }@else if(story.actor==='beaver'){
+            <path d="M12-5q11-13 20-6 3 7-14 11z" fill="#aa7978"/>
+            <ellipse cx="-13" cy="-24" rx="6" ry="7" fill="#edb38e"/><ellipse cx="13" cy="-24" rx="6" ry="7" fill="#edb38e"/>
+            <path d="M-16-16c0-16 32-16 32 0C16 4-16 4-16-16z" fill="#e9a981"/>
+            <ellipse cy="-8" rx="8" ry="5" fill="#fff1cc"/><path d="M-8-16h.1m16 0h.1m-11 6h6" stroke-width="2.7"/><path d="M-4-4h8l-1 5h-6z" fill="#fff"/>
+          }@else if(story.actor==='rabbit'){
+            <path d="M-12-22q-12-18-5-20 5-1 9 16m16 0q3-18 9-16 6 3-5 20" fill="#d6c1ff"/>
+            <ellipse cy="-13" rx="17" ry="13" fill="#efe3ff"/>
+            <path d="M-7-15h.1m14 0h.1m-8 6h2" stroke-width="2.7"/>
+          }@else{
+            <ellipse cy="-12" rx="18" ry="12" fill="#9adf9a"/>
+            <circle cx="-8" cy="-23" r="5" fill="#b4ebaa"/><circle cx="8" cy="-23" r="5" fill="#b4ebaa"/>
+            <path d="M-8-23h.1m16 0h.1m-13 11q5 5 10 0" fill="none"/>
+          }
+        </g>
+      </g>
+    </svg>
+    <figcaption>
+      <strong>{{frame.math}}</strong>
+      <p aria-live="polite">{{frame.caption}}</p>
+    </figcaption>
+  </figure>
+  <div class="story-buttons">
+    <button type="button" class="play" (click)="play()">{{playing?'Pause':last?'Replay':'Play story'}}</button>
+    <button type="button" (click)="go(step-1)" [disabled]="step===0">Back</button>
+    <button type="button" (click)="go(step+1)" [disabled]="last">Next</button>
+    <span>Step {{step+1}} of {{story.frames.length}}</span>
+  </div>
+</section>
+}

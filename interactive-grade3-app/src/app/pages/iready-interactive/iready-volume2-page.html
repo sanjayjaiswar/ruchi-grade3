@@ -117,18 +117,20 @@
     </nav>
 
     <section class="lesson-workspace">
-      <div class="compact-lesson-command">
+      <div class="compact-lesson-command has-visual-lab">
         <div class="compact-lesson-identity">
           <header class="lesson-title">
             <div><span>Volume 2 · Unit {{ selectedUnit.number }} · Lesson {{ selectedLesson.number }}</span><h1>{{ selectedLesson.title }}</h1><p>{{ selectedLesson.standards }} · {{ selectedLesson.sessions }} sessions · starts p. {{ selectedLesson.printPage }}</p></div>
           </header>
         </div>
 
-        <nav class="v2-lesson-view-tabs compact-view-tabs" role="tablist" aria-label="Teaching and exact edition views">
+        <nav class="v2-lesson-view-tabs compact-view-tabs with-area-lab with-math-story"  role="tablist" aria-label="Teaching and exact edition views">
           <button type="button" role="tab" (click)="selectLessonView('teaching')" [class.active]="lessonView === 'teaching'" [attr.aria-selected]="lessonView === 'teaching'"><strong>Visual Teaching</strong><small>Solved model</small></button>
           <button type="button" role="tab" (click)="selectLessonView('try')" [class.active]="lessonView === 'try'" [attr.aria-selected]="lessonView === 'try'"><strong>Try It</strong><small>Blank workspace</small></button>
           <button type="button" role="tab" (click)="selectLessonView('student')" [class.active]="lessonView === 'student'" [attr.aria-selected]="lessonView === 'student'"><strong>Student Worktext</strong><small>Official p. {{ selectedActivity.printedPage }}</small></button>
           <button type="button" role="tab" (click)="selectLessonView('teacher')" [class.active]="lessonView === 'teacher'" [attr.aria-selected]="lessonView === 'teacher'"><strong>Teacher Guide</strong><small>Viewer p. {{ selectedActivity.teacherViewerPage }}</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('lab')" [class.active]="lessonView === 'lab'" [attr.aria-selected]="lessonView === 'lab'"><strong>Visual Lab</strong><small>Build and explain</small></button>
+          <button id="fraction-story-tab" type="button" role="tab" [attr.aria-controls]="selectedLessonNumber === 21 ? 'fraction-story-panel' : null" (click)="selectLessonView('story')" [class.active]="lessonView === 'story'" [attr.aria-selected]="lessonView === 'story'"><strong>Math Stories</strong><small>Watch and learn</small></button>
         </nav>
       </div>
 
@@ -144,9 +146,18 @@
           </aside>
 
           <div class="activity-stage">
-            <header class="activity-heading">
+            <header class="activity-heading" *ngIf="lessonView !== 'lab' && lessonView !== 'story'">
               <div><span>Exact official activity · Student Worktext p. {{ selectedActivity.printedPage }}</span><h3>{{ selectedActivity.title }}</h3></div>
             </header>
+
+            <app-iready-fraction-story *ngIf="lessonView === 'story' && selectedLessonNumber === 21"></app-iready-fraction-story>
+
+            <app-iready-storybook *ngIf="lessonView === 'story' && selectedLessonNumber !== 21" [lesson]="selectedLessonNumber"></app-iready-storybook>
+            <app-iready-fraction-lab *ngIf="lessonView === 'lab' && selectedLessonNumber === 21" [session]="selectedSessionNumber" [page]="selectedActivity.printedPage"></app-iready-fraction-lab>
+
+            <app-iready-visual-lab *ngIf="lessonView === 'lab' && selectedLessonNumber !== 21" [lesson]="selectedLessonNumber" [session]="selectedSessionNumber"
+              [heading]="selectedActivity.title" [activity]="selectedActivity.key" [page]="selectedActivity.printedPage"
+              [sourceVisual]="visualLabExactModel" [sessionVisual]="visualLabSessionModel"></app-iready-visual-lab>
 
             <div *ngIf="lessonView === 'try'" class="interactive-teaching">
               <section>
