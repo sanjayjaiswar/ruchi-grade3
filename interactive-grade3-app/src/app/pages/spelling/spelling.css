@@ -138,3 +138,12 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .word-meaning a { white-space: nowrap; font-size: 13px; }
 
 .dictionary-label { margin: -4px 0 10px; font-size: 14px; color: var(--color-text-secondary); }
+
+.spelling-reviews { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: 12px; }
+.spelling-reviews summary { cursor: pointer; font-weight: 750; font-size: 17px; }
+.spelling-reviews summary span { color: var(--color-text-secondary); margin-inline-start: 8px; font-size: 14px; font-weight: 600; }
+.spelling-reviews p { margin: 12px 0; color: var(--color-text-secondary); }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.review-grid article { border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; }
+.review-grid h2 { margin: 0 0 6px; font-size: 16px; }
+.review-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }

@@ -17,6 +17,17 @@ type View = 'study' | 'workbook' | 'answers';
 })
 export class SpellingPage {
   readonly lessons = SPELLING_LESSONS;
+  // Printed pages and matching key sheets verified against the supplied workbook.
+  readonly reviews = [
+    { title: 'Lessons 1–5', pages: [26, 27], key: 158 },
+    { title: 'Lessons 6–9', pages: [44, 45], key: 162 },
+    { title: 'Lessons 10–12', pages: [58, 59], key: 166 },
+    { title: 'Lessons 13–15', pages: [72, 73], key: 169 },
+    { title: 'Lessons 16–19', pages: [90, 91], key: 174 },
+    { title: 'Lessons 20–22', pages: [104, 105], key: 177 },
+    { title: 'Lessons 23–26', pages: [122, 123], key: 182 },
+    { title: 'Lessons 27–30', pages: [140, 141], key: 186 },
+  ] as const;
   lesson: (typeof SPELLING_LESSONS)[number] | undefined;
   invalidLesson = false;
   query = '';

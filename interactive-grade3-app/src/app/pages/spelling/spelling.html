@@ -93,6 +93,23 @@
   } @else {
     @if (invalidLesson) {<p class="invalid" role="alert">That lesson is not available. Choose a lesson below.</p>}
     <section class="hero"><div><p class="eyebrow">Spectrum Spelling · Grade 3</p><h1>Spelling lessons</h1><p class="intro">Read the spelling tip and word list, work through the workbook pages, and check answers when you need help.</p><p class="source-line">Word lists from Spectrum Spelling Grade 3 · <a [href]="sourceImage(3)" target="_blank" rel="noopener">Source contents ↗</a></p></div><div class="hero-tiles" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div></section>
+    <details class="spelling-reviews">
+      <summary>Workbook reviews <span>8 reviews · 16 pages</span></summary>
+      <p>These pages review groups of lessons. Page numbers match the printed workbook.</p>
+      <div class="review-grid">
+        @for (review of reviews; track review.key) {
+          <article>
+            <h2>{{ review.title }}</h2>
+            <div class="review-links">
+              @for (page of review.pages; track page) {
+                <a [href]="'/spelling-reviews/page-' + page + '.webp'" target="_blank" rel="noopener">Page {{ page }} ↗</a>
+              }
+              <a [href]="sourceImage(review.key)" target="_blank" rel="noopener" [attr.aria-label]="'Answer key for ' + review.title + ', page ' + review.key">Answer key ↗</a>
+            </div>
+          </article>
+        }
+      </div>
+    </details>
     <section aria-labelledby="lessons-heading">
       <div class="section-heading"><div><h2 id="lessons-heading">Choose your spelling lesson</h2><p>All 30 lessons from the supplied workbook.</p></div><div class="search"><label for="lesson-search">Find a number or topic</label><input id="lesson-search" type="search" placeholder="Try 5, short, or compound" [value]="query" (input)="query = $any($event.target).value"></div></div>
       <p class="result-count" role="status">{{ filteredLessons.length }} of {{ lessons.length }} lessons</p>
