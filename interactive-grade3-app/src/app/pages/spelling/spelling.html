@@ -1,7 +1,7 @@
 <main class="spelling-page" [class.focused]="maximized" [class.lesson-open]="!!lesson" [class.page-reading]="view === 'workbook' || view === 'answers'" [class.page-zoomed]="pageZoomed">
   <header class="app-header">
     <a class="brand" routerLink="/ruchika/grade3/spelling"><span class="brand-mark" aria-hidden="true">ABC</span><span><strong>Spelling Studio</strong><small>Grade 3 · Spectrum Spelling</small></span></a>
-    <nav aria-label="Spelling navigation"><a routerLink="/ruchika/grade3/spelling">All lessons</a><a routerLink="/ruchika/grade3">Main Learning</a></nav>
+    <nav aria-label="Spelling navigation"><a routerLink="/ruchika/grade3/spelling/foundations">Foundations</a><a routerLink="/ruchika/grade3/spelling">Lessons</a><a routerLink="/ruchika/grade3">Main Learning</a></nav>
   </header>
 
   @if (lesson; as selected) {
@@ -90,9 +90,44 @@
         }
       </section>
     </div>
+  } @else if (foundationsPage) {
+    <app-grammar-foundations />
+    <p class="foundation-next"><a routerLink="/ruchika/grade3/spelling">Choose a spelling lesson</a></p>
   } @else {
     @if (invalidLesson) {<p class="invalid" role="alert">That lesson is not available. Choose a lesson below.</p>}
-    <section class="hero"><div><p class="eyebrow">Spectrum Spelling · Grade 3</p><h1>Spelling lessons</h1><p class="intro">Read the spelling tip and word list, work through the workbook pages, and check answers when you need help.</p><p class="source-line">Word lists from Spectrum Spelling Grade 3 · <a [href]="sourceImage(3)" target="_blank" rel="noopener">Source contents ↗</a></p></div><div class="hero-tiles" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div></section>
+    <section class="catalog-intro">
+      <div><h1>Spelling lessons</h1><p>Pick a skill to practice, or look up a lesson or word.</p></div>
+      <a class="foundation-link" routerLink="/ruchika/grade3/spelling/foundations"><strong>Start here: Grammar Foundations</strong><span>Nouns, verbs, adjectives and picture practice</span></a>
+    </section>
+    <section aria-labelledby="lessons-heading">
+      <div class="section-heading">
+        <div><h2 id="lessons-heading">Choose a spelling skill</h2><p>Eight groups in workbook order. Open a lesson, workbook, or answers directly.</p></div>
+        <div class="search"><label for="lesson-search">Find a lesson, skill, or word</label><input id="lesson-search" type="search" placeholder="Try 16, homophones, or bath" [value]="query" (input)="query = $any($event.target).value"></div>
+      </div>
+      <div class="skill-picker" role="group" aria-label="Spelling skills">
+        @for (skill of groupNames; track skill; let index = $index) {
+          <button type="button" [attr.aria-pressed]="!searching && groupIndex === index" (click)="showGroup(index)"><strong>{{ skill }}</strong><span>Lessons {{ groupBounds[index][0] }}–{{ groupBounds[index][1] }}</span></button>
+        }
+      </div>
+      <p class="result-count" role="status">{{ searching ? 'Search results' : groupNames[groupIndex] }} · {{ filteredLessons.length }} {{ filteredLessons.length === 1 ? 'lesson' : 'lessons' }}</p>
+      <div class="curated-lessons">
+        @for (item of filteredLessons; track item.number) {
+          <article class="curated-lesson">
+            <span class="lesson-number" [attr.aria-label]="'Lesson ' + item.number">{{ item.number }}</span>
+            <div class="lesson-detail">
+              <h3><a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]">{{ item.title }}</a></h3>
+              <p>{{ lessonGuides[item.number - 1] }}</p>
+              <ul class="word-samples" aria-label="Example words">@for (word of item.words.slice(0,3); track $index) {<li>{{ word }}</li>}</ul>
+            </div>
+            <nav class="lesson-links" [attr.aria-label]="'Lesson ' + item.number + ' links'">
+              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]">Study</a>
+              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]" [queryParams]="{view: 'workbook'}">Workbook <small>{{ item.page }}–{{ item.page + 3 }}</small></a>
+              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]" [queryParams]="{view: 'answers'}">Answers</a>
+            </nav>
+          </article>
+        } @empty {<p class="empty">No matching lessons. Try a number from 1 to 30, a spelling pattern, or a word.</p>}
+      </div>
+    </section>
     <details class="spelling-reviews">
       <summary>Workbook reviews <span>8 reviews · 16 pages</span></summary>
       <p>These pages review groups of lessons. Page numbers match the printed workbook.</p>
@@ -110,11 +145,6 @@
         }
       </div>
     </details>
-    <section aria-labelledby="lessons-heading">
-      <div class="section-heading"><div><h2 id="lessons-heading">Choose your spelling lesson</h2><p>All 30 lessons from the supplied workbook.</p></div><div class="search"><label for="lesson-search">Find a number or topic</label><input id="lesson-search" type="search" placeholder="Try 5, short, or compound" [value]="query" (input)="query = $any($event.target).value"></div></div>
-      <p class="result-count" role="status">{{ filteredLessons.length }} of {{ lessons.length }} lessons</p>
-      <div class="lesson-grid">@for (item of filteredLessons; track item.number) {<a class="lesson-card" [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]"><span class="lesson-number">{{ item.number }}</span><span class="lesson-copy"><strong>{{ item.title }}</strong><span>{{ item.words.length }} words · Spelling tip + workbook</span><span class="lesson-action">Start lesson →</span></span></a>} @empty {<p class="empty">No matching lessons. Try a number from 1 to 30 or another topic.</p>}</div>
-    </section>
     <aside class="saved-practice"><div><h2>More Lesson 5 practice</h2><p>The saved homework activity includes a word riddle, science words, writing, and spelling corrections.</p></div><a routerLink="/ruchika/grade3/homework/2026-09-16">Open saved activity →</a></aside>
     <details class="reference-details"><summary>Workbook &amp; source reference</summary><p>Lesson names and word lists come from the supplied Spectrum Spelling Grade 3, Carson-Dellosa, © 2015. Each lesson has four workbook pages with matching solutions. Study directions and spelling tips are transcribed from the workbook. Worked explanations and clearly labeled sample writing are supplemental help. Links beside the solutions open the exact question and publisher-key pages.</p><div class="reference-links"><a [href]="sourceImage(5)" target="_blank" rel="noopener">Sounds &amp; spellings ↗</a><a [href]="sourceImage(142)" target="_blank" rel="noopener">Dictionary ↗</a><a [href]="answerImage(6)" target="_blank" rel="noopener">First answer page ↗</a><a [href]="sourceImage(2)" target="_blank" rel="noopener">Publication details ↗</a></div></details>
   }
