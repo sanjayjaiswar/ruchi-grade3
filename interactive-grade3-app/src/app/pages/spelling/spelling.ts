@@ -14,7 +14,7 @@ type View = 'study' | 'workbook' | 'answers';
   selector: 'app-spelling-page',
   imports: [RouterLink, GrammarFoundations],
   templateUrl: './spelling.html',
-  styleUrl: './spelling.css'
+  styleUrls: ['../portal-home/portal-home.css', './spelling.css']
 })
 export class SpellingPage {
   readonly lessons = SPELLING_LESSONS;
@@ -30,7 +30,6 @@ export class SpellingPage {
     { title: 'Lessons 27–30', pages: [140, 141], key: 186 },
   ] as const;
   readonly foundationsPage: boolean;
-  readonly groupNames = ["Short and long vowels", "Double letters and endings", "Vowel sounds and spellings", "Words that sound alike and tricky spellings", "Consonant blends, sounds and plurals", "Calendar and time words", "Letter teams and silent letters", "R sounds and compound words"];
   readonly lessonGuides = [
   "Hear the vowel in words like bath and lots. Learn to tell short a from short o.",
   "Listen for short e, i and u, then match each sound to its vowel letter.",
@@ -63,8 +62,16 @@ export class SpellingPage {
   "Split a compound word into two smaller words and think about how they make a new meaning.",
   "Use the two smaller words to help remember the spelling of a longer compound word."
 ];
-  groupIndex = 0;
-  readonly groupBounds = [[1,5],[6,9],[10,12],[13,15],[16,19],[20,22],[23,26],[27,30]] as const;
+  readonly lessonBands = [
+    { start: 1, end: 5, title: 'Short and long vowel sounds', art: 'a · o', tone: 'berry' },
+    { start: 6, end: 9, title: 'Double letters and word endings', art: 'll · ed', tone: 'ocean' },
+    { start: 10, end: 12, title: 'More vowel sounds', art: 'oi · ou', tone: 'leaf' },
+    { start: 13, end: 15, title: 'Sound-alikes and tricky words', art: 'to · two', tone: 'grape' },
+    { start: 16, end: 19, title: 'Blends, letter sounds, and plurals', art: 'str · ies', tone: 'ocean' },
+    { start: 20, end: 22, title: 'Days, months, and holidays', art: 'Mon · Jan', tone: 'berry' },
+    { start: 23, end: 26, title: 'Letter teams and silent letters', art: 'kn · wr', tone: 'grape' },
+    { start: 27, end: 30, title: 'Vowels with r and compound words', art: 'air · or', tone: 'leaf' }
+  ] as const;
   lesson: (typeof SPELLING_LESSONS)[number] | undefined;
   invalidLesson = false;
   query = '';
@@ -93,13 +100,18 @@ export class SpellingPage {
   get searching() { return !!this.query.trim(); }
   get filteredLessons() {
     const query = this.query.trim().toLowerCase().replace(/^lesson\s+(?=\d+$)/, '');
-    const [first,last] = this.groupBounds[this.groupIndex];
-    return this.lessons.filter(lesson => !query ? lesson.number >= first && lesson.number <= last :
+    return this.lessons.filter(lesson => !query ? true :
       /^\d+$/.test(query) ? lesson.number === Number(query) :
       query.split(/\s+/).every(term => [lesson.title, this.lessonGuides[lesson.number - 1], ...lesson.words]
         .join(' ').toLowerCase().includes(term)));
   }
-  showGroup(index: number) { this.groupIndex = index; this.query = ''; }
+  get catalogGroups() {
+    const filtered = this.filteredLessons;
+    return this.lessonBands.map(band => ({
+      ...band,
+      items: filtered.filter(item => item.number >= band.start && item.number <= band.end)
+    })).filter(band => band.items.length);
+  }
   get publisherLesson() { return this.lesson ? PUBLISHER_LESSONS[this.lesson.number] : undefined; }
   get sourcePages(): readonly number[] {
     return this.lesson ? [0, 1, 2, 3].map(offset => this.lesson!.page + offset) : [];

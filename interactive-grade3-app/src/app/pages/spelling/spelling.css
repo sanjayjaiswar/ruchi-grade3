@@ -1,6 +1,6 @@
 :host { display: block; min-height: 100vh; color: var(--color-text); background: var(--color-bg); font: inherit; }
 * { box-sizing: border-box; }
-a { color: var(--primary-strong); text-underline-offset: 3px; }
+a { color: #0759c7; text-underline-offset: 3px; }
 button, input { font: inherit; }
 button { cursor: pointer; background: #fff; color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 10px 16px; font-weight: 650; line-height: 1.35; }
 button:hover:not(:disabled) { background: var(--google-blue-soft); border-color: var(--primary-strong); }
@@ -134,10 +134,10 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 @media (max-width: 1100px) { .lesson-bar { grid-template-columns: 1fr; } .view-tabs { border-left: 0; } .lesson-open { --page-height: max(320px, calc(100dvh - 350px)); } .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .solution-layout, .page-zoomed .solution-layout, .study-overview { grid-template-columns: 1fr; } .solution-section { max-height: none; } .page-tools { margin-left: 0; } .study-footer, .study-heading, .app-header { flex-wrap: wrap; } .lesson-grid { grid-template-columns: 1fr; } .hero-tiles { display: none; } .view-tabs { gap: 4px; } .view-tabs button { padding: 5px; } }
 
-.word-meaning { margin: 4px 0 2px; font-size: 16px; line-height: 1.45; color: var(--color-text-secondary); }
-.word-meaning a { white-space: nowrap; font-size: 13px; }
+.word-meaning { margin: 4px 0 2px; font-size: 18px; line-height: 1.5; color: #242d3a; }
+.word-meaning a { white-space: nowrap; font-size: 14px; }
 
-.dictionary-label { margin: -4px 0 10px; font-size: 14px; color: var(--color-text-secondary); }
+.dictionary-label { margin: -4px 0 10px; font-size: 15px; color: #3d485a; }
 
 .spelling-reviews { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: 12px; }
 .spelling-reviews summary { cursor: pointer; font-weight: 750; font-size: 17px; }
@@ -148,21 +148,43 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .review-grid h2 { margin: 0 0 6px; font-size: 16px; }
 .review-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 
-/* Spelling catalog: short skill groups, not a wall of lesson tiles. */
-.catalog-intro { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin:12px 0 24px; padding:16px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:12px; }
-.catalog-intro p,.foundation-next { margin-top:6px; }
-.foundation-link { display:grid; gap:4px; padding:10px 14px; border-radius:10px; background:#eaf4ff; color:#154781; }
-.foundation-link span { font-size:.92rem; text-decoration:none; }
-.skill-picker { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; margin-top:14px; }
-.skill-picker button { text-align:left; padding:10px 12px; }
-.skill-picker button span { display:block; color:var(--color-text-secondary); font-size:.9rem; margin-top:3px; }
-.skill-picker button[aria-pressed=true] { background:#eaf4ff; color:#154781; border-color:#527eb0; box-shadow:inset 0 0 0 1px #527eb0; }
-.curated-lessons { display:grid; gap:9px; margin-bottom:22px; }
-.curated-lesson { display:grid; grid-template-columns:42px minmax(0,1fr) auto; gap:12px; align-items:start; padding:12px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
-.lesson-detail h3 { margin:0 0 4px; font-size:1.05rem; }
-.word-samples,.lesson-links { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0; padding:0; list-style:none; }
-.word-samples li { padding:2px 8px; background:#eff5fa; border-radius:5px; color:#234364; }
-.lesson-links a { display:inline-flex; gap:4px; align-items:center; min-height:36px; padding:3px 9px; border:1px solid var(--color-border); border-radius:7px; font-weight:700; }
-.lesson-links small { color:var(--color-text-secondary); }
-@media (max-width: 860px) { .curated-lesson { grid-template-columns:42px minmax(0,1fr); } .lesson-links { grid-column:2; } }
-@media (max-width: 520px) { .app-header nav { gap:8px; flex-wrap:wrap; } .search { min-width:0; } }
+
+/* Google-inspired accents for the catalog only. Reading surfaces stay white. */
+.spelling-page.catalog-page { background: #fff; }
+.lesson-picker-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:16px 0 18px; }
+.lesson-picker-heading input { width:min(100%, 290px); min-height:44px; padding:8px 12px; }
+.lesson-catalog { margin-bottom:24px; }
+.catalog-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.lesson-group { min-width:0; border:1px solid #aab7c7; border-radius:12px; background:#fff; box-shadow:0 1px 2px #2021240d; }
+.lesson-group.berry { --group-accent:#ea4335; --group-ink:#a50e0e; --group-soft:#fce8e6; }
+.lesson-group.ocean { --group-accent:#4285f4; --group-ink:#174ea6; --group-soft:#e8f0fe; }
+.lesson-group.leaf { --group-accent:#34a853; --group-ink:#0d652d; --group-soft:#e6f4ea; }
+.lesson-group.grape { --group-accent:#fbbc04; --group-ink:#714600; --group-soft:#fef7e0; }
+.group-heading { display:flex; align-items:center; gap:10px; padding:11px 12px; border-bottom:1px solid #cbd5e1; border-radius:11px 11px 0 0; box-shadow:inset 0 3px var(--group-accent); }
+.group-heading h2 { color:#26364c; font-size:1.125rem; font-weight:600; }
+.group-heading div > span { color:#49596d; font-size:.875rem; font-weight:400; }
+.group-art { flex:none; display:grid; place-items:center; min-width:54px; min-height:38px; padding:4px 6px; border-radius:8px; background:var(--group-soft); color:var(--group-ink); box-shadow:inset 0 -3px var(--group-accent); font-size:.875rem; font-weight:500; white-space:nowrap; }
+.spelling-tiles { display:grid; gap:7px; padding:9px; }
+.subject-card.spelling-tile { flex-direction:row; align-items:flex-start; gap:9px; text-decoration:none; padding:7px 8px; background:linear-gradient(110deg, #fff 0%, var(--group-soft) 100%); border:1px solid #aab7c7; border-radius:8px; }
+.subject-card.spelling-tile:hover { background:var(--group-soft); }
+.spelling-tile .subject-icon { width:27px; height:27px; background:var(--group-soft); color:var(--group-ink); font-weight:400; font-size:.875rem; font-variant-numeric:tabular-nums; }
+.spelling-tile .tile-copy { min-width:0; }
+.subject-card.spelling-tile h3 { font-size:1.0625rem; font-weight:400; line-height:1.4; letter-spacing:normal; }
+.catalog-page .app-header nav { font-weight:500; }
+.spelling-tile p { margin:2px 0 0; color:#252e3d; font-size:1rem; line-height:1.35; }
+.letter-art { display:inline-flex; align-items:center; gap:3px; }
+.letter-art span { display:grid; place-items:center; width:24px; height:27px; border-radius:6px; font-size:1rem; font-weight:850; }
+.letter-art span:nth-child(1) { background:#4285f4; color:#151b29; transform:rotate(-7deg); }
+.letter-art span:nth-child(2) { background:#fbbc04; color:#221a07; transform:translateY(-2px); }
+.letter-art span:nth-child(3) { background:#34a853; color:#10261a; transform:rotate(7deg); }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (min-width:1400px) { .catalog-groups { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:1000px) { .catalog-groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:610px) { .catalog-groups { grid-template-columns:minmax(0,1fr); } .lesson-picker-heading input { width:100%; } }
+.catalog-groups > .empty { grid-column:1 / -1; }
+.foundation-next { margin-top:6px; }
+@media (max-width: 520px) { .app-header nav { gap:8px; flex-wrap:wrap; } }
+.spelling-tile:not(:hover):not(:focus-visible) .subject-title-link { text-decoration: none; }
+.app-header nav a { text-decoration: none; }
+.app-header nav a:hover { color: #003b8e; }
+.app-header nav { align-items: center; flex-wrap: wrap; }

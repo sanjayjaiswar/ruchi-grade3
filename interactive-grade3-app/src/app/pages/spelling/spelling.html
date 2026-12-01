@@ -1,7 +1,11 @@
-<main class="spelling-page" [class.focused]="maximized" [class.lesson-open]="!!lesson" [class.page-reading]="view === 'workbook' || view === 'answers'" [class.page-zoomed]="pageZoomed">
+<main class="spelling-page" [class.focused]="maximized" [class.lesson-open]="!!lesson" [class.catalog-page]="!lesson && !foundationsPage" [class.page-reading]="view === 'workbook' || view === 'answers'" [class.page-zoomed]="pageZoomed">
   <header class="app-header">
-    <a class="brand" routerLink="/ruchika/grade3/spelling"><span class="brand-mark" aria-hidden="true">ABC</span><span><strong>Spelling Studio</strong><small>Grade 3 · Spectrum Spelling</small></span></a>
-    <nav aria-label="Spelling navigation"><a routerLink="/ruchika/grade3/spelling/foundations">Foundations</a><a routerLink="/ruchika/grade3/spelling">Lessons</a><a routerLink="/ruchika/grade3">Main Learning</a></nav>
+    <a class="brand" routerLink="/ruchika/grade3/spelling"><span class="letter-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span></span><strong>Spelling</strong></a>
+    <nav aria-label="Spelling navigation">
+      @if (!lesson && !foundationsPage) {<a class="foundations-nav" routerLink="/ruchika/grade3/spelling/foundations">Grammar Foundations</a>}
+      @if (lesson || foundationsPage) {<a routerLink="/ruchika/grade3/spelling">All lessons</a>}
+      <a routerLink="/ruchika/grade3">Main Learning</a>
+    </nav>
   </header>
 
   @if (lesson; as selected) {
@@ -95,37 +99,37 @@
     <p class="foundation-next"><a routerLink="/ruchika/grade3/spelling">Choose a spelling lesson</a></p>
   } @else {
     @if (invalidLesson) {<p class="invalid" role="alert">That lesson is not available. Choose a lesson below.</p>}
-    <section class="catalog-intro">
-      <div><h1>Spelling lessons</h1><p>Pick a skill to practice, or look up a lesson or word.</p></div>
-      <a class="foundation-link" routerLink="/ruchika/grade3/spelling/foundations"><strong>Start here: Grammar Foundations</strong><span>Nouns, verbs, adjectives and picture practice</span></a>
-    </section>
-    <section aria-labelledby="lessons-heading">
-      <div class="section-heading">
-        <div><h2 id="lessons-heading">Choose a spelling skill</h2><p>Eight groups in workbook order. Open a lesson, workbook, or answers directly.</p></div>
-        <div class="search"><label for="lesson-search">Find a lesson, skill, or word</label><input id="lesson-search" type="search" placeholder="Try 16, homophones, or bath" [value]="query" (input)="query = $any($event.target).value"></div>
+    <section class="lesson-catalog" aria-labelledby="lessons-heading">
+      <div class="lesson-picker-heading">
+        <h1 id="lessons-heading">Spelling lessons</h1>
+        <input type="search" aria-label="Find a lesson" placeholder="Find a lesson or word" [value]="query" (input)="query = $any($event.target).value">
       </div>
-      <div class="skill-picker" role="group" aria-label="Spelling skills">
-        @for (skill of groupNames; track skill; let index = $index) {
-          <button type="button" [attr.aria-pressed]="!searching && groupIndex === index" (click)="showGroup(index)"><strong>{{ skill }}</strong><span>Lessons {{ groupBounds[index][0] }}–{{ groupBounds[index][1] }}</span></button>
-        }
-      </div>
-      <p class="result-count" role="status">{{ searching ? 'Search results' : groupNames[groupIndex] }} · {{ filteredLessons.length }} {{ filteredLessons.length === 1 ? 'lesson' : 'lessons' }}</p>
-      <div class="curated-lessons">
-        @for (item of filteredLessons; track item.number) {
-          <article class="curated-lesson">
-            <span class="lesson-number" [attr.aria-label]="'Lesson ' + item.number">{{ item.number }}</span>
-            <div class="lesson-detail">
-              <h3><a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]">{{ item.title }}</a></h3>
-              <p>{{ lessonGuides[item.number - 1] }}</p>
-              <ul class="word-samples" aria-label="Example words">@for (word of item.words.slice(0,3); track $index) {<li>{{ word }}</li>}</ul>
-            </div>
-            <nav class="lesson-links" [attr.aria-label]="'Lesson ' + item.number + ' links'">
-              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]">Study</a>
-              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]" [queryParams]="{view: 'workbook'}">Workbook <small>{{ item.page }}–{{ item.page + 3 }}</small></a>
-              <a [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]" [queryParams]="{view: 'answers'}">Answers</a>
-            </nav>
-          </article>
-        } @empty {<p class="empty">No matching lessons. Try a number from 1 to 30, a spelling pattern, or a word.</p>}
+      @if (searching) {
+        <p class="result-count" role="status">{{ filteredLessons.length }} of {{ lessons.length }} lessons</p>
+      }
+      <div class="catalog-groups">
+      @for (group of catalogGroups; track group.start) {
+        <section class="lesson-group" [class]="group.tone" [attr.aria-labelledby]="'spelling-group-' + group.start">
+          <header class="group-heading">
+            <span class="group-art" aria-hidden="true">{{ group.art }}</span>
+            <div><h2 [id]="'spelling-group-' + group.start">{{ group.title }}</h2>
+            <span>Lessons {{ group.start }}–{{ group.end }}</span></div>
+          </header>
+          <div class="spelling-tiles">
+            @for (item of group.items; track item.number) {
+              <a class="subject-card spelling-tile" [routerLink]="['/ruchika/grade3/spelling/lessons', item.number]">
+                <span class="subject-icon"><span class="visually-hidden">Lesson </span>{{ item.number }}</span>
+                <div class="tile-copy">
+                  <h3 class="subject-title-link">{{ item.title }}</h3>
+                  <p>{{ item.words.slice(0,3).join(' · ') }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        </section>
+      } @empty {
+        <p class="empty">No matches. Try a lesson number from 1 to 30 or a word like “bath”.</p>
+      }
       </div>
     </section>
     <details class="spelling-reviews">
