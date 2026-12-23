@@ -3,7 +3,7 @@
 summary{position:relative;display:list-item;min-height:44px;box-sizing:border-box;padding:10px 14px;font:inherit;font-size:1rem;font-weight:750;color:#17486f;cursor:pointer;background:#e8f4ff}
 summary:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}
 .paint-mark{color:#a94221;margin-inline:5px 4px}
-.page-tag{display:inline-block;margin-inline-start:6px;font-size:.85rem;font-weight:650;color:#39566d;white-space:nowrap}
+.page-tag{display:inline-block;margin-inline-start:6px;font-size:.85rem;font-weight:650;color:#0f172a;white-space:nowrap}
 .paint-studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center;padding:12px 14px 14px}
 figure{margin:0;min-width:0;max-width:610px;border:1px solid #d8b28f;border-radius:10px;overflow:hidden;background:#fff5e2}
 svg{display:block;width:100%;height:auto;overflow:hidden}

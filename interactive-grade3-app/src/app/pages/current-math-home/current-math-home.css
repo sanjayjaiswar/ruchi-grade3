@@ -1,6 +1,6 @@
 :host {
   --ink: #172033;
-  --muted: #5f6b82;
+  --muted: #334155;
   --line: #d8e1ef;
   --blue: #2563eb;
   --blue-dark: #174ea6;
@@ -62,7 +62,7 @@
 
 .brand-lockup small {
   margin-top: 2px;
-  color: #6b768b;
+  color: #334155;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -205,7 +205,7 @@
 .hero-lede {
   max-width: 920px;
   margin: 0;
-  color: #44516a;
+  color: #0f172a;
   font-size: clamp(17px, 1.1vw, 20px);
   line-height: 1.5;
 }
@@ -283,7 +283,7 @@
 }
 
 .program-facts dt {
-  color: #65728a;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 750;
 }
@@ -508,7 +508,7 @@
 }
 
 .eureka-difference strong {
-  color: #4c3941;
+  color: #0f172a;
   font-size: 13px;
 }
 
@@ -724,7 +724,7 @@
   padding: 9px;
   border-radius: 8px;
   background: var(--blue-soft);
-  color: #334766;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 750;
 }
@@ -810,7 +810,7 @@
 
 .comparison-card > strong {
   display: block;
-  color: #36445f;
+  color: #0f172a;
   font-size: 14px;
 }
 
@@ -999,7 +999,7 @@
 .source-owner {
   display: block;
   margin-bottom: 5px;
-  color: #4e5d78;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 850;
 }
@@ -1650,7 +1650,7 @@ h3 {
 }
 
 .standard-record-heading small {
-  color: #526079;
+  color: #334155;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
@@ -1658,7 +1658,7 @@ h3 {
 
 .standard-record-list article > p {
   margin: 10px 0 8px;
-  color: #42516a;
+  color: #0f172a;
   font-size: 16px;
   line-height: 1.48;
 }
@@ -1666,7 +1666,7 @@ h3 {
 .standard-record-list ul {
   margin: 0 0 8px;
   padding-left: 19px;
-  color: #526079;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -1736,7 +1736,7 @@ h3 {
 
 .visual-example > p {
   margin: 5px 0 0;
-  color: #526079;
+  color: #0f172a;
   font-size: 16px;
   line-height: 1.48;
 }
@@ -1799,7 +1799,7 @@ h3 {
 }
 
 .equation-model span {
-  color: #667187;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 700;
 }
@@ -1850,7 +1850,7 @@ h3 {
 
 .place-value-table span {
   background: #edf4ff;
-  color: #526079;
+  color: #0f172a;
   font-size: 13px;
 }
 
@@ -1943,7 +1943,7 @@ h3 {
   position: absolute;
   top: -25px;
   left: 50%;
-  color: #33415a;
+  color: #334155;
   font-style: normal;
   transform: translateX(-50%);
 }
@@ -2032,7 +2032,7 @@ h3 {
 }
 
 .shape-family small {
-  color: #526079;
+  color: #334155;
   font-size: 13px;
   font-weight: 700;
 }
@@ -2046,7 +2046,7 @@ h3 {
 
 .supplemental-boundary p {
   margin: 0;
-  color: #526079;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.48;
 }
@@ -2099,7 +2099,7 @@ h3 {
 
 .practice-detail-grid p {
   margin: 0;
-  color: #526079;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -2145,7 +2145,7 @@ h3 {
 .concept-spine-panel > .section-heading p {
   max-width: 970px;
   margin: 6px 0 0;
-  color: #526079;
+  color: #0f172a;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -2188,7 +2188,7 @@ h3 {
 
 .framework-snapshot span {
   margin-top: 5px;
-  color: #526079;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 700;
 }
@@ -2198,7 +2198,7 @@ h3 {
   align-items: center;
   border-color: #efc57e;
   background: #fffaf0;
-  color: #5b4a2f;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -2245,7 +2245,7 @@ h3 {
 
 .big-idea-grid p {
   margin: 0 0 12px;
-  color: #526079;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -2482,7 +2482,7 @@ h3 {
 
 .concept-spine-grid article > p {
   margin: 13px 0;
-  color: #42516a;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -2508,7 +2508,7 @@ h3 {
 }
 
 .concept-evidence span {
-  color: #42516a;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.42;
 }
@@ -2540,7 +2540,7 @@ h3 {
 }
 
 .concept-source-line span {
-  color: #526079;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 750;
   text-transform: none;
@@ -2587,7 +2587,7 @@ h3 {
   padding: 11px;
   border-radius: 9px;
   background: #f2fbf4;
-  color: #33415a;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -2629,7 +2629,7 @@ h3 {
 
 .watch-for-card p {
   margin: 0 0 12px;
-  color: #5b4a2f;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -2674,7 +2674,7 @@ h3 {
 
 .standards-reference > summary small {
   margin-top: 3px;
-  color: #526079;
+  color: #334155;
   font-size: 13px;
 }
 
@@ -2900,7 +2900,7 @@ h3 {
 
 .concept-detail-body > p {
   margin: 0 0 12px;
-  color: #33415a;
+  color: #0f172a;
   font-size: 16px;
   line-height: 1.52;
 }
@@ -3066,14 +3066,14 @@ h3 {
 
 .framework-evidence-heading h3 {
   margin: 3px 0 0;
-  color: #20293a;
+  color: #0f172a;
   font-size: 20px;
   line-height: 1.28;
 }
 
 .framework-evidence-grid p {
   margin: 0;
-  color: #3c4b65;
+  color: #0f172a;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -3096,7 +3096,7 @@ h3 {
 }
 
 .framework-standards span {
-  color: #33415a;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 750;
 }
@@ -3110,7 +3110,7 @@ h3 {
 
 .framework-connections strong {
   width: 100%;
-  color: #526079;
+  color: #0f172a;
 }
 
 .framework-connections span {
@@ -3118,7 +3118,7 @@ h3 {
   border: 1px solid #d5deeb;
   border-radius: 999px;
   background: #fff;
-  color: #42516a;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 700;
 }
@@ -3146,13 +3146,13 @@ h3 {
   border: 1px solid #d6deeb;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.8);
-  color: #42516a;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.45;
 }
 
 .framework-evidence-note strong {
-  color: #20293a;
+  color: #0f172a;
 }
 
 .official-source-links,
@@ -3211,7 +3211,7 @@ h3 {
 
 .rounding-line b {
   max-width: 100px;
-  color: #33415a;
+  color: #0f172a;
   font-size: 12px;
   line-height: 1.25;
   text-align: center;
@@ -3253,7 +3253,7 @@ h3 {
 
 .visual-source-proof p {
   margin: 0;
-  color: #42516a;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -3472,7 +3472,7 @@ h3 {
   place-items: initial;
   border-radius: 0;
   background: transparent;
-  color: #33415a;
+  color: #0f172a;
   font-size: var(--type-body);
   font-weight: 400;
 }
@@ -3495,7 +3495,7 @@ h3 {
 
 /* Final desktop layout and hierarchy pass: full-width, readable, source-led. */
 .iready-page {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .iready-header {
@@ -3611,7 +3611,7 @@ h3 {
 
 .oa-progression-grid article > p {
   margin: 6px 0 0;
-  color: #42516a;
+  color: #0f172a;
   font-size: var(--type-body);
   line-height: 1.48;
 }
@@ -3731,7 +3731,7 @@ h3 {
 
 .oa-inverse-equations span,
 .oa-decomposition-equation span {
-  color: #5f6b82;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 700;
 }
@@ -3764,7 +3764,7 @@ h3 {
 }
 
 .oa-fluency-note span {
-  color: #42516a;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -3801,7 +3801,7 @@ h3 {
 
 .connection-map-summary p {
   margin: 0;
-  color: #526079;
+  color: #0f172a;
   font-size: var(--type-body);
   line-height: 1.48;
 }
@@ -3853,7 +3853,7 @@ h3 {
 .framework-connections strong {
   display: block;
   margin-bottom: 4px;
-  color: #526079;
+  color: #0f172a;
   font-size: 14px;
 }
 
@@ -3872,7 +3872,7 @@ h3 {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #33415a;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 650;
   line-height: 1.55;
@@ -3887,7 +3887,7 @@ h3 {
   display: block;
   max-width: none;
   margin-top: 10px;
-  color: #42516a;
+  color: #0f172a;
   font-size: 15px;
   line-height: 1.55;
   text-align: left;
@@ -3906,7 +3906,7 @@ h3 {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #42516a;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 650;
 }
@@ -3937,7 +3937,7 @@ h3 {
 }
 
 .strategy-compare span {
-  color: #526079;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 700;
 }

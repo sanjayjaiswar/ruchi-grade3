@@ -58,7 +58,7 @@ button:disabled { opacity: .55; cursor: default; }
 .slot { --tile-rim: #b5b3d0; --tile-fill: #ffffff9b; border-style: dashed; }
 .new-letter { animation: land .36s ease-out; }
 @keyframes land { from { transform: translateY(-8px) scale(.88); } }
-.slot-note { color: #3d536d; min-height: 20px; font-size: 14px; margin-top: 6px; }
+.slot-note { color: #0f172a; min-height: 20px; font-size: 14px; margin-top: 6px; }
 .demo { margin-top: 12px; border-top: 1px solid var(--rim); padding-top: 10px; }
 .demo p { margin: 4px 0 8px; }
 .demo-progress button { font-size: 14px; }

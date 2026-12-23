@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid #935400;outline-offset:2px}
 .hint,.success{background:#fff3d1;color:#443410;border-radius:.48rem;padding:.4rem .57rem}
 .success{background:#e9f8ef;color:#1a4d31}
 .success .choices{margin-top:.32rem}
-.prediction small{font-size:.82rem;color:#3c566f}
+.prediction small{font-size:.82rem;color:#334155}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.point{transition:none}}
 

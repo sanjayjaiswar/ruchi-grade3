@@ -1,6 +1,6 @@
 :host {
   --iready-ink: #172033;
-  --iready-muted: #5f6b82;
+  --iready-muted: #334155;
   --iready-caption: #475569;
   --iready-meta: #52647f;
   --iready-blue: #2f68eb;
@@ -55,7 +55,7 @@
 }
 
 .iready-source-boundary-groups strong {
-  color: #334155;
+  color: #0f172a;
   font-size: 16px;
   font-weight: 600;
   line-height: 22px;

@@ -50,7 +50,7 @@
 .time-card.is-unmatched {
   border-style: dashed;
   background: #f7f7f7;
-  color: #5f6368;
+  color: #0f172a;
 }
 
 .time-card.is-provided {
@@ -71,7 +71,7 @@
 }
 
 .time-card.is-unmatched span {
-  color: #6b7280;
+  color: #0f172a;
 }
 
 .library-clock,

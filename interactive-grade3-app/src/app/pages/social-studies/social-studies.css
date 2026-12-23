@@ -9,8 +9,8 @@ h1 { margin: 0; font-size: 1.8125rem; letter-spacing: -.02em; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.2rem; }
 h4 { font-size: 1.0625rem; }
-p { margin: 0 0 .65rem; color: #34445d; }
-.eyebrow { font-size: .875rem; color: #47546b; font-weight: 700; }
+p { margin: 0 0 .65rem; color: #0f172a; }
+.eyebrow { font-size: .875rem; color: #334155; font-weight: 700; }
 .overview-intro { margin-bottom: 16px; }
 .overview-intro p { margin: .3rem 0; font-size: 1.0625rem; }
 .overview-meta { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .875rem; }
@@ -27,7 +27,7 @@ p { margin: 0 0 .65rem; color: #34445d; }
 .lesson-rail { margin: 0 0 10px; }
 .lesson-rail a, .expectation-nav a, .lesson-footer button {
   display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 7px 11px;
-  border: 1px solid #bbc9da; border-radius: 8px; background: #fff; color: #24344b; font: inherit;
+  border: 1px solid #bbc9da; border-radius: 8px; background: #fff; color: #0f172a; font: inherit;
   font-weight: 650; white-space: nowrap; text-decoration: none;
 }
 .lesson-rail a span, .expectation-nav a span { color: var(--rail-accent, var(--accent)); font-size: .875rem; }
@@ -62,7 +62,7 @@ p { margin: 0 0 .65rem; color: #34445d; }
 .takeaway strong { display: block; }
 .lesson-footer { margin-top: 12px; padding-top: 12px; border-top: 1px solid #d6dfeb; font-size: .9375rem; }
 .lesson-footer button { cursor: pointer; white-space: normal; }
-summary { cursor: pointer; font-weight: 700; color: #24344b; }
+summary { cursor: pointer; font-weight: 700; color: #0f172a; }
 button:focus-visible, summary:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .lesson-reading, .social-learning-lab, .standards-matrix, .daily-teaching-plan { padding: 12px; border: 1px solid #ced9e8; border-radius: 8px; margin: 12px 0; }
 .daily-teaching-plan, .standards-matrix { background: #fff; }
@@ -70,7 +70,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #2563eb; outlin
 .daily-topic-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 9px; margin-block: 10px; }
 .daily-topic-grid > a { display: block; padding: 10px; border: 1px solid #cbd7e6; border-radius: 8px; }
 .daily-topic-grid > a.current-topic { border-color: #7354a0; background: #f4effa; }
-.daily-topic-grid span { display: block; font-size: .875rem; color: #43546b; }
+.daily-topic-grid span { display: block; font-size: .875rem; color: #0f172a; }
 .daily-topic-grid p { margin: 2px 0 0; }
 .matrix-scroll { overflow-x: auto; }
 .standards-matrix table { border-collapse: collapse; width: 100%; min-width: 600px; }
@@ -113,12 +113,12 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #2563eb; outlin
 .subject-brand { display:flex; align-items:center; gap:10px; color:#172033; line-height:1.2; }
 .subject-brand strong,.subject-brand small,.subject-location strong,.subject-location small { display:block; }
 .subject-brand strong { font-size:1.0625rem; }
-.subject-brand small { margin-top:3px; font-size:.875rem; color:#465870; font-weight:650; }
+.subject-brand small { margin-top:3px; font-size:.875rem; color:#334155; font-weight:650; }
 .subject-mark { width:45px; height:45px; flex:none; display:grid; place-items:center; color:#fff; background:linear-gradient(145deg,#3b82f6,#174ea6); border-radius:11px; font-size:1rem; font-weight:850; }
 .subject-location { border-left:1px solid #ced9e7; padding-left:13px; line-height:1.25; }
-.subject-location small { color:#465870; font-size:.875rem; font-weight:650; }
-.subject-location strong { font-size:1rem; color:#1e2f49; margin-top:3px; }
-.subject-location strong > span { color:#4c5f78; font-weight:600; }
+.subject-location small { color:#334155; font-size:.875rem; font-weight:650; }
+.subject-location strong { font-size:1rem; color:#0f172a; margin-top:3px; }
+.subject-location strong > span { color:#0f172a; font-weight:600; }
 .subject-links { grid-column:3; min-width:0; display:flex; align-items:center; gap:6px; overflow-x:auto; padding:2px 1px 4px; white-space:nowrap; }
 .subject-links a { display:inline-flex; align-items:center; gap:6px; min-height:43px; flex:none; padding:5px 12px; border:1px solid #b5c5da; border-radius:9px; background:#fff; color:#164daa; font-size:.9375rem; font-weight:725; }
 .subject-links .all-lessons { border-color:#446bba; background:#edf4ff; }
@@ -131,11 +131,11 @@ main.lesson-page { padding:8px 0 20px; }
 .lesson-command .expectation-nav { justify-content:safe center; padding:1px 2px 7px; margin:0; }
 .expectation-nav a { display:grid; justify-items:center; gap:1px; line-height:1.25; padding:7px 12px 6px; min-height:50px; }
 .expectation-nav a strong { font-weight:700; font-size:.9375rem; }
-.expectation-nav a span { color:#475b76; font-size:.875rem; }
+.expectation-nav a span { color:#0f172a; font-size:.875rem; }
 .expectation-nav a[aria-current] { background:#edf4ff; border-color:#2b5fbd; box-shadow:inset 0 0 0 1px #2b5fbd; }
 .adjacent-topics { display:flex; gap:5px; padding-bottom:6px; }
 .adjacent-topics a,.adjacent-topics > span { display:grid; place-items:center; width:43px; height:43px; background:#2b5ed3; color:#fff; border-radius:9px; font-size:1.5rem; text-decoration:none; line-height:1; }
-.adjacent-topics > span { background:#e5ebf4; color:#52647e; }
+.adjacent-topics > span { background:#e5ebf4; color:#0f172a; }
 .expectation-detail { padding:0; overflow:hidden; box-shadow:0 5px 18px #1720330b; }
 .lesson-footer { margin:0; border-top:1px solid #d0dcec; padding:8px 12px; background:#f3f7fc; }
 .lesson-footer p { margin:6px 0; }
@@ -147,8 +147,8 @@ main.lesson-page { padding:8px 0 20px; }
 .topic-card { display:block; background:#fff; border:1px solid #b5c4d7; border-top:4px solid var(--accent); padding:0; overflow:hidden; box-shadow:0 2px 5px #1720330a; }
 .chapter-card-heading { display:flex; align-items:center; gap:9px; padding:10px; border-bottom:1px solid #d3ddeb; background:#fff; }
 .chapter-card-heading h2 { margin:0 0 2px; font-size:1.125rem; }
-.chapter-card-heading h2 a { color:#1d2e48; }
-.chapter-card-heading div > span { color:#435773; font-size:.875rem; }
+.chapter-card-heading h2 a { color:#0f172a; }
+.chapter-card-heading div > span { color:#0f172a; font-size:.875rem; }
 .chapter-count { display:grid; place-items:center; width:38px; height:38px; flex:none; border-radius:8px; background:var(--soft); color:var(--accent); font-weight:800; }
 .chapter-preview { margin:8px auto 0; width:calc(100% - 18px); aspect-ratio:864 / 302; object-fit:contain; }
 .chapter-question { margin:8px 10px; }

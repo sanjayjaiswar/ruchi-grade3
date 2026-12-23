@@ -1,9 +1,9 @@
 :host{display:block;min-width:0}
 .story{--ink:#193a4d;--border:#bed8d6;color:var(--ink);border:1px solid var(--border);border-radius:1rem;background:#fffdf7;padding:clamp(.65rem,2vw,1.15rem);font:1rem/1.45 Arial,sans-serif;max-width:63rem}
 .story-head{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap;margin-bottom:.65rem}
-.chapter{font-size:.875rem;letter-spacing:.025em;font-weight:750;color:#365f64;margin:0 0 .08rem}
+.chapter{font-size:.875rem;letter-spacing:.025em;font-weight:750;color:#0f172a;margin:0 0 .08rem}
 .story-head h2{font-size:clamp(1.24rem,2.8vw,1.9rem);line-height:1.14;margin:0;color:var(--ink)}
-.mission{margin:0;font-size:1rem;color:#234f48}
+.mission{margin:0;font-size:1rem;color:#0f172a}
 figure{margin:0;border:1px solid var(--border);border-radius:.75rem;background:#fff;overflow:hidden}
 .pond{display:block;width:100%;max-height:340px;background:#f0fbff}
 .number{font:800 23px Arial,sans-serif;fill:#244c62}
@@ -13,7 +13,7 @@ figcaption{display:flex;gap:.3rem .85rem;flex-wrap:wrap;align-items:baseline;pad
 .math-result{font-weight:800}
 figcaption p{margin:0}
 .story-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
-button{min-height:44px;min-width:44px;font:700 .96rem/1.25 Arial,sans-serif;color:#214b45;background:#f4faf6;border:1px solid #99bfa9;border-radius:.58rem;padding:.35rem .66rem;cursor:pointer}
+button{min-height:44px;min-width:44px;font:700 .96rem/1.25 Arial,sans-serif;color:#0f172a;background:#f4faf6;border:1px solid #99bfa9;border-radius:.58rem;padding:.35rem .66rem;cursor:pointer}
 button.play{background:#c5f1ba;border-color:#6bae74}
 button:disabled{opacity:.56;cursor:default}
 button:focus-visible{outline:3px solid #53398d;outline-offset:2px}

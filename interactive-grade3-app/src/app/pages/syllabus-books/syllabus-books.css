@@ -1,6 +1,6 @@
 :host {
   --ink: #172033;
-  --muted: #58647a;
+  --muted: #334155;
   --line: #d4dce9;
   --teal: #0f766e;
   --teal-dark: #115e59;
@@ -69,7 +69,7 @@
 
 .reference-brand small {
   margin-top: 3px;
-  color: #677287;
+  color: #334155;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.3;
@@ -260,7 +260,7 @@ h1, h2, h3, p {
 }
 
 .scope-note strong { color: #8a4b00; }
-.scope-note p { margin: 0; color: #665333; }
+.scope-note p { margin: 0; color: #0f172a; }
 
 .overview-grid {
   display: grid;
@@ -313,12 +313,12 @@ h1, h2, h3, p {
 }
 
 .book-topline { display: flex; justify-content: space-between; gap: 9px; }
-.book-topline small { color: #667085; }
+.book-topline small { color: #334155; }
 .book-card h2 { margin: 15px 0 6px; font-size: 20px; font-weight: 700; line-height: 1.3; }
 .book-card > p { margin: 0 0 15px; color: var(--muted); font-size: 15px; }
 .book-card dl { display: grid; gap: 8px; margin: auto 0 16px; }
 .book-card dl div { display: grid; gap: 1px; }
-.book-card dt { color: #667085; font-size: 13px; font-weight: 650; }
+.book-card dt { color: #0f172a; font-size: 13px; font-weight: 650; }
 .book-card dd { margin: 0; font-size: 15px; font-weight: 700; }
 
 .book-card > a,
@@ -336,7 +336,7 @@ h1, h2, h3, p {
   padding: 13px 15px;
   border-radius: 9px;
   background: #f3f6fa;
-  color: #556176;
+  color: #0f172a;
   font-size: 14px;
 }
 
@@ -352,7 +352,7 @@ h1, h2, h3, p {
 }
 
 .classroom-boundary strong { color: #8a4b00; white-space: nowrap; }
-.classroom-boundary p { margin: 0; color: #665333; }
+.classroom-boundary p { margin: 0; color: #0f172a; }
 
 .classroom-grid {
   display: grid;
@@ -395,7 +395,7 @@ h1, h2, h3, p {
 }
 
 .classroom-card-heading small {
-  color: #68758a;
+  color: #334155;
   font-size: 13px;
   font-weight: 700;
 }
@@ -412,7 +412,7 @@ h1, h2, h3, p {
   position: relative;
   padding: 10px 0 10px 20px;
   border-bottom: 1px solid #edf1f5;
-  color: #39465a;
+  color: #0f172a;
   font-size: 15px;
 }
 
@@ -427,11 +427,11 @@ h1, h2, h3, p {
   padding: 14px 16px;
   border-left: 4px solid #64748b;
   background: #f7f9fc;
-  color: #526075;
+  color: #0f172a;
   font-size: 14px;
 }
 
-.transcription-note strong { color: #334155; white-space: nowrap; }
+.transcription-note strong { color: #0f172a; white-space: nowrap; }
 
 .pacing-note {
   display: flex;
@@ -468,7 +468,7 @@ h1, h2, h3, p {
 }
 
 .unit-card summary::-webkit-details-marker { display: none; }
-.unit-card summary::after { content: '+'; color: #667085; font-size: 23px; }
+.unit-card summary::after { content: '+'; color: #0f172a; font-size: 23px; }
 .unit-card[open] summary::after { content: '−'; }
 
 .unit-number,
@@ -493,7 +493,7 @@ h1, h2, h3, p {
 
 .unit-title small,
 .unit-total small,
-.lesson-title small { color: #667085; font-size: 13px; }
+.lesson-title small { color: #334155; font-size: 13px; }
 
 .unit-title strong { margin: 2px 0; font-size: 19px; }
 .unit-title em { color: var(--muted); font-size: 14px; font-style: normal; }
@@ -518,7 +518,7 @@ h1, h2, h3, p {
 }
 
 .unit-context span { color: var(--teal-dark); font-size: 13px; font-weight: 700; }
-.unit-context strong { color: #334155; font-size: 14px; }
+.unit-context strong { color: #0f172a; font-size: 14px; }
 
 .lesson-table { margin-bottom: 15px; border-top: 1px solid #e4e9f0; }
 
@@ -533,8 +533,8 @@ h1, h2, h3, p {
   border-bottom: 1px solid #e4e9f0;
 }
 
-.lesson-header { min-height: 38px; color: #667085; font-size: 13px; font-weight: 700; }
-.lesson-row > span:not(.lesson-number):not(.lesson-title) { color: #526075; font-size: 14px; }
+.lesson-header { min-height: 38px; color: #0f172a; font-size: 13px; font-weight: 700; }
+.lesson-row > span:not(.lesson-number):not(.lesson-title) { color: #0f172a; font-size: 14px; }
 .lesson-number { width: 32px; height: 32px; font-size: 13px; }
 .lesson-title strong { font-size: 15px; }
 

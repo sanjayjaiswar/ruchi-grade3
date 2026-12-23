@@ -20,7 +20,7 @@ progress{display:block;width:100%;height:5px;accent-color:var(--accent)}
 .track{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:8px 10px;min-height:92px}
 .track>span{font-size:14px;font-weight:650;color:var(--accent);display:block;margin-bottom:4px}
 .track.waiting{background:#fafbfd;border-style:dashed}
-.track .placeholder{font-weight:460;color:#495c74}
+.track .placeholder{font-weight:460;color:#0f172a}
 .chips{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px}
 .chip{background:white;border:1px solid var(--line);border-radius:7px;padding:4px 8px;max-width:100%;font-size:clamp(16px,2.2vw,23px);line-height:1.35;overflow-wrap:anywhere}
 .target{background:var(--soft);color:var(--accent);font-weight:800;border-bottom:2px solid var(--accent)}

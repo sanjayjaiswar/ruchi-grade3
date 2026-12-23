@@ -2,7 +2,7 @@
   display: block;
   min-height: 100vh;
   color: #172033;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   background: #f5f7fa;
@@ -91,9 +91,9 @@
 }
 .reading-icon { font-family: Georgia, serif; }
 .subject-card-heading { min-width: 0; }
-.subject-kicker { display: block; color: #47546b; font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 3px; }
+.subject-kicker { display: block; color: #0f172a; font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 3px; }
 .subject-card h2, .subject-card h3 { margin: 0; font-size: 28px; font-weight: 780; line-height: 1.13; letter-spacing: -0.015em; }
-.subject-card p { margin: 0 0 12px; color: #3f4d63; font-size: 17px; }
+.subject-card p { margin: 0 0 12px; color: #0f172a; font-size: 17px; }
 .subject-details { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0 0 14px; list-style: none; font-size: 14px; }
 .subject-details a { color: #0759c7; text-underline-offset: 3px; }
 .subject-title-link { color: #0759c7; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
@@ -190,7 +190,7 @@ a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
   font-size: 15px;
   line-height: 1.35;
   background: transparent;
-  color: #47546b;
+  color: #0f172a;
 }
 .portal-page .subject-card h2 {
   font-size: 28px;
@@ -261,7 +261,7 @@ a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
  background:#fff;border:1px solid #d4dce7;border-top:3px solid var(--accent);box-shadow:none;
 }
 .portal-page .subject-card .subject-kicker{
- color:#4f5d70;background:transparent;border:0;border-radius:0;padding:0;
+ color:#0f172a;background:transparent;border:0;border-radius:0;padding:0;
  font-weight:550;font-size:15px;line-height:1.35;
 }
 .portal-page .subject-icon{background:var(--soft);color:var(--accent-end)}
@@ -284,4 +284,4 @@ a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
  border-radius:5px;padding:2px 7px;font-weight:650;font-size:15px;line-height:1.3;
 }
 .portal-page .subject-icon{background:var(--soft);color:var(--accent-end)}
-.portal-page .subject-card p{color:#354359}
+.portal-page .subject-card p{color:#0f172a}

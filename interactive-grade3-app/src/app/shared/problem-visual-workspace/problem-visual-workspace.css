@@ -25,11 +25,11 @@
   border-left: 4px solid #7b8ca8;
   border-radius: 9px;
   background: #f7f9fc;
-  color: #526078;
+  color: #0f172a;
 }
 
 .visual-source-note strong {
-  color: #263750;
+  color: #0f172a;
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
@@ -75,7 +75,7 @@
 }
 
 .visual-header span {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 560;
 }
@@ -113,7 +113,7 @@
 .place-value-block-group b {
   flex-basis: 100%;
   margin-top: 4px;
-  color: #344767;
+  color: #0f172a;
   font-size: 14px;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .visual-place-value-caption {
-  color: #405270;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 650;
 }
@@ -318,7 +318,7 @@
 }
 
 .unknown-riddle-decoder em {
-  color: #3c4043;
+  color: #0f172a;
   font-size: clamp(11px, 1vw, 14px);
   font-style: normal;
   font-weight: 700;
@@ -389,7 +389,7 @@
 }
 
 .source-response-lines > b {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 750;
 }
@@ -508,7 +508,7 @@
 }
 
 .source-response-sketch > span {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 750;
 }
@@ -535,7 +535,7 @@
   border: 1px solid #5f6368;
   border-radius: 999px;
   background: #ffffff;
-  color: #3c4043;
+  color: #0f172a;
   font: inherit;
   font-size: 12px;
   font-weight: 750;
@@ -576,7 +576,7 @@
 }
 
 .optional-response-tools > summary small {
-  color: #64748b;
+  color: #334155;
   font-size: 13px;
   font-weight: 650;
 }
@@ -597,7 +597,7 @@
 }
 
 .optional-written-response > span {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 750;
 }
@@ -728,7 +728,7 @@
   border: 1px solid #9aa0a6;
   border-radius: 999px;
   background: #ffffff;
-  color: #3c4043;
+  color: #0f172a;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -753,7 +753,7 @@
 }
 
 .visual-source-crop figcaption {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
@@ -851,7 +851,7 @@
 
 .visual-source-model-reasoning small,
 .visual-source-model figcaption {
-  color: #52627b;
+  color: #334155;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
@@ -989,7 +989,7 @@
 }
 
 .visual-official-organizer figcaption {
-  color: #52627b;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
@@ -1027,7 +1027,7 @@
   border: 2px solid transparent;
   border-radius: 8px;
   background: rgb(255 255 255 / 72%);
-  color: #203653;
+  color: #0f172a;
   font: 700 15px/1.2 Arial, Helvetica, sans-serif;
   cursor: pointer;
 }
@@ -1057,7 +1057,7 @@
   border: 1px solid #c8d8f0;
   border-radius: 10px;
   background: #f7faff;
-  color: #52627b;
+  color: #0f172a;
 }
 
 .official-hotspot-equation.is-complete {
@@ -1071,7 +1071,7 @@
 }
 
 .visual-official-hotspot figcaption {
-  color: #52627b;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
@@ -1138,7 +1138,7 @@
   transition: background .18s ease, color .18s ease, transform .18s ease;
 }
 
-.perimeter-side span { color: #68758a; font-size: 14px; line-height: 1.2; text-transform: uppercase; }
+.perimeter-side span { color: #0f172a; font-size: 14px; line-height: 1.2; text-transform: uppercase; }
 .perimeter-side b { font-size: 18px; }
 .perimeter-side:hover,
 .perimeter-side:focus-visible { transform: scale(1.04); outline: 3px solid rgb(242 140 40 / 24%); }
@@ -1166,12 +1166,12 @@
   border: 1px solid #c9d8ee;
   border-radius: 12px;
   background: #f7faff;
-  color: #53637b;
+  color: #0f172a;
 }
 
 .perimeter-equation.is-complete { border-color: #398b4f; background: #edf7ef; }
 .perimeter-equation strong { color: #163d77; font-size: 20px; }
-.visual-perimeter-path figcaption { color: #53637b; font-size: 14px; font-weight: 650; }
+.visual-perimeter-path figcaption { color: #0f172a; font-size: 14px; font-weight: 650; }
 
 .sr-only {
   position: absolute;
@@ -1209,7 +1209,7 @@
 }
 
 .estimate-workbook-toolbar span {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 700;
 }
@@ -1316,7 +1316,7 @@
   padding: 3px 7px;
   border-radius: 999px;
   background: #f1f3f4;
-  color: #5f6368;
+  color: #334155;
   font-size: 10px;
   font-weight: 760;
 }
@@ -1330,7 +1330,7 @@
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid #c7ceda;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
@@ -1367,7 +1367,7 @@
 .estimate-distance-reasoning > article > p,
 .estimate-conclusion {
   margin: 0;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.4;
@@ -1386,7 +1386,7 @@
 
 .blank-distance-reasoning p {
   margin: 0;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 650;
 }
@@ -1408,7 +1408,7 @@
   position: absolute;
   top: -8px;
   left: 0;
-  color: #5f6368;
+  color: #0f172a;
   font-size: 9px;
   font-weight: 750;
   content: 'exact';
@@ -1517,7 +1517,7 @@
 }
 
 .visual-addition-group > header span {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 560;
 }
@@ -1614,7 +1614,7 @@
 }
 
 .visual-addition-bridge i {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 14px;
   font-style: normal;
   font-weight: 800;
@@ -1642,7 +1642,7 @@
 }
 
 .visual-addition-algorithm .is-head b {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 10px;
   text-transform: none;
 }
@@ -1704,7 +1704,7 @@
 }
 
 .visual-addition-compound em {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-style: normal;
   font-weight: 650;
@@ -1722,7 +1722,7 @@
   gap: 4px;
   margin: 0;
   padding-left: 20px;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 560;
 }
@@ -2590,7 +2590,7 @@
 }
 
 .visual-number-bond-parts em {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 11px;
   font-style: normal;
 }
@@ -2600,7 +2600,7 @@
 }
 
 .visual-number-bond > small {
-  color: #5f6368;
+  color: #334155;
   font-weight: 560;
   text-align: center;
 }
@@ -2934,7 +2934,7 @@
 
 .visual-floor-room em,
 .visual-geometry-shape em {
-  color: #3c4043;
+  color: #0f172a;
   font-size: clamp(10px, 1.1vw, 13px);
   font-style: normal;
   font-weight: 720;
@@ -2943,7 +2943,7 @@
 
 .visual-floor-room small,
 .visual-geometry-shape small {
-  color: #5f6368;
+  color: #334155;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.1;
@@ -3071,7 +3071,7 @@
 }
 
 .visual-line-plot small {
-  color: #5f6368;
+  color: #334155;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
@@ -3176,7 +3176,7 @@
 }
 
 .visual-data-chart small {
-  color: #5f6368;
+  color: #334155;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
@@ -3446,7 +3446,7 @@
 
 .visual-solution-parts p {
   margin: 0;
-  color: #5f6368;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
@@ -3496,7 +3496,7 @@
 }
 
 .visual-tape span em {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 11px;
   font-style: normal;
   font-weight: 600;
@@ -3529,7 +3529,7 @@
 }
 
 .visual-tape .visual-tape-top-parts em {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 10px;
   font-style: normal;
   font-weight: 700;
@@ -3544,11 +3544,11 @@
 
 .visual-tape span.is-muted {
   background: #f1f3f4;
-  color: #5f6368;
+  color: #334155;
 }
 
 .visual-tape span.is-blank {
-  color: #5f6368;
+  color: #0f172a;
 }
 
 .visual-tape-braces {
@@ -3571,7 +3571,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 650;
 }
@@ -3591,7 +3591,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 650;
   line-height: 1.25;
@@ -3612,7 +3612,7 @@
 
 .visual-tape .visual-tape-braces em {
   display: block;
-  color: #5f6368;
+  color: #0f172a;
   font-size: 12px;
   font-style: normal;
   font-weight: 650;
@@ -3648,7 +3648,7 @@
   border: 1px solid #d2d9e6;
   border-radius: 999px;
   background: #ffffff;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 620;
 }
@@ -3787,7 +3787,7 @@
 }
 
 .visual-source-directions span {
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 530;
   line-height: 1.35;
@@ -3821,7 +3821,7 @@
 }
 
 :host-context(.lesson-m2-l2) .visual-time-line > small {
-  color: #3c4043;
+  color: #334155;
   font-size: 14px;
 }
 
@@ -3897,7 +3897,7 @@
 }
 
 :host-context(.lesson-m2-l3) .visual-time-line > small {
-  color: #3c4043;
+  color: #334155;
   font-size: 14px;
   font-weight: 520;
 }
@@ -3925,7 +3925,7 @@
 
 :host-context(.lesson-m2-l3) .visual-clock small {
   grid-column: 1 / -1;
-  color: #3c4043;
+  color: #334155;
   font-size: 14px;
   font-weight: 520;
 }
@@ -5529,7 +5529,7 @@
 .visual-pv-sum > strong {
   display: grid;
   place-items: center end;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
   text-align: right;
 }
@@ -6119,7 +6119,7 @@
 .interactive-expression-status {
   justify-self: center;
   margin: 0;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 750;
 }
@@ -6210,7 +6210,7 @@
 .visual-expression-match-labels {
   display: flex;
   justify-content: space-between;
-  color: #5f6368;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 650;
   text-transform: none;
@@ -6267,7 +6267,7 @@
 }
 
 .visual-expression-match-key b {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 600;
 }
@@ -6830,7 +6830,7 @@
   gap: 8px;
   align-items: center;
   max-width: 620px;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 13px;
 }
 
@@ -6850,7 +6850,7 @@
 .visual-stopwatch-elapsed i {
   position: relative;
   min-height: 22px;
-  color: #5f6368;
+  color: #0f172a;
   font-style: normal;
   font-weight: 500;
   text-align: center;
@@ -6898,7 +6898,7 @@
   border: 1px solid #d2d9e6;
   border-radius: 6px;
   background: #ffffff;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 500;
 }
@@ -6981,7 +6981,7 @@
 }
 
 .visual-stopwatch small {
-  color: #3c4043;
+  color: #334155;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
@@ -6998,7 +6998,7 @@
 }
 
 .visual-time-line > small {
-  color: #5f6368;
+  color: #334155;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
@@ -7025,7 +7025,7 @@
   border: 1px solid #d2d9e6;
   border-radius: 999px;
   background: #ffffff;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
@@ -7114,7 +7114,7 @@
 }
 
 .visual-measurement em {
-  color: #3c4043;
+  color: #0f172a;
   font-style: normal;
   font-weight: 560;
 }
@@ -7169,7 +7169,7 @@
   right: 6px;
   bottom: 8px;
   left: 6px;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 12px;
 }
 
@@ -7283,13 +7283,13 @@
   gap: 5px;
   margin: 0;
   padding-left: 22px;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 14px;
   line-height: 1.4;
 }
 
 .visual-measurement small {
-  color: #5f6368;
+  color: #334155;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
@@ -7561,7 +7561,7 @@
 
 :host-context(.lesson-m2-l13) .visual-number-line.is-vertical small {
   max-width: 220px;
-  color: #3c4043;
+  color: #334155;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -8080,7 +8080,7 @@
 
 .unit-form-workspace-prompt {
   margin: 0;
-  color: #3c4043;
+  color: #0f172a;
   font-size: clamp(16px, 1vw, 19px);
   font-weight: 560;
   line-height: 1.45;
@@ -8575,10 +8575,10 @@
 }
 .problem-visual-workspace.is-pen-practice .try-it-typed-note { gap: .25rem; }
 .problem-visual-workspace.is-pen-practice .try-it-typed-note > span {
-  color: #344966;
+  color: #0f172a;
   font-size: .9rem;
 }
-.try-it-typed-note > span small { color: #526681; font-size: inherit; font-weight: 500; }
+.try-it-typed-note > span small { color: #334155; font-size: inherit; font-weight: 500; }
 .problem-visual-workspace.is-pen-practice .try-it-typed-note textarea {
   box-sizing: border-box;
   min-height: 3.25rem;

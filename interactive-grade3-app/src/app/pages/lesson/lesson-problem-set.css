@@ -325,7 +325,7 @@
 .module-frame-scale span {
   position: relative;
   padding-top: 22px;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 12px;
   font-weight: 720;
   text-align: center;
@@ -421,7 +421,7 @@
 
 .module-frame-data small {
   margin-top: 4px;
-  color: #3c4043;
+  color: #334155;
   font-size: 12px;
   font-weight: 720;
 }
@@ -916,7 +916,7 @@
 
 .m2-l1-lab-steps p {
   margin: 0;
-  color: #3c4043;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
@@ -6452,7 +6452,7 @@ summary.source-pages-heading {
 }
 
 .lesson19-array-grid header span {
-  color: #5f6368;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 650;
   line-height: 1.25;
@@ -6525,7 +6525,7 @@ summary.source-pages-heading {
 }
 
 .lesson19-match-strip em {
-  color: #5f6368;
+  color: #0f172a;
   font-style: normal;
   font-size: 13px;
 }

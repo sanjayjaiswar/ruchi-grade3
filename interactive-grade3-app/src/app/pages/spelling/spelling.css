@@ -45,7 +45,7 @@ input { width: 100%; padding: 11px 13px; border: 1px solid #9ca9b8; border-radiu
 .lesson-copy .lesson-action { color: var(--primary-strong); font-weight: 700; text-decoration: underline; }
 .saved-practice { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 22px; border: 1px solid #c8d8d0; border-radius: 12px; background: #edf5f1; }
 .saved-practice h2 { font-size: 20px; }
-.saved-practice p { color: #53645d; margin-top: 6px; }
+.saved-practice p { color: #0f172a; margin-top: 6px; }
 .saved-practice a { flex-shrink: 0; font-weight: 700; }
 .reference-details { margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--color-border); }
 summary { cursor: pointer; font-weight: 700; }
@@ -136,10 +136,10 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 @media (max-width: 1100px) { .lesson-bar { grid-template-columns: 1fr; } .view-tabs { border-left: 0; } .lesson-open { --page-height: max(320px, calc(100dvh - 350px)); } .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .solution-layout, .page-zoomed .solution-layout, .study-overview { grid-template-columns: 1fr; } .solution-section { max-height: none; } .page-tools { margin-left: 0; } .study-footer, .study-heading, .app-header { flex-wrap: wrap; } .lesson-grid { grid-template-columns: 1fr; } .hero-tiles { display: none; } .view-tabs { gap: 4px; } .view-tabs button { padding: 5px; } }
 
-.word-meaning { margin: 4px 0 2px; font-size: 18px; line-height: 1.5; color: #242d3a; }
+.word-meaning { margin: 4px 0 2px; font-size: 18px; line-height: 1.5; color: #0f172a; }
 .word-meaning a { white-space: nowrap; font-size: 14px; }
 
-.dictionary-label { margin: -4px 0 10px; font-size: 15px; color: #3d485a; }
+.dictionary-label { margin: -4px 0 10px; font-size: 15px; color: #0f172a; }
 
 .spelling-reviews { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: 12px; }
 .spelling-reviews summary { cursor: pointer; font-weight: 750; font-size: 17px; }
@@ -163,8 +163,8 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .lesson-group.leaf { --group-accent:#34a853; --group-ink:#0d652d; --group-soft:#e6f4ea; }
 .lesson-group.grape { --group-accent:#fbbc04; --group-ink:#714600; --group-soft:#fef7e0; }
 .group-heading { display:flex; align-items:center; gap:10px; padding:11px 12px; border-bottom:1px solid #cbd5e1; border-radius:11px 11px 0 0; box-shadow:inset 0 3px var(--group-accent); }
-.group-heading h2 { color:#26364c; font-size:1.125rem; font-weight:600; }
-.group-heading div > span { color:#49596d; font-size:.875rem; font-weight:400; }
+.group-heading h2 { color:#0f172a; font-size:1.125rem; font-weight:600; }
+.group-heading div > span { color:#0f172a; font-size:.875rem; font-weight:400; }
 .group-art { flex:none; display:grid; place-items:center; min-width:54px; min-height:38px; padding:4px 6px; border-radius:8px; background:var(--group-soft); color:var(--group-ink); box-shadow:inset 0 -3px var(--group-accent); font-size:.875rem; font-weight:500; white-space:nowrap; }
 .spelling-tiles { display:grid; gap:7px; padding:9px; }
 .subject-card.spelling-tile { flex-direction:row; align-items:flex-start; gap:9px; text-decoration:none; padding:7px 8px; background:linear-gradient(110deg, #fff 0%, var(--group-soft) 100%); border:1px solid #aab7c7; border-radius:8px; }
@@ -173,7 +173,7 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .spelling-tile .tile-copy { min-width:0; }
 .subject-card.spelling-tile h3 { font-size:1.0625rem; font-weight:400; line-height:1.4; letter-spacing:normal; }
 .catalog-page .app-header nav { font-weight:500; }
-.spelling-tile p { margin:2px 0 0; color:#252e3d; font-size:1rem; line-height:1.35; }
+.spelling-tile p { margin:2px 0 0; color:#0f172a; font-size:1rem; line-height:1.35; }
 .letter-art { display:inline-flex; align-items:center; gap:3px; }
 .letter-art span { display:grid; place-items:center; width:24px; height:27px; border-radius:6px; font-size:1rem; font-weight:850; }
 .letter-art span:nth-child(1) { background:#4285f4; color:#151b29; transform:rotate(-7deg); }
@@ -224,7 +224,7 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
   white-space: nowrap;
 }
 .lesson-bar .lesson-heading h1 { margin: 0 0 2px; font-size: 17px; font-weight: 700; line-height: 1.25; }
-.lesson-bar .lesson-heading p { color: #485d75; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.lesson-bar .lesson-heading p { color: #0f172a; font-size: 13px; font-weight: 500; line-height: 1.35; }
 .lesson-bar .lesson-heading p a { font-weight: 650; }
 .lesson-bar .view-tabs { background: #f7faff; }
 .lesson-bar .view-tabs button {
@@ -256,7 +256,7 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .lesson-bar .view-tabs button.active::before { height: 5px; }
 .lesson-bar .view-tabs button:focus-visible { outline: 2px dashed #573521; outline-offset: 2px; }
 .lesson-bar .view-tabs strong { font-size: 15px; font-weight: 700; }
-.lesson-bar .view-tabs small { color: #485d75; font-size: 12px; font-weight: 600; }
+.lesson-bar .view-tabs small { color: #334155; font-size: 12px; font-weight: 600; }
 .focused .lesson-bar .spelling-location { border: 0; padding: 5px 10px; }
 .focused .lesson-bar { display: grid; grid-template-columns: minmax(235px,.6fr) minmax(0,1fr); }
 
@@ -318,7 +318,7 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 .spelling-page {
   --spelling-chrome-line: #d7dceb;
   --spelling-chrome-ink: #172033;
-  --spelling-chrome-muted: #47566a;
+  --spelling-chrome-muted: #334155;
   --spelling-chrome-link: #174ea6;
 }
 .spelling-page:not(.focused) > .app-header {
