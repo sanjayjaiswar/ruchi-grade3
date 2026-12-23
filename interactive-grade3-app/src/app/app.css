@@ -346,8 +346,6 @@
   display: none;
 }
 
-.app-shell:has(app-spelling-page) .topbar,
-.app-shell:has(app-spelling-page) .curriculum-drawer,
 .app-shell:has(app-social-studies-page) .topbar,
 .app-shell:has(app-social-studies-page) .curriculum-drawer,
 .app-shell:has(app-portal-home-page) .topbar,
@@ -375,8 +373,6 @@
   display: none;
 }
 
-.app-shell:has(app-spelling-page) .app-layout,
-.app-shell.drawer-is-collapsed:has(app-spelling-page) .app-layout,
 .app-shell:has(app-social-studies-page) .app-layout,
 .app-shell.drawer-is-collapsed:has(app-social-studies-page) .app-layout,
 .app-shell:has(app-portal-home-page) .app-layout,
@@ -405,7 +401,6 @@
   min-height: 100vh;
 }
 
-.app-shell:has(app-spelling-page) .app-content,
 .app-shell:has(app-social-studies-page) .app-content,
 .app-shell:has(app-portal-home-page) .app-content,
 .app-shell:has(app-reading-home-page) .app-content,
@@ -710,3 +705,7 @@
     display: none;
   }
 }
+
+/* Social Studies and Spelling own their navigation before lazy loading. */
+.app-shell.subject-chrome .app-layout { display: block; }
+.app-shell.subject-chrome .app-content { width: 100%; padding: 0; min-width: 0; }

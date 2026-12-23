@@ -1,0 +1,30 @@
+:host{display:block;min-width:0;margin:8px 0 12px}
+.paint-panel{border:1px solid #b9d2e5;border-radius:12px;background:#f7fbff;color:#152f45;overflow:hidden}
+summary{position:relative;display:list-item;min-height:44px;box-sizing:border-box;padding:10px 14px;font:inherit;font-size:1rem;font-weight:750;color:#17486f;cursor:pointer;background:#e8f4ff}
+summary:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}
+.paint-mark{color:#a94221;margin-inline:5px 4px}
+.page-tag{display:inline-block;margin-inline-start:6px;font-size:.85rem;font-weight:650;color:#39566d;white-space:nowrap}
+.paint-studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center;padding:12px 14px 14px}
+figure{margin:0;min-width:0;max-width:610px;border:1px solid #d8b28f;border-radius:10px;overflow:hidden;background:#fff5e2}
+svg{display:block;width:100%;height:auto;overflow:hidden}
+.svg-label{font:750 18px system-ui,sans-serif;fill:#304351}
+.shelf-label{font-size:15px;fill:#2e603e}
+.paint-can{transition:transform .58s cubic-bezier(.2,.75,.2,1)}
+.paint-coach{min-width:0}
+.paint-context,.paint-return{font-size:1rem;line-height:1.45;color:#375570;margin:0 0 7px}
+.paint-coach h4{font-size:1.22rem;line-height:1.24;margin:4px 0 5px;color:#13354f}
+.paint-directions{font-size:1rem;line-height:1.5;margin:0 0 10px}
+.paint-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+button{min-height:44px;border:1px solid #89b2d4;border-radius:8px;padding:7px 11px;background:#fff;color:#17486f;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#e7f4ff}
+button:disabled{opacity:.55;cursor:default}
+button.paint-primary{background:#1b61b6;color:#fff;border-color:#174c93}
+button.paint-primary:hover:not(:disabled){background:#174c93}
+.paint-return{margin:0}
+@media(max-width:710px){.paint-studio{grid-template-columns:minmax(0,1fr);gap:9px;padding:8px 10px 11px}.paint-coach h4{margin:2px 0 4px}}
+@media(prefers-reduced-motion:reduce){.paint-can{transition:none}}
+
+.paint-listen { margin: 0 1rem 1rem; border-top: 1px solid #d5e2e7; padding-top: .6rem; color: #163d55; }
+.paint-panel .paint-listen>summary { display: list-item; background: none; cursor: pointer; font-size: 1rem; color: #163d55; padding: 0; }
+.paint-listen audio { display: block; width: 300px; max-width: 100%; margin: .4rem 0; }
+.paint-listen p { margin: 0; line-height: 1.4; }

@@ -480,6 +480,8 @@ export type ProblemVisualDataChartSection = {
   }>;
   maxValue?: number;
   axisTicks?: number[];
+  /** Solved graph: make every scale interval a visible segment. */
+  segmentByUnit?: boolean;
   unitSize?: number;
   scaleLabel?: string;
   keyLabel?: string;
@@ -511,6 +513,8 @@ export type ProblemVisualGeometryDiagramSection = {
 export type ProblemVisualArraySection = {
   kind: 'array';
   unitModel?: 'square-unit' | 'ten-rod';
+  /** Solved array: build one full row at a time or deal across rows evenly. */
+  teachingBuild?: 'rows' | 'share';
   label?: string;
   labelAnswers?: string[];
   rows: number;

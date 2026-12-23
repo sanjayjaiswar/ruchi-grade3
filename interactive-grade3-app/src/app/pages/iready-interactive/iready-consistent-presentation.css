@@ -210,3 +210,370 @@
 :host .prep-mastery-controls input { width: 88px; margin-left: 8px; padding: 6px; border: 1px solid #9daaba; border-radius: 6px; }
 :host .prep-mastery-controls span { color: #174d82; }
 :host .prep-reveal-button { margin-top: 7px; }
+
+/* Shared approved lesson shell. Book content, activity cards and page-picker styling stay unchanged. */
+:host .lesson-top-header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: clamp(12px, 2vw, 36px);
+}
+:host .lesson-location {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid #ccd7e4;
+  color: #172b43;
+  line-height: 1.26;
+}
+:host .lesson-location .location-book {
+  font-size: 12px;
+  font-weight: 700;
+  color: #465e77;
+}
+:host .lesson-location .location-position {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  font-size: 16px;
+  font-weight: 750;
+}
+:host .lesson-location .location-page {
+  margin-inline-start: 5px;
+  padding: 2px 8px;
+  border: 1px solid #c6d7ed;
+  border-radius: 6px;
+  background: #e8f1fc;
+  color: #194c91;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+:host .maximized-toolbar .lesson-location { flex: 0 0 auto; padding-left: 0; border: 0; }
+:host .lesson-teaching-supplement { min-width: 0; margin-block: 0 14px; }
+:host .lesson-teaching-supplement .daily-prep-inline { margin: 0 0 10px; }
+:host .lesson-teaching-supplement .daily-prep-inline > summary { font-size: 1rem; }
+
+:host .interactive-page.lesson-focus .compact-lesson-navigation:has(.lesson-breadcrumb-group),
+:host .v2-page.focused-view .compact-lesson-navigation {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+}
+:host .interactive-page.lesson-focus .compact-lesson-navigation .compact-session-tabs,
+:host .v2-page.focused-view .compact-lesson-navigation .compact-session-tabs {
+  display: flex;
+  justify-self: center;
+  max-width: 100%;
+  width: max-content;
+  overflow-x: auto;
+}
+:host .v2-page.focused-view .compact-lesson-navigation .compact-session-tabs button {
+  width: max-content;
+  min-width: 135px;
+  flex: 0 0 auto;
+  grid-template-columns: auto auto;
+}
+:host .v2-page.focused-view .compact-lesson-navigation .compact-session-tabs button small {
+  grid-column: 1 / -1;
+}
+:host .lesson-breadcrumb-group .unit-label-short,
+:host .compact-session-tabs button .session-label-mini { display: none; }
+
+:host .learning-workspace.focused .compact-lesson-command .lesson-heading h2,
+:host .v2-page.focused-view .compact-lesson-command .lesson-title h1 {
+  margin: 0 0 2px;
+  color: #16273d;
+  font-size: 17px !important;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: normal;
+}
+:host .learning-workspace.focused .compact-lesson-command .lesson-heading p,
+:host .v2-page.focused-view .compact-lesson-command .lesson-title p {
+  margin: 0;
+  color: #485d75;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+/* Each control retains its hue as a fine gradient edge; the active outline is 2.6px without any size shift. */
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) button {
+  --edge-start: #147bca;
+  --edge-end: #72c9fa;
+  --edge-dark: #1d568e;
+  position: relative;
+  box-sizing: border-box;
+  padding-top: 9px !important;
+  border: 1px solid #cad6e6 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  color: #16273d !important;
+}
+:host :is(.compact-session-tabs,.compact-session-edge) button:nth-child(2),
+:host :is(.compact-view-tabs,.compact-view-edge) button:nth-child(3) {
+  --edge-start: #268963; --edge-end: #8adbb6; --edge-dark: #106343;
+}
+:host :is(.compact-session-tabs,.compact-session-edge) button:nth-child(3),
+:host :is(.compact-view-tabs,.compact-view-edge) button:nth-child(2) {
+  --edge-start: #d7971c; --edge-end: #f3cc68; --edge-dark: #775619;
+}
+:host :is(.compact-session-tabs,.compact-session-edge) button:nth-child(4),
+:host :is(.compact-view-tabs,.compact-view-edge) button:nth-child(1) {
+  --edge-start: #cc6051; --edge-end: #f49f85; --edge-dark: #9c403b;
+}
+:host :is(.compact-session-tabs,.compact-session-edge) button:nth-child(5),
+:host :is(.compact-view-tabs,.compact-view-edge) button:nth-child(4) {
+  --edge-start: #835bc6; --edge-end: #c0a2ef; --edge-dark: #603b95;
+}
+:host :is(.compact-view-tabs,.compact-view-edge) button:nth-child(6) {
+  --edge-start: #4b9b61; --edge-end: #9cdaaa; --edge-dark: #326844;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) button::before {
+  content: "";
+  position: absolute;
+  inset: 4px 7px auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg,var(--edge-start),var(--edge-end));
+  pointer-events: none;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) button.active {
+  border-color: var(--edge-dark) !important;
+  box-shadow: inset 0 0 0 1.6px var(--edge-dark) !important;
+  color: var(--edge-dark) !important;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) button.active::before { height: 5px; }
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs > button > small,
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs > button.active > small,
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-session-tabs > button > small,
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-session-tabs > button.active > small {
+  color: #485d75 !important;
+  opacity: 1;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) > button.active :is(strong, span) {
+  color: var(--edge-dark) !important;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) .selection-mark {
+  display: inline !important;
+  font: inherit !important;
+  font-weight: 850 !important;
+}
+:host :is(.compact-session-tabs,.compact-view-tabs,.compact-session-edge,.compact-view-edge) button:focus-visible {
+  outline: 2px dashed #573521;
+  outline-offset: 2px;
+}
+@media (max-width: 1080px) {
+  :host .lesson-top-header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 5px 10px;
+  }
+  :host .lesson-top-header > nav { grid-column: 1 / -1; justify-content: start; }
+}
+@media (max-width: 650px) {
+  :host .lesson-top-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :host .lesson-top-header :is(.interactive-brand,.v2-brand) { gap: 6px; align-items: flex-start; }
+  :host .lesson-top-header :is(.interactive-brand,.v2-brand) > span:first-child { width: 32px; height: 32px; flex: 0 0 32px; }
+  :host .lesson-location { padding-inline-start: 7px; }
+  :host .lesson-location .location-position { font-size: 14px; gap: 1px 4px; }
+  :host .lesson-location .location-page { margin-inline-start: 0; font-size: 13px; }
+  :host .interactive-page.lesson-focus .compact-lesson-navigation:has(.lesson-breadcrumb-group),
+  :host .v2-page.focused-view .compact-lesson-navigation { grid-template-columns: minmax(0,1fr); gap: 5px !important; }
+  :host .interactive-page.lesson-focus .compact-lesson-navigation .compact-session-tabs,
+  :host .v2-page.focused-view .compact-lesson-navigation .compact-session-tabs {
+    display: grid;
+    width: 100%;
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    overflow: visible;
+  }
+  :host .v2-page.focused-view .compact-lesson-navigation .compact-session-tabs button { width: 100%; min-width: 0; }
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-session-tabs button > strong { font-size: .87rem !important; }
+}
+@media (max-width: 360px) {
+  :host .compact-session-tabs button .session-label-wide { display: none; }
+  :host .compact-session-tabs button .session-label-mini { display: inline; }
+}
+/* Keep a session's name together above its range, and use its own color for the entire selected border. */
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button > .session-card-line {
+  display: flex !important;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  overflow: visible;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button .session-card-line :is(span,strong) {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs button small {
+  text-align: center;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button {
+  padding-top: 9px !important;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button.active,
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs > button.active {
+  border: 1px solid var(--edge-dark) !important;
+}
+@media (min-width: 1081px) and (max-width: 1500px) {
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs > button > strong {
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 500px) {
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button .session-card-line :is(span,strong) {
+    font-size: 12px !important;
+  }
+}
+/* The inherited Volume 2 icon width must not squeeze its visible Home label. */
+:host .v2-page.focused-view .v2-header.lesson-top-header nav .grade-home-link {
+  width: auto;
+  min-width: max-content;
+  padding-inline: 10px;
+}
+
+/* Match the lesson activity type; only page references recede. */
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button .session-card-line :is(.session-label-wide,.session-label-mini,strong) {
+  font-family: inherit;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.2 !important;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button > small {
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  line-height: 1.2;
+}
+:host .lesson-location .location-page { font-size: 12px; font-weight: 600; padding: 1px 6px; }
+
+/* Fit the complete Worktext title and its printed-page line whether selected or not. */
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story > button:nth-child(3) {
+  padding: 9px 4px 4px !important;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story > button:nth-child(3) > strong {
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 14px !important;
+  font-weight: 700;
+  line-height: 1.23;
+}
+:host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story > button:nth-child(3) > small {
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.22;
+}
+@media (min-width: 651px) {
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story {
+    grid-template-columns: repeat(2,minmax(0,1fr)) minmax(152px,1.17fr) repeat(3,minmax(0,1fr));
+  }
+}
+@media (max-width: 650px) {
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story {
+    grid-template-columns: repeat(2,minmax(0,1fr)) minmax(132px,1.22fr);
+  }
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story > button:nth-child(3) > strong {
+    font-size: 12px !important;
+  }
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-command .compact-view-tabs.with-math-story > button:nth-child(3) > small {
+    font-size: 11px;
+  }
+  :host :is(.interactive-page.lesson-focus,.v2-page.focused-view) .compact-lesson-navigation .compact-session-tabs > button .session-card-line :is(.session-label-wide,.session-label-mini,strong) {
+    font-size: 13px !important;
+  }
+  :host .lesson-location .location-page { font-size: 11px; }
+}
+
+/* Keep the lesson arrows together at the end of the existing session row. */
+:host .interactive-page.lesson-focus .compact-lesson-navigation:has(> .adjacent-lesson-links),
+:host .v2-page.focused-view .compact-lesson-navigation:has(> .adjacent-lesson-links) {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+:host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation > .adjacent-lesson-links {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: inline-flex;
+  gap: 6px;
+}
+:host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation > .adjacent-lesson-links .adjacent-lesson-link {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px !important;
+  padding: 0 !important;
+  border: 1px solid #2f66ed !important;
+  border-radius: 8px;
+  background: #2f66ed !important;
+  color: #fff !important;
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+}
+:host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation > .adjacent-lesson-links .adjacent-lesson-link:hover {
+  background: #2052cb !important;
+}
+:host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation > .adjacent-lesson-links .adjacent-lesson-link:focus-visible {
+  outline: 2px solid #1e438e;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  :host .interactive-page.lesson-focus .compact-lesson-navigation:has(> .adjacent-lesson-links),
+  :host .v2-page.focused-view .compact-lesson-navigation:has(> .adjacent-lesson-links) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation:has(> .adjacent-lesson-links) .compact-session-tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  :host :is(.interactive-page.lesson-focus, .v2-page.focused-view) .compact-lesson-navigation > .adjacent-lesson-links {
+    grid-column: 2;
+  }
+}
+
+/* One reversible, pen-friendly control on both Try It lesson layouts. */
+:host .try-it-layout .try-activity-toggle {
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border: 1px solid #b2c9e9;
+  border-radius: .5rem;
+  background: #f0f5ff;
+  color: #234875;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:host .try-it-layout .try-activity-toggle:focus-visible {
+  outline: 2px solid #2354b3;
+  outline-offset: 2px;
+}
+
+/* Keep both pieces of an actual comparison in the same eyeline on wide screens.
+   Other lesson models and the pen/worksheet layout keep their existing grid. */
+@media (min-width: 1120px) {
+  .source-problem-stage app-problem-visual-workspace.weekly-model-comparison ::ng-deep .problem-visual-workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .source-problem-stage app-problem-visual-workspace.weekly-model-comparison ::ng-deep .problem-visual-workspace > * {
+    grid-column: 1 / -1;
+  }
+
+  .source-problem-stage app-problem-visual-workspace.weekly-model-comparison ::ng-deep .problem-visual-workspace > .visual-section:nth-of-type(-n+2) {
+    grid-column: auto;
+  }
+}

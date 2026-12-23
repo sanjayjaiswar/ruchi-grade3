@@ -1,3 +1,4 @@
+import { IReadyCourseVisual } from './iready-course-visual';
 import { Component, Input, OnChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { ProblemVisualSpec } from '../../data/lessons/lesson-runtime.types';
@@ -6,11 +7,12 @@ import v1Sessions from './iready-interactive.volume1-sessions.json';
 import { IREADY_V2_TEACHING_TRACE } from './iready-volume2-teaching';
 import { IReadyAreaMotion } from './iready-area-motion';
 import { IReadyMotionPlayer } from './iready-motion-player';
+import { IReadyLesson18Lab } from './iready-lesson18-lab';
 import { VISUAL_LABS } from './iready-visual-lab.data';
 
 @Component({
   selector:'app-iready-visual-lab',
-  imports:[FormsModule,ProblemVisualWorkspaceComponent,IReadyAreaMotion,IReadyMotionPlayer],
+  imports:[IReadyCourseVisual,FormsModule,ProblemVisualWorkspaceComponent,IReadyAreaMotion,IReadyMotionPlayer,IReadyLesson18Lab],
   templateUrl:'./iready-visual-lab.html',
   styleUrl:'./iready-area-lab.css',
 })

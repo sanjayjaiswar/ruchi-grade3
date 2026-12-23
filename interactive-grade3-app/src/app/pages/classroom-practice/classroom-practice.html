@@ -1,0 +1,153 @@
+@if (topic()==='math') {
+  <section aria-labelledby="classroom-math-heading">
+    <div class="kicker">Math</div><h2 id="classroom-math-heading">Tile the inside. Trace the outside.</h2>
+    <p>Imagine a garden. How many square tiles cover it? How much edging goes all the way around?</p>
+    <div class="split">
+      <div class="board">
+        <div class="controls"><button type="button" (click)="mode.set('tiles')" [attr.aria-pressed]="mode()==='tiles'">Fill the area</button><button type="button" (click)="mode.set('edge')" [attr.aria-pressed]="mode()==='edge'">Trace the perimeter</button></div>
+        <div class="grid" [class.edge]="mode()==='edge'" [style.grid-template-columns]="'repeat(' + w() + ', 1fr)'" role="img" [attr.aria-label]="h()+' rows of '+w()+' square tiles'">
+          @for (i of tiles(); track i) { <span class="tile" [style.--delay]="i*13+'ms'"></span> }
+          <span class="outline"></span>
+        </div>
+        <div class="ranges"><label>Columns: {{w()}} <input type="range" min="2" max="9" [value]="w()" (input)="resize('w',$any($event.target).value)"></label><label>Rows: {{h()}} <input type="range" min="2" max="7" [value]="h()" (input)="resize('h',$any($event.target).value)"></label></div>
+      </div>
+      <div class="work"><h3>Try it</h3>
+        <form (submit)="$event.preventDefault();check(area.value,perimeter.value)">
+          <label>Area <input #area type="number" min="0" inputmode="numeric"> square units</label>
+          <label>Perimeter <input #perimeter type="number" min="0" inputmode="numeric"> units</label>
+          <button type="submit">Check both</button>
+        </form>
+        <p aria-live="polite">{{mathCheck()}}</p>
+        <details><summary>How to solve</summary><p>Multiply {{h()}} rows by {{w()}} tiles per row: {{h()}} × {{w()}} = <strong>{{h()*w()}} square units</strong>. Trace every outside side: {{w()}} + {{h()}} + {{w()}} + {{h()}} = <strong>{{2*(w()+h())}} units</strong>.</p></details>
+        <p><button type="button" (click)="setRectangle(6,3)">6 by 3</button> <button type="button" (click)="setRectangle(9,2)">9 by 2</button></p>
+        <p class="hint">Compare these two presets. Which measurement stays the same?</p>
+        <details><summary>Check the comparison</summary><p>Both gardens cover 18 square units. The 6-by-3 garden needs 18 units of edging; the 9-by-2 needs 22. Same area does not mean same perimeter.</p></details>
+      </div>
+    </div>
+
+  </section>
+}
+@if (topic()==='reading') {
+  <section aria-labelledby="classroom-reading-heading">
+    <div class="kicker">Reading · Poppy by Avi</div>
+    <h2 id="classroom-reading-heading">Read like a character detective</h2>
+    <p>Open to a chapter you’ve already read. Use an action, a line of dialogue, or a result you can point to. You don’t need to know what happens next.</p>
+    <div class="controls practice-selector" aria-label="Poppy reading skills">
+      @for (task of readingTasks; track task) {
+        <button type="button" [attr.aria-pressed]="readingTask()===task" (click)="readingTask.set(task)">{{task}}</button>
+      }
+    </div>
+    @if (readingTask()==='Character clues') {
+      <h3>What does one choice tell you?</h3>
+      <div class="controls" aria-label="Pick a moment">
+        @for (s of scenes; track s) { <button type="button" (click)="scene.set(s)" [attr.aria-pressed]="scene()===s">{{s}}</button> }
+      </div>
+      <div class="chain">
+        <div><strong>1. Find a moment</strong><p>Where does Poppy {{scene()==='makes a choice'?'make a choice':scene()==='speaks to someone'?'speak to someone':'face a problem'}}?</p></div>
+        <div><strong>2. Point to a clue</strong><p>Put what she says or does into your own words. Note the page so you can find it again.</p></div>
+        <div><strong>3. Explain the clue</strong><p>What might her action show about her? Connect the claim and the clue with <em>because</em>.</p></div>
+      </div>
+      <div class="scenario practice-model">
+        <h4>Try a clue before you use the book</h4>
+        <p>Practice scene, not from <em>Poppy</em>: A mouse hears an unfamiliar sound. She asks a friend to wait while she listens again.</p>
+        <p><strong>Which sentence gives evidence for calling her cautious?</strong></p>
+        <div class="controls">
+          <button type="button" [attr.aria-pressed]="evidence()==='opinion'" (click)="evidence.set('opinion')">She is a very careful mouse.</button>
+          <button type="button" [attr.aria-pressed]="evidence()==='detail'" (click)="evidence.set('detail')">She waits and listens again.</button>
+        </div>
+        <p class="feedback" aria-live="polite">@if (evidence()==='detail') { Yes. Waiting and listening is what she did. That detail supports “cautious.” } @else if(evidence()==='opinion') { That tells what you think. Find the action in the scene that supports it. }</p>
+      </div>
+      <label class="writing">Your turn: two connected sentences about Poppy<textarea rows="3" [value]="readingDrafts()[readingTask()] || ''" (input)="recordReadingDraft($any($event.target).value)" placeholder="In chapter __, Poppy … This suggests she is … because …"></textarea></label>
+      <details><summary>How to solve</summary><p>Read your two sentences aloud. Does the first name an action from your chapter? Does the second explain why that action supports your idea? Pick a stronger clue if the two don’t connect.</p></details>
+    } @else if (readingTask()==='Retell the scene') {
+      <h3>Tell what changed</h3>
+      <div class="chain">
+        <div><strong>First · Problem</strong><p>What does Poppy want or need in this scene?</p></div>
+        <div><strong>Next · Choice</strong><p>What does she do about it? Choose the action that matters most.</p></div>
+        <div><strong>Then · Result</strong><p>What is different by the end of the scene? Leave out what hasn’t happened yet.</p></div>
+      </div>
+      <label class="writing">Retell in three sentences<textarea rows="4" [value]="readingDrafts()[readingTask()] || ''" (input)="recordReadingDraft($any($event.target).value)" placeholder="First, … Next, … Then, …"></textarea></label>
+      <details><summary>Check your retelling</summary><p>Ask a listener to name the problem, choice, and result just from your three sentences. If a step is missing, go back to your chapter and find it. If the result isn’t clear yet, say that instead of guessing.</p></details>
+    } @else {
+      <h3>Two characters, one moment</h3>
+      <div class="chain">
+       <div><strong>Poppy’s choice</strong><p>What does she do or say? Focus on what happens on the page.</p></div>
+       <div><strong>Another character’s choice</strong><p>Pick someone in that same scene. What did they do or say?</p></div>
+       <div><strong>Compare</strong><p>Did they agree, react differently, or want different things? Use one clue for each character.</p></div>
+      </div>
+      <label class="writing">Write two or three connected sentences<textarea rows="4" [value]="readingDrafts()[readingTask()] || ''" (input)="recordReadingDraft($any($event.target).value)" placeholder="Poppy … while __ … One clue is …"></textarea></label>
+      <details><summary>How to solve</summary><p>Compare actions from the same moment. Use <em>both</em> for a similarity, or <em>while</em> for a difference. Check that each character has a clue from the book.</p></details>
+    }
+    <div class="links"><a href="https://avi-writer.com/wp-content/uploads/2022/08/TG_all_Poppy_books.pdf" target="_blank" rel="noopener">Avi’s reading guide · for adults, contains spoilers</a></div>
+  </section>
+}
+@if (topic()==='civics') {
+  <section aria-labelledby="classroom-civics-heading">
+    <div class="kicker">Social Studies</div><h2 id="classroom-civics-heading">Who helps our community?</h2><p>Local government helps provide services close to home. Match each situation to a city service.</p>
+    <div class="controls">
+      @for (item of civic; track item.answer; let i=$index) { <button type="button" [attr.aria-pressed]="issue()===i" (click)="pickIssue(i)">{{['Borrow a book','Broken swings','Pothole'][i]}}</button> }
+    </div>
+    <div class="scenario"><h3>{{civic[issue()].situation}}</h3>
+      <div class="controls">@for (service of civicChoices; track service) { <button type="button" (click)="civicChoice.set(service)" [attr.aria-pressed]="civicChoice()===service">{{service}}</button> }</div>
+      <p class="feedback" aria-live="polite">@if (civicChoice()) { @if (civicChoice()===civic[issue()].answer) { {{civic[issue()].explanation}} } @else { Try again: think about who looks after that place or service. } }</p>
+    </div>
+    <details><summary>Who decides which services to fund?</summary><p>The city council votes on city rules and the budget. City departments do the daily work. A school district runs public schools, so its school board has a different job from the city council.</p></details>
+    <div class="links"><a href="https://www.sanjoseca.gov/your-government" target="_blank" rel="noopener">City of San José services</a></div>
+  </section>
+}
+@if (topic()==='writing') {
+  <section aria-labelledby="classroom-writing-heading">
+    <div class="kicker">Informational writing</div>
+    <h2 id="classroom-writing-heading">Write a guide for a first-time visitor</h2>
+    <p>A good guide tells someone where to go, what they can expect, and what they can do. Try a model, then make your own.</p>
+    <div class="controls practice-selector" aria-label="Travel guide models">
+      @for (place of stops; track place.name; let i=$index) {
+        <button type="button" (click)="chooseStop(i)" [attr.aria-pressed]="stop()===i">{{place.icon}} {{place.name}}</button>
+      }
+    </div>
+    <div class="guide">
+      <span class="kicker">Model · example, not a listing for a real place</span>
+      <h3>Visit the {{stops[stop()].name.toLowerCase()}}</h3>
+      <p><strong>What to expect</strong><br>{{stops[stop()].fact}}</p>
+      <p><strong>Visitor tip</strong><br>{{stops[stop()].tip}}</p>
+    </div>
+    <div class="scenario practice-model">
+      <h3>Fact or opinion?</h3>
+      <p>Which sentence could you check by looking around the place?</p>
+      <div class="controls">
+        <button type="button" [attr.aria-pressed]="factAnswer()==='fact'" (click)="factAnswer.set('fact')">{{placeIdeas[stop()][0]}}</button>
+        <button type="button" [attr.aria-pressed]="factAnswer()==='opinion'" (click)="factAnswer.set('opinion')">{{placeIdeas[stop()][1]}}</button>
+      </div>
+      <p class="feedback" aria-live="polite">@if (factAnswer()==='fact') { Right. A visitor could check that detail. Words like “best” and “most exciting” tell how someone feels. } @else if (factAnswer()==='opinion') { That’s how someone feels about the place. Look for a detail a visitor could check. }</p>
+    </div>
+    <h3>Plan, draft, revise</h3>
+    <div class="chain guide-planner">
+      <label><strong>1. Heading</strong><span>Name your destination.</span><input [value]="planPlace()" (input)="planPlace.set($any($event.target).value);planCheck.set(false)" placeholder="Visit the …"></label>
+      <label><strong>2. Useful fact</strong><span>What can a visitor check?</span><input [value]="planFact()" (input)="planFact.set($any($event.target).value);planCheck.set(false)" placeholder="Visitors can …"></label>
+      <label><strong>3. Visitor tip</strong><span>What should a first-time visitor do?</span><input [value]="planTip()" (input)="planTip.set($any($event.target).value);planCheck.set(false)" placeholder="Try …"></label>
+    </div>
+    <button type="button" (click)="planCheck.set(!planCheck())" [attr.aria-expanded]="planCheck()">Preview my guide</button>
+    @if (planCheck()) {
+      <div class="guide" aria-live="polite">
+       @if (planPlace().trim() && planFact().trim() && planTip().trim()) {
+         <h4>{{planPlace()}}</h4><p><strong>What to expect</strong><br>{{planFact()}}</p><p><strong>Visitor tip</strong><br>{{planTip()}}</p>
+       } @else { <p>Fill in the heading, fact, and tip before previewing.</p> }
+      </div>
+    }
+    <details><summary>See a worked revision</summary>
+      <p><strong>Before:</strong> Go to the best park. There’s stuff there.</p>
+      <p><strong>After:</strong> At the example Pebble Park, start at the map beside the gate. Follow the loop to find its three numbered bird signs. If you want a rest, use a bench beside the pond.</p>
+      <p><strong>Why it works:</strong> “Best” is an opinion. “Beside the gate” is a location the visitor can check on the example map. The three directions are given in the order a visitor would use them.</p>
+    </details>
+    <details><summary>Revise with a partner</summary><p>Give your guide to someone who hasn’t seen your plan. Can they name the place, one fact, and one useful tip? If the tip is “Have fun,” replace it with something they can do. Check any real address, fee, or opening time with a reliable source before adding it.</p></details>
+  </section>
+}
+@if (topic()==='gratitude') {
+  <section aria-labelledby="classroom-gratitude-heading">
+    <div class="kicker">Social-emotional learning</div><h2 id="classroom-gratitude-heading">Make a thank-you specific</h2><p>Pick one way someone helped. Notice what they did, then say why it mattered.</p>
+    <div class="controls">@for (idea of thanks; track idea.label; let i=$index) { <button type="button" (click)="kind.set(i)" [attr.aria-pressed]="kind()===i">{{idea.label}}</button> }</div>
+    <div class="chain"><div><strong>What they did</strong><p>{{thanks[kind()].action}}</p></div><div><strong>Why it mattered</strong><p>{{thanks[kind()].why}}</p></div></div>
+    <details><summary>Read a model thank-you</summary><p>Thank you for {{thanks[kind()].action}}. It helped because {{thanks[kind()].why}}.</p></details>
+    <label class="writing">Write a two-sentence thank-you<textarea rows="3" placeholder="Thank you for … It helped because …"></textarea></label>
+  </section>
+}

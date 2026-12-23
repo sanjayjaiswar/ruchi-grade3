@@ -1,0 +1,37 @@
+<section class="writing-guide" aria-labelledby="writing-guide-title">
+  <header class="writing-guide-head">
+    <div>
+      <h3 id="writing-guide-title">{{ guide().title }}</h3>
+      <p>{{ guide().purpose }}</p>
+    </div>
+    <span class="line-budget">{{ lineLimit() }} printed writing lines</span>
+  </header>
+  <p class="writing-assignment"><strong>Workbook task:</strong> {{ prompt() }}</p>
+  <div class="guide-main">
+    <section class="plan-side" aria-labelledby="writing-plan-title">
+      <h4 id="writing-plan-title">{{ guide().organizer === 'order' ? 'Put the ideas in order' : guide().organizer === 'format' ? 'Give each part a job' : 'Choose details that belong together' }}</h4>
+      <ul class="plan-ideas" [attr.data-organizer]="guide().organizer">
+        @for (part of guide().ideas; track part.role; let i = $index) {
+          <li>
+            <span class="plan-role">@if (guide().organizer === 'order') { <span class="order-label">{{ i + 1 }}</span> }{{ part.role }}</span>
+            <strong>{{ part.idea }}</strong>
+            @if (part.words.length) {
+              <div class="word-chips" aria-label="Possible words from the workbook box">
+                @for (word of part.words; track word) { <span>{{ word }}</span> }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+    <section class="revise-side" aria-labelledby="writing-edit-title">
+      <h4 id="writing-edit-title">Make one part stronger</h4>
+      <div class="revision-pair">
+        <div><span>First try</span><q>{{ guide().edit.before }}</q></div>
+        <div><span>Better</span><q>{{ guide().edit.after }}</q></div>
+      </div>
+      <p>{{ guide().edit.why }}</p>
+    </section>
+  </div>
+  <p class="write-your-own"><strong>Your turn:</strong> {{ guide().tryIt }}</p>
+</section>

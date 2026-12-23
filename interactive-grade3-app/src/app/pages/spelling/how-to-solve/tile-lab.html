@@ -1,0 +1,55 @@
+<article class="method tiles lead" data-kind="tiles">
+  <header>
+    <p class="tag">Fun with Words · Letter lab</p>
+    <h3>{{ method().title }}</h3>
+    <p class="prompt">{{ method().action }}</p>
+  </header>
+  <div class="tile-legend"><span class="vowel">Vowels</span><span class="consonant">Consonants</span></div>
+  <div class="tile-board">
+    <div class="tile-zone" (dragover)="$event.preventDefault()" (drop)="$event.preventDefault(); dragId !== null && returnTile(dragId); dragId = null">
+      <h4>Letter bank</h4>
+      <div class="letters">
+        @for (tile of tray; track tile.id) {
+          <button type="button" class="letter" [attr.data-tile]="tile.id" [class.vowel]="vowel(tile.letter)" [class.consonant]="!vowel(tile.letter)" draggable="true"
+            [attr.aria-label]="'Add ' + tile.letter + (vowel(tile.letter) ? ', vowel' : ', consonant')"
+            (dragstart)="startDrag($event,tile.id)" (dragend)="dragId = null" (click)="add(tile.id)">{{ tile.letter }}</button>
+        }
+        @if (!tray.length) {<span class="slot-note">All tiles are in your word.</span>}
+      </div>
+    </div>
+    <div class="tile-zone result-zone" (dragover)="$event.preventDefault()" (drop)="drop($event)">
+      <h4>Build a word</h4>
+      <div class="letters">
+        @for (id of built; track id; let i = $index) {
+          @let tile = letters[id];
+          <button type="button" class="letter" [attr.data-tile]="tile.id" [class.vowel]="vowel(tile.letter)" [class.consonant]="!vowel(tile.letter)"
+            [attr.aria-pressed]="picked === id" draggable="true"
+            [attr.aria-label]="'Select ' + tile.letter + ', position ' + (i+1)" (click)="select(id)"
+            (keydown.arrowleft)="keyMove(id,-1); $event.preventDefault()"
+            (keydown.arrowright)="keyMove(id,1); $event.preventDefault()"
+            (dragstart)="startDrag($event,id)" (dragend)="dragId = null" (dragover)="$event.preventDefault()" (drop)="drop($event,i)">{{ tile.letter }}</button>
+        }
+        @for (slot of letters.slice(built.length); track slot.id) { <span class="letter slot" aria-hidden="true"></span> }
+      </div>
+      <p class="slot-note" aria-live="polite">{{ word ? word + ' · ' + built.length + ' letters' : 'Tap a tile above to start.' }}</p>
+    </div>
+  </div>
+  <div class="choices tile-edit" aria-label="Edit word">
+    <button type="button" [disabled]="pickedIndex <= 0" (click)="move(-1)">Move left</button>
+    <button type="button" [disabled]="pickedIndex < 0 || pickedIndex >= built.length-1" (click)="move(1)">Move right</button>
+    <button type="button" [disabled]="picked === null" (click)="picked !== null && returnTile(picked)">Return tile</button>
+    <button type="button" [disabled]="!built.length" (click)="reset()">Clear</button>
+    <button type="button" class="action" (click)="check()">Check my build</button>
+  </div>
+  @if (feedback) {<p class="feedback" role="status">{{ feedback }}</p>}
+  <div class="demo">
+    <strong>See how one word changes</strong>
+    <p aria-live="polite">{{ step < 0 ? 'Try your own word, or choose a step to see the example again.' : steps[step].note }}</p>
+    <div class="demo-progress" aria-label="Demonstration steps">
+      @for (part of steps; track part.label; let i = $index) {
+        <button type="button" [attr.aria-pressed]="step === i" (click)="manualStep(i)">{{ i+1 }}. {{ part.label }}</button>
+      }
+      <button type="button" (click)="play()">{{ playing ? 'Pause' : 'Play steps' }}</button>
+    </div>
+  </div>
+</article>

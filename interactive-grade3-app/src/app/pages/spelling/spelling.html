@@ -1,23 +1,53 @@
 <main class="spelling-page" [class.focused]="maximized" [class.lesson-open]="!!lesson" [class.catalog-page]="!lesson && !foundationsPage" [class.page-reading]="view === 'workbook' || view === 'answers'" [class.page-zoomed]="pageZoomed">
+  <ng-template #lessonLocation>
+    @if (lesson; as selected) {
+      <div class="spelling-location" role="status" aria-label="Current spelling location">
+        <span>Lesson {{ selected.number }}</span>
+        @if (view !== 'study') { <span class="location-page">Page {{ sourcePage }}</span> }
+      </div>
+    }
+  </ng-template>
   <header class="app-header">
-    <a class="brand" routerLink="/ruchika/grade3/spelling"><span class="letter-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span></span><strong>Spelling</strong></a>
+    <a class="brand" routerLink="/ruchika/grade3/spelling" aria-label="Spelling home">
+      <span class="letter-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span></span>
+      <span class="brand-copy"><strong>Spelling</strong><small>Grade 3 · Spectrum Spelling</small></span>
+    </a>
+    <ng-container *ngTemplateOutlet="lessonLocation"></ng-container>
     <nav aria-label="Spelling navigation">
-      @if (!lesson && !foundationsPage) {<a class="foundations-nav" routerLink="/ruchika/grade3/spelling/foundations">Grammar Foundations</a>}
-      @if (lesson || foundationsPage) {<a routerLink="/ruchika/grade3/spelling">All lessons</a>}
-      <a routerLink="/ruchika/grade3">Main Learning</a>
+      <a routerLink="/ruchika/grade3/spelling" [class.active]="!foundationsPage" [attr.aria-current]="!lesson && !foundationsPage ? 'page' : null">All lessons</a>
+      @if (!lesson && !foundationsPage) {
+        <button type="button" aria-controls="spelling-reviews" (click)="openReviews()">Reviews</button>
+      }
+      <a class="foundations-nav" routerLink="/ruchika/grade3/spelling/foundations" [class.active]="foundationsPage" [attr.aria-current]="foundationsPage ? 'page' : null" aria-label="Grammar Foundations"><span class="grammar-wide">Grammar Foundations</span><span class="grammar-short" aria-hidden="true">Grammar</span></a>
+      <a routerLink="/ruchika/grade3" aria-label="Grade 3 home">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg>Home
+      </a>
+      <a href="#backups" data-site-backups>Backups</a>
     </nav>
   </header>
 
   @if (lesson; as selected) {
     <div class="lesson-bar">
-      <section class="lesson-heading">
-        <h1>{{ selected.title }}</h1>
-        <p>Lesson {{ selected.number }} · {{ selected.words.length }} words · <a [href]="sourceImage(selected.page)" target="_blank" rel="noopener">Workbook pp. {{ selected.page }}–{{ selected.page + 3 }} ↗</a></p>
+      @if (maximized) { <ng-container *ngTemplateOutlet="lessonLocation"></ng-container> }
+      <section class="lesson-heading" aria-label="Current lesson">
+        <div class="lesson-heading-copy">
+          <h1>{{ selected.title }}</h1>
+          <p>{{ selected.words.length }} words · <a [href]="sourceImage(selected.page)" target="_blank" rel="noopener">Workbook pp. {{ selected.page }}–{{ selected.page + 3 }} ↗</a></p>
+        </div>
+        <nav class="adjacent-lessons" aria-label="Previous and next spelling lessons">
+          @if (previousLesson; as previous) {
+            <a [routerLink]="['/ruchika/grade3/spelling/lessons', previous.number]" [attr.aria-label]="'Previous lesson: Lesson ' + previous.number + ', ' + previous.title" [title]="'Previous lesson: ' + previous.title"><span aria-hidden="true">‹</span></a>
+          }
+          @if (nextLesson; as next) {
+            <a [routerLink]="['/ruchika/grade3/spelling/lessons', next.number]" [attr.aria-label]="'Next lesson: Lesson ' + next.number + ', ' + next.title" [title]="'Next lesson: ' + next.title"><span aria-hidden="true">›</span></a>
+          }
+        </nav>
       </section>
       <nav class="view-tabs" aria-label="Lesson views">
-        <button type="button" [class.active]="view === 'study'" [attr.aria-pressed]="view === 'study'" (click)="selectView('study')"><strong>Study</strong><small>Spelling tip &amp; all words</small></button>
-        <button type="button" [class.active]="view === 'workbook'" [attr.aria-pressed]="view === 'workbook'" (click)="view === 'study' ? startWorkbook() : selectView('workbook')"><strong>Workbook</strong><small>Blank exercises</small></button>
-        <button type="button" [class.active]="view === 'answers'" [attr.aria-pressed]="view === 'answers'" (click)="selectView('answers')"><strong>Answers</strong><small>Publisher key &amp; help</small></button>
+        <button type="button" [class.active]="view === 'study'" [attr.aria-pressed]="view === 'study'" (click)="selectView('study')"><strong>@if (view === 'study') {<span class="selection-mark" aria-hidden="true">✓ </span>}Study</strong><small>Spelling tip &amp; all words</small></button>
+        <button type="button" [class.active]="view === 'workbook'" [attr.aria-pressed]="view === 'workbook'" (click)="view === 'study' ? startWorkbook() : selectView('workbook')"><strong>@if (view === 'workbook') {<span class="selection-mark" aria-hidden="true">✓ </span>}Workbook</strong><small>Blank exercises</small></button>
+        <button type="button" [class.active]="view === 'answers'" [attr.aria-pressed]="view === 'answers'" (click)="selectView('answers')"><strong>@if (view === 'answers') {<span class="selection-mark" aria-hidden="true">✓ </span>}Answers</strong><small>Publisher key &amp; help</small></button>
+        <button type="button" class="how-tab" [class.active]="view === 'how-to-solve'" [attr.aria-pressed]="view === 'how-to-solve'" (click)="selectView('how-to-solve')"><strong>@if (view === 'how-to-solve') {<span class="selection-mark" aria-hidden="true">✓ </span>}How to Solve</strong><small>See how, then try</small></button>
       </nav>
     </div>
     <div class="workspace">
@@ -34,6 +64,48 @@
             </div>
             <div class="study-footer"><span>Directions, spelling tip, words, and dictionary entries from the workbook. <a [href]="sourceImage(152)" target="_blank" rel="noopener">Dictionary abbreviations ↗</a></span><button type="button" class="primary" (click)="startWorkbook()">Start workbook · page {{ selected.page + 1 }} →</button></div>
           }
+        } @else if (view === 'how-to-solve') {
+          <nav class="page-navigation" aria-label="How to Solve workbook pages">
+            @for (page of sourcePages; track page) {
+              <button type="button" (click)="selectPage($index)" [class.active]="sourceIndex === $index" [attr.aria-pressed]="sourceIndex === $index" aria-controls="how-to-solve-page">Page {{ page }}</button>
+            }
+            <div class="page-tools">
+              <button type="button" (click)="selectView('workbook')">Back to this workbook page</button>
+              <button type="button" (click)="maximized = !maximized" [attr.aria-pressed]="maximized">{{ maximized ? 'Restore view' : 'Focus' }}</button>
+            </div>
+          </nav>
+          <section id="how-to-solve-page" class="how-page" aria-labelledby="how-title">
+            <header><h2 id="how-title">How to Solve</h2><p>Page {{ sourcePage }} · {{ writingGuide ? 'Plan your own response before you look at the example.' : 'Watch how, then try the workbook on your own.' }}</p></header>
+            @for (page of [sourcePage]; track page) {
+              @if (writingGuide; as guide) {
+                @if (writingPrompt; as prompt) {
+                  <app-spelling-writing-guide [guide]="guide" [lineLimit]="prompt.lineLimit || 0" [prompt]="prompt.instruction" />
+                  <button type="button" class="open-writing-answer" (click)="selectView('answers')">Compare with the full sample in Answers</button>
+                }
+                <h3 class="other-page-exercises">Other exercises on this page</h3>
+              }
+              <app-spelling-method-player [methods]="pageDemoMethods" [page]="page" />
+              @if (flexibleWordBuild; as exercise) {
+                <details class="worked-word-row">
+                  <summary>See how one complete word-building line works</summary>
+                  <p>{{ exercise.instruction }}</p>
+                  <p>{{ exercise.explanation }}</p>
+                </details>
+              }
+              <details class="how-practice">
+                <summary>Try it yourself or revisit an example</summary>
+            <div class="method-grid" [class.single-method]="pageDemoMethods.length === 1">
+              @for (method of pageDemoMethods; track method) {
+                @if (method.kind === 'tiles') {
+                  <app-spelling-tile-lab [method]="method" />
+                } @else {
+                  <app-spelling-method-card [method]="method" [label]="methodLabel(pageMethods.indexOf(method))" [lead]="$index === 0" />
+                }
+              }
+            </div>
+              </details>
+            }
+          </section>
         } @else {
           <nav class="page-navigation" aria-label="Workbook pages">
             @for (page of sourcePages; track page) {
@@ -65,13 +137,30 @@
                         <div class="solution-section-heading">
                           <h3 [id]="'solution-heading-' + $index">{{ part.title }}</h3>
                           @if (part.sample) {<span class="sample-badge">Sample response</span>}
+                          @if (part.lineLimit) {<span class="sample-line-budget">{{ part.lineLimit }} workbook lines</span>}
                         </div>
                         <p class="solution-instruction">{{ part.instruction }}</p>
                         <dl class="solution-items" [class.long-response]="part.sample" [class.compact-answers]="!part.sample && part.items.length >= 4">
                           @for (item of part.items; track $index) {
                             <div class="solution-item">
                               <dt>{{ item.prompt }}</dt>
-                              <dd class="solution-answer">{{ item.answer }}</dd>
+                              @if (part.lineLimit) {
+                                <dd class="solution-answer">
+                                  <div class="writing-paper" [attr.data-format]="writingFormat" aria-label="Sample laid out in workbook lines">
+                                    @for (block of answerBlocks(item.answer); track $index) {
+                                      @if (block.kind === 'title') {
+                                        <strong class="sample-title paper-line">{{ block.lines[0] }}</strong>
+                                      } @else if (block.kind === 'line') {
+                                        <div class="paper-line authored-line">{{ block.lines[0] }}</div>
+                                      } @else {
+                                        <p class="paper-prose">
+                                          @for (line of block.lines; track $index) {<span class="paper-line">{{ line + ' ' }}</span>}
+                                        </p>
+                                      }
+                                    }
+                                  </div>
+                                </dd>
+                              } @else { <dd class="solution-answer">{{ item.answer }}</dd> }
                               @if (item.explanation) {<dd class="solution-reason">{{ item.explanation }}</dd>}
                             </div>
                           }
@@ -132,8 +221,8 @@
       }
       </div>
     </section>
-    <details class="spelling-reviews">
-      <summary>Workbook reviews <span>8 reviews · 16 pages</span></summary>
+    <details class="spelling-reviews" id="spelling-reviews" #reviewDisclosure>
+      <summary #reviewSummary>Workbook reviews <span>8 reviews · 16 pages</span></summary>
       <p>These pages review groups of lessons. Page numbers match the printed workbook.</p>
       <div class="review-grid">
         @for (review of reviews; track review.key) {

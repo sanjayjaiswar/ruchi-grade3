@@ -8384,3 +8384,230 @@
 .visual-array.is-area-covering>span{width:100%!important;height:auto!important;aspect-ratio:1;border:1px solid #4269b3;border-radius:0!important;box-shadow:none;background:#c3d5fa}
 .visual-array.is-ten-rods>span{width:9px!important;height:90px!important;border-radius:0!important;border:1px solid #4269b3;background:repeating-linear-gradient(to bottom,#c3d5fa 0 8px,#5a79bc 8px 9px);box-shadow:none}
 .visual-chart-axis{display:grid;grid-template-columns:minmax(90px,.34fr) minmax(180px,1fr) minmax(52px,auto);gap:10px;font-size:12px}.visual-chart-axis>div{display:flex;justify-content:space-between}.visual-data-chart-bar.has-numeric-axis{border-radius:0;background:repeating-linear-gradient(to right,#bfd0dd 0 1px,transparent 1px calc(100% / var(--axis-intervals)))}
+
+/* Try It only: long drawing tasks take a whole row; short questions pack
+   together without stretching to the height of a neighboring drawing pad. */
+.problem-visual-workspace.is-pen-practice {
+  --try-it-pad-height: clamp(18rem, 44svh, 23rem);
+  --try-it-pen-guide: repeating-linear-gradient(0deg, transparent 0 29px, #e8effb 29px 30px);
+  gap: .625rem;
+  padding: clamp(.625rem, 1.25vw, .95rem);
+  border-color: #d5deec;
+  box-shadow: none;
+}
+.problem-visual-workspace.is-pen-practice[data-pen-surface='square'] {
+  --try-it-pad-height: clamp(19rem, 47svh, 25rem);
+  --try-it-pen-guide: linear-gradient(90deg, #e7eefb 1px, transparent 1px),
+    linear-gradient(#e7eefb 1px, transparent 1px);
+}
+.problem-visual-workspace.is-pen-practice[data-pen-surface='dot'] {
+  --try-it-pad-height: clamp(18rem, 44svh, 24rem);
+  --try-it-pen-guide: radial-gradient(circle, #cfddf1 1px, transparent 1.25px);
+}
+.problem-visual-workspace.is-pen-practice .visual-header {
+  gap: .5rem;
+  padding: 0 0 .35rem;
+}
+.problem-visual-workspace.is-pen-practice .visual-header strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.problem-visual-workspace.is-pen-practice .visual-header span { display: none; }
+.problem-visual-workspace.is-pen-practice .visual-section:has(> .visual-source-response-workspace) > strong { display: none; }
+.problem-visual-workspace.is-pen-practice .visual-source-response-workspace,
+:host-context(.source-problem-stage) .problem-visual-workspace.is-pen-practice .visual-source-response-workspace:has(> section:nth-child(2)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, 46%)), 1fr)) !important;
+  align-items: start;
+  gap: .65rem;
+  border: 0;
+  background: transparent;
+}
+.problem-visual-workspace.is-pen-practice .visual-source-response-workspace > section,
+:host-context(.source-problem-stage) .problem-visual-workspace.is-pen-practice .visual-source-response-workspace > section {
+  min-width: 0;
+  min-height: 0;
+  gap: .55rem;
+  padding: .75rem;
+  border: 1px solid #c6d4e8;
+  border-radius: .625rem;
+  background: #f8faff;
+}
+.problem-visual-workspace.is-pen-practice .visual-source-response-workspace > section.pen-exercise {
+  grid-column: 1 / -1 !important;
+  grid-template-columns: minmax(0, 1fr);
+  border-color: #b8cbed;
+  background: #fff;
+}
+.problem-visual-workspace.is-pen-practice .source-response-prompt { gap: .5rem; }
+.problem-visual-workspace.is-pen-practice .source-response-prompt p {
+  color: #17253b;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  max-width: none;
+}
+.problem-visual-workspace.is-pen-practice .source-response-prompt p b {
+  display: inline-block;
+  margin-right: .4rem;
+  padding: .05rem .4rem;
+  border-radius: .25rem;
+  background: #e6eefb;
+  color: #244875;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.problem-visual-workspace.is-pen-practice .source-response-lines,
+:host-context(.source-problem-stage) .problem-visual-workspace.is-pen-practice .source-response-lines:has(> span:nth-child(5)) {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .45rem;
+}
+.problem-visual-workspace.is-pen-practice .source-response-lines > span.is-fillable {
+  min-height: 44px;
+  gap: .4rem;
+  padding: .3rem .55rem;
+  border-color: #d2ddef;
+  background: #fff;
+  font-size: clamp(1rem, 1.42vw, 1.125rem);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.problem-visual-workspace.is-pen-practice .source-response-lines input {
+  min-width: 2.6rem;
+  width: clamp(2.6rem, 6vw, 4.5rem);
+  min-height: 35px;
+  font: inherit;
+}
+.problem-visual-workspace.is-pen-practice .try-it-pen-panel {
+  display: grid;
+  min-width: 0;
+  gap: .55rem;
+  grid-column: 1 / -1;
+}
+.problem-visual-workspace.is-pen-practice .try-it-pen-panel .source-response-sketch {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem .5rem;
+}
+.try-it-pen-toolbar {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1rem .6rem;
+  min-width: 0;
+  color: #234772;
+  font-size: 1rem;
+}
+.try-it-pen-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.try-it-pen-colors .try-it-pen-color {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.try-it-pen-colors .try-it-pen-color[aria-pressed='true'] {
+  border-color: var(--pen-ink);
+}
+.try-it-pen-colors .try-it-pen-color:focus-visible {
+  outline: 2px dashed #174ea6;
+  outline-offset: -2px;
+}
+.try-it-pen-swatch {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pen-ink);
+  color: #fff;
+}
+@media (forced-colors: active) {
+  .try-it-pen-swatch { forced-color-adjust: none; }
+  .try-it-pen-colors .try-it-pen-color[aria-pressed='true'] { border-color: Highlight; }
+}
+.problem-visual-workspace.is-pen-practice .try-it-pen-panel canvas {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--try-it-pad-height);
+  min-height: var(--try-it-pad-height);
+  border-color: #a3b8d8;
+  background: var(--try-it-pen-guide), #fff;
+  background-size: 24px 24px;
+  touch-action: none;
+}
+.problem-visual-workspace.is-pen-practice[data-pen-surface='writing'] .try-it-pen-panel canvas { background-size: auto; }
+.problem-visual-workspace.is-pen-practice .try-it-clear {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 44px;
+  padding: .25rem .65rem;
+  border: 1px solid #bacce4;
+  border-radius: .5rem;
+  background: #eef4fe;
+  color: #234772;
+  font-size: .875rem;
+}
+.problem-visual-workspace.is-pen-practice .try-it-clear:focus-visible {
+  outline: 2px solid #174ea6;
+  outline-offset: 2px;
+}
+.problem-visual-workspace.is-pen-practice .try-it-typed-note { gap: .25rem; }
+.problem-visual-workspace.is-pen-practice .try-it-typed-note > span {
+  color: #344966;
+  font-size: .9rem;
+}
+.try-it-typed-note > span small { color: #526681; font-size: inherit; font-weight: 500; }
+.problem-visual-workspace.is-pen-practice .try-it-typed-note textarea {
+  box-sizing: border-box;
+  min-height: 3.25rem;
+  padding: .5rem .65rem;
+  background: #fff;
+  border-color: #becce0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.try-it-save{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding-block:.2rem .45rem;color:#304c70;font-size:.85rem}
+.try-it-save button{color:white;background:#1d4ed8;border:1px solid #1745a5;border-radius:.45rem;font:inherit;font-weight:700;padding:.45rem .8rem;cursor:pointer}
+.try-it-save button:disabled{opacity:.6;cursor:default}
+.try-it-save button:focus-visible{outline:2px solid #174da6;outline-offset:2px}
+
+/* Opt-in worked models: rows remain aligned and chart segments share the axis scale. */
+.visual-data-chart-bar .visual-unit-bar {
+  display: flex;
+  border-radius: 0;
+  background: none;
+}
+.visual-unit-bar > i {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  box-shadow: inset -1px 0 0 #f8fafc;
+  background: #2563a5;
+  transform-origin: left center;
+}
+.visual-array.is-teaching-share {
+  row-gap: 0.55rem;
+}

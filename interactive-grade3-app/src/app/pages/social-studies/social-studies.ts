@@ -1,17 +1,20 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ClassroomPractice } from '../classroom-practice/classroom-practice';
+import { afterRenderEffect, Component, computed, ElementRef, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SOCIAL_STUDIES_CHAPTERS } from './social-studies.data';
 import { SOCIAL_STUDIES_LESSONS } from './social-studies.lessons';
-import { SOCIAL_STUDIES_EXPLORATIONS, SAN_JOSE_MAP, BAKER_IMAGE } from './social-studies.explorations';
+import { SOCIAL_STUDIES_EXPLORATIONS } from './social-studies.explorations';
 import { SocialStudiesImage } from './social-studies-image';
 import { SOCIAL_STUDIES_ACTIVITIES, SOCIAL_STUDIES_HISTORY_TIMELINES } from './social-studies.activities';
 import { SocialStudiesTeaching } from './social-studies-teaching';
 import { SOCIAL_STUDIES_DAILY_PLAN, SOCIAL_STUDIES_READINESS } from './social-studies.readiness';
+import { keepActiveInRail } from './social-studies-rail';
+import { SOCIAL_STUDIES_STORIES } from './social-studies.stories';
 
 @Component({
   selector: 'app-social-studies-page',
-  imports: [RouterLink, SocialStudiesImage, SocialStudiesTeaching],
+  imports: [ClassroomPractice, RouterLink, SocialStudiesImage, SocialStudiesTeaching],
   templateUrl: './social-studies.html',
   styleUrls: ['../portal-home/portal-home.css', './social-studies.css']
 })
@@ -21,8 +24,15 @@ export class SocialStudiesPage {
   readonly dailyPlan = SOCIAL_STUDIES_DAILY_PLAN;
   readonly scopeMatrix = this.chapters.flatMap(chapter => chapter.expectations.map(item => ({ ...item, chapterId: chapter.id, source: chapter.source })));
   readonly base = '/ruchika/grade3/social-studies';
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  constructor() {
+    afterRenderEffect(() => {
+      this.expectation();
+      keepActiveInRail(this.element.nativeElement, '.lesson-rail');
+      keepActiveInRail(this.element.nativeElement, '.expectation-nav');
+    });
+  }
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
   private readonly queryParams = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
   readonly chapterId = computed(() => this.params().get('chapterId'));
@@ -62,18 +72,15 @@ export class SocialStudiesPage {
   toggleSample(): void {
     this.updateActivity({ sample: !this.isSampleVisible() });
   }
-  readonly chapterImages = { geography: SOCIAL_STUDIES_LESSONS['3.1.1'].image!, 'native-peoples': SOCIAL_STUDIES_LESSONS['3.2.2'].image!, 'community-history': SAN_JOSE_MAP, 'government-citizenship': SOCIAL_STUDIES_LESSONS['3.4.4'].image!, economics: BAKER_IMAGE };
-  chapterImage(id: string) { return this.chapterImages[id as keyof typeof this.chapterImages]; }
-  selectTopic(code: string): void {
-    if (!this.chapter()?.expectations.some(item => item.code === code)) return;
-    void this.router.navigate([], { relativeTo: this.route, queryParams: { standard: code }, queryParamsHandling: 'merge' });
-    requestAnimationFrame(() => {
-      const panel = document.getElementById('expectation-detail');
-      if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' });
-    });
+  readonly failedChapterImages = signal<string[]>([]);
+  hideChapterImage(id: string): void { this.failedChapterImages.update(ids => [...ids, id]); }
+  chapterImage(chapter: (typeof SOCIAL_STUDIES_CHAPTERS)[number]) {
+    return SOCIAL_STUDIES_STORIES[chapter.expectations[0].code].picture;
   }
-  readonly nextTopic = computed(() => {
-    const items = this.chapter()?.expectations ?? [];
-    return items[items.findIndex(item => item.code === this.expectation()?.code) + 1];
-  });
+  numberFor(code: string): number {
+    return this.scopeMatrix.findIndex(item => item.code === code) + 1;
+  }
+  readonly lessonNumber = computed(() => this.numberFor(this.expectation()?.code ?? ''));
+  readonly previousTopic = computed(() => this.scopeMatrix[this.lessonNumber() - 2]);
+  readonly nextTopic = computed(() => this.scopeMatrix[this.lessonNumber()]);
 }

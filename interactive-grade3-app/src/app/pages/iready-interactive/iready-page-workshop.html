@@ -1,0 +1,108 @@
+<article class="page-workshop" [class.story]="mode === 'story'" [attr.aria-label]="mode === 'story' ? 'Page Math Story' : 'Page Visual Lab'">
+  <header class="workshop-head">
+    <div>
+      <p class="kicker">Lesson 16 · Session 3 · {{mode === 'story' ? 'Math Stories' : 'Visual Lab'}}</p>
+      <h3>Worktext p. {{page}} · {{chapter.title}}</h3>
+    </div>
+    <nav class="picks" aria-label="Choose worktext page">
+      @for (p of pages; track p) {
+        <button type="button" [attr.aria-pressed]="p === page" (click)="pageChange.emit(p)">p. {{p}}</button>
+      }
+    </nav>
+  </header>
+  @if (chapter.exercises.length > 1) {
+    <nav class="picks exercise-picks" aria-label="Choose an exercise on this page">
+      @for (item of chapter.exercises; track item.label; let i = $index) {
+        <button type="button" [attr.aria-pressed]="i === exerciseIndex" (click)="exerciseIndexChange.emit(i)">{{item.label}}</button>
+      }
+    </nav>
+  }
+  <div class="workshop-split">
+    <figure class="drawing">
+      <svg viewBox="0 0 280 250" role="img" [attr.aria-label]="drawingLabel">
+        <title>{{drawingLabel}}</title>
+        @for (tile of tiles; track tile.n) {
+          <rect class="tile" [attr.x]="x0 + tile.x * scale" [attr.y]="y0 + tile.y * scale"
+            [attr.width]="scale" [attr.height]="scale" [attr.fill]="stage && !exercise.countTiles ? color(tile.part) : '#d8e8f6'" />
+          @if (exercise.countTiles && (stage === 2 || (stage === 1 && tile.n <= counted))) {
+            <text class="tile-number" [attr.x]="x0 + (tile.x + 0.5) * scale"
+              [attr.y]="y0 + (tile.y + 0.5) * scale">{{tile.n}}</text>
+          }
+        }
+        @if (stage && !exercise.countTiles) {
+          @for (part of parts; track part.letter) {
+            <rect class="outline" [attr.x]="x0 + part.x * scale + 1" [attr.y]="y0 + part.y * scale + 1"
+              [attr.width]="part.w * scale - 2" [attr.height]="part.h * scale - 2" />
+            @if (scale > 25) {
+              <text class="tile-number part-letter" [attr.x]="x0 + (part.x + part.w / 2) * scale"
+                [attr.y]="y0 + (part.y + part.h / 2) * scale">{{part.letter}}</text>
+            }
+          }
+        }
+      </svg>
+      <figcaption>Each small square is 1 {{ {in:'square inch', cm:'square centimeter', m:'square meter', ft:'square foot'}[exercise.unit] }}.</figcaption>
+      @if (exercise.countTiles && stage === 1) {
+        <div class="picks cuts">
+          <button type="button" (click)="countNextRow()" [disabled]="counted === tiles.length">Count next row</button>
+          <span class="count" role="status">{{counted}} counted</span>
+        </div>
+      }
+      @if (exercise.maps.length > 1) {
+        <nav class="picks cuts" aria-label="Compare rectangle splits">
+          @for (map of exercise.maps; track $index; let i = $index) {
+            <button type="button" [attr.aria-pressed]="stage > 0 && cut === i" (click)="chooseCut(i)">Cut {{i + 1}}</button>
+          }
+        </nav>
+      }
+    </figure>
+    <section class="workshop-reading">
+      <p class="kicker">{{exercise.label}}</p>
+      <h4>{{exercise.title}}</h4>
+      @if (mode === 'story') {
+        <div class="story-bubble">
+          <svg class="pip" viewBox="0 0 76 72" role="img" aria-label="Pip, the orange fox">
+            <path d="M11 38 8 8 30 22 Q38 19 46 22 L68 8 65 38 Q62 61 38 65 Q14 61 11 38" fill="#f58e45" stroke="#843817" stroke-width="2"/>
+            <path d="M13 15 17 33 26 24 M63 15 59 33 50 24" fill="#ffd6aa"/>
+            <path d="M14 42 Q27 39 38 50 Q49 39 62 42 Q57 60 38 64 Q19 60 14 42" fill="#fff2d9"/>
+            <circle cx="28" cy="37" r="2.5" fill="#233047"/><circle cx="48" cy="37" r="2.5" fill="#233047"/>
+            <path d="m34 48 8 0-4 4z" fill="#233047"/>
+            <path d="M32 56 Q38 61 44 56" fill="none" stroke="#233047" stroke-width="2"/>
+          </svg>
+          <p>{{exercise.story}}</p>
+        </div>
+      }
+      <nav class="picks stages" aria-label="Walkthrough steps">
+        <button type="button" [attr.aria-pressed]="stage === 0" (click)="stage = 0">1. Look</button>
+        <button type="button" [attr.aria-pressed]="stage === 1" (click)="stage = 1">2. {{exercise.countTiles ? 'Count' : 'Model'}}</button>
+        <button type="button" [attr.aria-pressed]="stage === 2" (click)="stage = 2">3. Explain</button>
+      </nav>
+      <div class="moment" aria-live="polite">
+        <p>{{moment}}</p>
+        @if (stage === 2 && !exercise.countTiles) {
+          <ul class="parts">
+            @for (part of parts; track part.letter; let i = $index) {
+              <li><span class="swatch" [style.background]="color(part.letter)" aria-hidden="true"></span>
+                <strong>{{exercise.partNames?.[i] || 'Part ' + part.letter}}</strong>
+                <span>{{part.w}} × {{part.h}} = {{part.area}} {{unitName}}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      @if (mode === 'lab' && canCheckTotal && stage < 2) {
+        <form class="area-check" (submit)="$event.preventDefault(); check(areaGuess.value)">
+          <label>Total area in {{unitName}}
+            <input #areaGuess inputmode="numeric" type="text" maxlength="5" (input)="feedback = ''">
+          </label>
+          <button type="submit">Check</button>
+        </form>
+        @if (feedback) { <p class="check-feedback" [class.correct]="correct" role="status">{{feedback}}</p> }
+      }
+    </section>
+  </div>
+  <footer>
+    <span>Original {{mode === 'story' ? 'story and illustrations' : 'interactive model'}} for this worktext page.</span>
+    <a [href]="studentUrl" target="_blank" rel="noopener">Student Worktext p. {{page}}</a>
+    <a [href]="teacherUrl" target="_blank" rel="noopener">Teacher Guide · reader p. {{chapter.reader}}</a>
+  </footer>
+</article>

@@ -16,39 +16,51 @@
   </div>
   <div class="learn">
     <figure class="pond">
-      <svg viewBox="0 0 360 169" role="img" [attr.aria-label]="'A ' + color.word + ' duck ' + action + ' in the pond'">
+      <svg viewBox="0 0 360 169" role="img" [attr.data-step]="sceneStep()" [attr.aria-label]="sceneStep() === 0 ? 'A duck in the pond' : sceneStep() === 1 ? 'A yellow duck in the pond' : 'A ' + color.word + ' duck ' + action + ' in the pond'">
         <rect width="360" height="169" fill="#e0f5fd"/>
         <circle cx="301" cy="36" r="20" fill="#ffdf80"/>
         <path d="M0 92 Q48 48 103 95 Q150 69 195 100 Q260 56 360 91 V146 H0Z" fill="#8cce9f"/>
         <path d="M0 112 Q115 91 237 113 T360 103 V169 H0Z" fill="#62bde2"/>
         <path d="M30 138h66m180 8h55m-218 11h80" stroke="#eaf9ff" stroke-width="3" stroke-linecap="round"/>
-        <path d="M125 107q31 4 53-13c10-8 10-20 17-28 7-10 23-12 32-1s5 24-3 31c-2 25-23 36-48 35-31 0-46-8-51-24Z" [attr.fill]="color.fill" stroke="#624433" stroke-width="2.5"/>
+        <g class="duck-art"><path class="duck-body" d="M125 107q31 4 53-13c10-8 10-20 17-28 7-10 23-12 32-1s5 24-3 31c-2 25-23 36-48 35-31 0-46-8-51-24Z" [attr.fill]="color.fill" stroke="#624433" stroke-width="2.5"/>
         <path d="M228 79l25 5-23 9z" fill="#ee8838" stroke="#8c5025" stroke-width="1.5"/>
         <circle cx="217" cy="75" r="3.5" fill="#26394a"/>
-        <path d="M154 110q16 10 36-5" fill="none" stroke="#805728" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M154 110q16 10 36-5" fill="none" stroke="#805728" stroke-width="2.5" stroke-linecap="round"/></g>
+        @if (sceneStep() === 0) {
+          <ellipse class="duck-ring" cx="185" cy="97" rx="78" ry="58" fill="none" stroke="#214f8a" stroke-width="3" stroke-dasharray="6 5"/>
+        }
         @if (action === 'splashes') {
           <g class="splash" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
             <path d="M110 118l-9-13m11 3l1-13m145 24l13-9m-18 1l5-14"/>
           </g>
-        } @else {
+        } @else if (sceneStep() === null) {
           <path d="M91 125h35m-22 9h31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
         }
       </svg>
-      <figcaption>Change a word to change the picture.</figcaption>
+      <figcaption>
+        <strong>Watch a sentence come to life</strong>
+        <div class="scene-controls">
+          <button type="button" (click)="playing() ? pauseScene() : playScene()">{{ playing() ? 'Pause animation' : 'Play sentence' }}</button>
+          @for (step of sequence; track step.job; let index = $index) {
+            <button type="button" [class]="step.job" [attr.aria-pressed]="sceneStep() === index" (click)="jumpScene(index)">{{ index + 1 }}. {{ step.label }}</button>
+          }
+        </div>
+        <p aria-live="polite">{{ sceneText() || 'Play all three steps or choose one. You can also change words in the sentence yourself.' }}</p>
+      </figcaption>
     </figure>
     <div class="sentence-lab">
       <h3>Build a picture sentence</h3>
       <fieldset><legend>Choose a describing word</legend><div class="choices">
         @for (option of colors; track option.word) {
-          <button type="button" class="adjective" [attr.aria-pressed]="color === option" (click)="color = option; job = 'adjective'">{{ option.word }}</button>
+          <button type="button" class="adjective" [attr.aria-pressed]="color === option" (click)="manualScene(); color = option; job = 'adjective'">{{ option.word }}</button>
         }
       </div></fieldset>
       <fieldset><legend>Choose an action</legend><div class="choices">
         @for (option of actions; track option) {
-          <button type="button" class="verb" [attr.aria-pressed]="action === option" (click)="action = option; job = 'verb'">{{ option }}</button>
+          <button type="button" class="verb" [attr.aria-pressed]="action === option" (click)="manualScene(); action = option; job = 'verb'">{{ option }}</button>
         }
       </div></fieldset>
-      <p class="sentence">The <button type="button" class="adjective" [attr.aria-pressed]="job === 'adjective'" (click)="job = 'adjective'">{{ color.word }}</button> <button type="button" class="noun" [attr.aria-pressed]="job === 'noun'" (click)="job = 'noun'">duck</button> <button type="button" class="verb" [attr.aria-pressed]="job === 'verb'" (click)="job = 'verb'">{{ action }}</button>.</p>
+      <p class="sentence">The <button type="button" class="adjective" [attr.aria-pressed]="job === 'adjective'" (click)="manualScene(); job = 'adjective'">{{ color.word }}</button> <button type="button" class="noun" [attr.aria-pressed]="job === 'noun'" (click)="manualScene(); job = 'noun'">duck</button> <button type="button" class="verb" [attr.aria-pressed]="job === 'verb'" (click)="manualScene(); job = 'verb'">{{ action }}</button>.</p>
       <p class="hint" aria-live="polite"><strong>{{ selectedJob.title }}:</strong>
         @switch (job) {
           @case ('noun') { <span> Duck names the animal, even when its color or action changes.</span> }

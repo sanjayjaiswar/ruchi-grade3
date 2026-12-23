@@ -1,0 +1,76 @@
+<figure class="visual-model" [attr.data-visual-mode]="model().mode">
+  <div class="model-tools">
+    <div class="tools-caption"><strong>{{ model().mode === 'compare' ? 'Compare the evidence' : model().mode === 'choice' ? 'Follow the choice' : 'Watch the model' }}</strong></div>
+    <div class="model-controls" aria-label="Visual model controls" role="group">
+      @if (canPlay()) {
+        <button class="play-model" type="button" (click)="play()">{{ playing() ? 'Pause' : 'Play' }}</button>
+        <button type="button" (click)="replay()">Replay</button>
+      }
+      <button type="button" (click)="show(index() - 1)" [disabled]="index() === 0" aria-label="Previous visual step">‹</button>
+      <span aria-label="Visual step">{{ index() + 1 }} / {{ scene().observations.length }}</span>
+      <button type="button" (click)="show(index() + 1)" [disabled]="index() + 1 === scene().observations.length" aria-label="Next visual step">›</button>
+    </div>
+  </div>
+  <div class="model-frame">
+    @switch (model().mode) {
+      @case ('river') {
+        <svg viewBox="0 0 864 302" role="img" [attr.aria-label]="scene().picture.alt">
+          <image [attr.href]="scene().picture.url" width="864" height="302" />
+          @if (index() === 0) {
+            <path class="land-mark" d="M239 224Q420 253 632 225" fill="none" stroke="#8c6016" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="451" cy="153" r="13" stroke="#71451e" stroke-width="3" fill="none"/>
+          } @else {
+            <path class="route-trace" d="M442 198q-33-18 10-42t-5-29q-31-22 4-48" pathLength="1" fill="none" stroke="#0b4eb8" stroke-width="10" stroke-linecap="round"/>
+            <path d="M440 94l11-15 11 13" stroke-width="5" stroke="#0b4eb8" fill="none" stroke-linecap="round"/>
+          }
+        </svg>
+      }
+      @case ('ruler') {
+        <svg viewBox="0 0 864 302" role="img" aria-label="Practice: a strip slides to the ruler’s zero. Then measure a different strip using the same rule.">
+          <rect width="864" height="302" fill="#faf5e8" rx="18"/>
+          <text x="46" y="52" class="art-title">{{ index() === 0 ? 'At the ruler’s edge' : index() === 1 ? 'Slide to the zero mark' : 'Try a different strip: 3 centimeters' }}</text>
+          <rect x="144" y="148" width="620" height="89" rx="12" fill="#ffecba" stroke="#aa8340" stroke-width="2"/>
+          <rect class="ruler-object" [class.ruler-aligned]="index() > 0" x="144" y="107" [attr.width]="index() === 2 ? 270 : 360" height="40" rx="6" fill="#6cbfad" stroke="#17685b" stroke-width="3"/>
+          @for (tick of [0,1,2,3,4,5,6]; track tick) {
+            <path [attr.d]="'M '+(204+90*tick)+' 150v37'" [attr.stroke]="tick === 0 ? '#17685b' : '#68532c'" stroke-width="4"/>
+            <text [attr.x]="204+90*tick" y="219" text-anchor="middle" class="art-tick">{{ tick }}</text>
+          }
+          <text x="785" y="216" class="art-tick">cm</text>
+          @if (index() === 2) {
+            <circle cx="474" cy="218" r="28" fill="none" stroke="#17685b" stroke-width="3"/>
+            <path d="M204 255v12h270v-12" fill="none" stroke="#17685b" stroke-width="3"/>
+          }
+        </svg>
+      }
+      @case ('compare') {
+        <svg viewBox="0 0 864 302" role="img" [attr.aria-label]="scene().picture.alt">
+          <image [attr.href]="scene().picture.url" width="864" height="302"/>
+          <rect class="focus-region" [attr.x]="bounds()[0]" [attr.y]="bounds()[1]" [attr.width]="bounds()[2]" [attr.height]="bounds()[3]" rx="15"/>
+        </svg>
+      }
+      @case ('choice') {
+        <svg viewBox="0 0 864 302" role="img" [attr.aria-label]="scene().picture.alt">
+          <image [attr.href]="scene().picture.url" width="864" height="302"/>
+          <path class="route-trace" [attr.d]="index() === 0 ? 'M260 137 Q305 137 378 54' : 'M260 137 Q305 137 378 140'" fill="none" [attr.stroke]="index() === 0 ? '#17685b' : '#9B5414'" stroke-width="6" pathLength="1"/>
+          <rect class="focus-region" [attr.x]="bounds()[0]" [attr.y]="bounds()[1]" [attr.width]="bounds()[2]" [attr.height]="bounds()[3]" rx="12"/>
+        </svg>
+      }
+      @default {
+        <svg viewBox="0 0 864 302" role="img" [attr.aria-label]="scene().picture.alt">
+          <defs><clipPath [attr.id]="'reveal-'+code()"><rect class="reveal-shape" [style.width.px]="revealedWidth()" x="0" y="0" height="302"/></clipPath></defs>
+          <image class="diagram-context" [attr.href]="scene().picture.url" width="864" height="302"/>
+          <image [attr.href]="scene().picture.url" width="864" height="302" [attr.clip-path]="'url(#reveal-'+code()+')'"/>
+        </svg>
+      }
+    }
+  </div>
+  <figcaption>
+    <div class="model-step-list" aria-label="Choose a visual step" role="group">
+      @for (point of scene().observations; track point.title; let i = $index) {
+        <button type="button" [attr.aria-pressed]="index() === i" (click)="show(i)">{{ point.title }}</button>
+      }
+    </div>
+    <p class="selected-evidence" aria-live="polite"><strong>{{ selected().title }}.</strong> {{ selected().text }}</p>
+    <div class="model-source"><span>{{ scene().picture.caption }}</span><a [href]="scene().picture.source.url" target="_blank" rel="noopener">Diagram source ↗</a></div>
+  </figcaption>
+</figure>

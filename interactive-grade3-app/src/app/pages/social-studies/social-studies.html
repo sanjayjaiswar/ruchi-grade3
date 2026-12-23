@@ -1,44 +1,53 @@
 <div class="social-page">
-  <header class="portal-header social-header">
-    <div class="portal-brand">
-      <a class="portal-brand-mark" routerLink="/ruchika/grade3" aria-label="Ruchika Learning Portal home">R</a>
-      <strong>Ruchika Learning Portal — Grade 3</strong>
-    </div>
-    <a routerLink="/ruchika/grade3">← All subjects</a>
+  <header class="social-header">
+    <a class="subject-brand" [routerLink]="base" aria-label="Social Studies home">
+      <span class="subject-mark" aria-hidden="true">SS</span>
+      <span><strong>Social Studies</strong><small>Grade 3 · Continuity and Change</small></span>
+    </a>
+    @if (chapter(); as selected) {
+      <div class="subject-location" aria-label="Current lesson">
+        <small>Chapter {{ selected.number }} · {{ selected.title }}</small>
+        <strong>Lesson {{ lessonNumber() }} <span>· {{ expectation()?.code }}</span></strong>
+      </div>
+    }
+    <nav class="subject-links" aria-label="Social Studies navigation">
+      <a class="all-lessons" [routerLink]="base" [attr.aria-current]="!chapterId() ? 'page' : null">All lessons</a>
+      <a routerLink="/ruchika/grade3" aria-label="Grade 3 home"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" /></svg>Home</a>
+      <a href="#backups" data-site-backups>Backups</a>
+    </nav>
   </header>
 
-  <main>
+  <main [class.lesson-page]="!!chapter()">
     @if (chapter(); as selected) {
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a [routerLink]="base">Social Studies overview</a><span aria-hidden="true">/</span><span>{{ selected.title }}</span>
+      <nav class="chapter-nav lesson-rail" aria-label="Social Studies chapters">
+        @for (item of chapters; track item.id) {
+          <a [routerLink]="[base, 'chapters', item.id]" [attr.aria-current]="item.id === selected.id ? 'page' : null" [style.--rail-accent]="item.color"><span>{{ item.number }}</span>{{ item.title }}</a>
+        }
       </nav>
-      <section class="chapter-heading" [style.--accent]="selected.color" [style.--soft]="selected.soft">
-        <span class="eyebrow">California Grade 3 · Area {{ selected.standard }}</span>
-        <h1>{{ selected.title }}</h1>
-        <p>{{ selected.question }}</p>
-        <div class="source-links">
-          <a [href]="selected.source" target="_blank" rel="noopener">California standard {{ selected.standard }} ↗</a>
-          <a [href]="selected.frameworkSource" target="_blank" rel="noopener">Teaching framework ↗</a>
+      <section class="standards-explorer" [style.--accent]="selected.color" [style.--soft]="selected.soft" aria-label="Chapter lessons">
+        <div class="lesson-command">
+          <nav class="expectation-nav" aria-label="Lessons in {{ selected.title }}">
+            @for (item of selected.expectations; track item.code; let i = $index) {
+              <a [routerLink]="[base, 'chapters', selected.id]" [queryParams]="{ standard: item.code }" [attr.aria-current]="expectation()?.code === item.code ? 'page' : null">
+                <span>Lesson {{ numberFor(item.code) }}</span><strong>{{ item.title }}</strong>
+              </a>
+            }
+          </nav>
+          <nav class="adjacent-topics" aria-label="Previous and next lessons">
+            @if (previousTopic(); as previous) {
+              <a [routerLink]="[base, 'chapters', previous.chapterId]" [queryParams]="{ standard: previous.code }" [attr.aria-label]="'Previous lesson: ' + previous.title" [title]="previous.title">←</a>
+            } @else { <span aria-disabled="true" aria-label="No previous lesson">←</span> }
+            @if (nextTopic(); as next) {
+              <a [routerLink]="[base, 'chapters', next.chapterId]" [queryParams]="{ standard: next.code }" [attr.aria-label]="'Next lesson: ' + next.title" [title]="next.title">→</a>
+            } @else { <span aria-disabled="true" aria-label="No next lesson">→</span> }
+          </nav>
         </div>
-      </section>
-      <section class="standards-explorer" [style.--accent]="selected.color" [style.--soft]="selected.soft" aria-label="California chapter scope">
-        <nav class="expectation-nav" aria-label="Standards in this chapter">
-          <h2>In this chapter</h2>
-          @for (item of selected.expectations; track item.code) {
-            <button type="button" (click)="selectTopic(item.code)" [attr.aria-pressed]="expectation()?.code === item.code" aria-controls="expectation-detail">
-              <span>{{ item.code }}</span><strong>{{ item.title }}</strong><span aria-hidden="true">→</span>
-            </button>
-          }
-        </nav>
         @if (expectation(); as item) {
           @if (lesson(); as teaching) {
             <article class="expectation-detail" id="expectation-detail">
-              <header class="lesson-heading">
-                <div><span class="eyebrow">{{ item.title }}</span><h2>{{ teaching.question }}</h2></div>
-                <a [href]="selected.source" target="_blank" rel="noopener">CA {{ item.code }} ↗</a>
-              </header>
-              <p class="authorship">Supplemental learning · written for this portal</p>
-              <app-social-studies-teaching [standard]="item.code" />
+              <app-social-studies-teaching [standard]="item.code" [question]="teaching.question" [lessonTitle]="item.title" [standardUrl]="selected.source" [sourcePicture]="teaching.image">
+                <ng-template #reading>
+                  <section class="lesson-reading" aria-label="Read the lesson and see the sources">
               <p class="lesson-introduction">{{ teaching.introduction }}</p>
               <div class="teaching-layout" [class.with-image]="!!teaching.image || !!teaching.connections">
                 <div class="teaching-copy">
@@ -101,11 +110,19 @@
                   <a class="citation" [href]="source.url" target="_blank" rel="noopener">{{ source.label }} ↗</a>
                 }
               </section>
+                    <p class="takeaway"><strong>The idea to keep</strong>{{ teaching.takeaway }}</p>
+                    @if (item.code === '3.4.4') { <app-classroom-practice topic="civics"></app-classroom-practice> }
+                    @if (item.code === '3.4.2') { <app-classroom-practice topic="gratitude"></app-classroom-practice> }
+                    @if (teaching.reading; as reading) {
+                      <aside class="further-reading"><strong>{{ reading.title }}</strong><p>{{ reading.note }}</p><a class="citation" [href]="reading.source.url" target="_blank" rel="noopener">{{ reading.source.label }} ↗</a></aside>
+                    }
+                  </section>
+                </ng-template>
+                <ng-template #extraPractice>
               @if (activity(); as task) {
-                <section class="social-learning-lab" aria-label="Learn, try, and explain">
+                <details class="social-learning-lab"><summary>Try another activity</summary>
                   <header class="lab-header">
-                    <span class="lab-kicker">Original supplemental activity · inside this portal</span>
-                    <h3>Look closely. Try it. Explain it.</h3>
+                    <h4>{{ teaching.example.title }}</h4>
                     <p><strong>Learning goal:</strong> {{ task.objective }}</p>
                   </header>
                   <div class="lab-vocabulary" aria-label="Words to know">
@@ -158,8 +175,13 @@
                     <button class="lab-example-toggle" type="button" [attr.aria-expanded]="isSampleVisible()" (click)="toggleSample()">{{ isSampleVisible() ? 'Hide' : 'Show' }} a possible answer</button>
                     @if (isSampleVisible()) { <p class="lab-sample"><strong>One example:</strong> {{ task.sample }}</p><div class="activity-answer-sources"><a [href]="task.source.url" target="_blank" rel="noopener">{{ task.source.label }} ↗</a>@for (source of task.additionalSources ?? []; track source.url) { <a [href]="source.url" target="_blank" rel="noopener">{{ source.label }} ↗</a> }</div> }
                   </section>
-                  <details class="social-teacher-guide">
-                    <summary>Teacher workspace · teaching plan, answer key, and misconceptions</summary>
+                </details>
+              }
+                </ng-template>
+                <ng-template #extraGuide>
+                  @if (activity(); as task) {
+<details class="social-teacher-guide">
+                    <summary>Guide for the extra activity</summary>
                     <h4>Teaching sequence</h4>
                     <ol>
                       <li><strong>Activate prior knowledge:</strong> Ask the lesson’s big question. Invite a short, specific answer.</li>
@@ -174,40 +196,51 @@
                     <div class="activity-answer-sources"><a [href]="task.source.url" target="_blank" rel="noopener">{{ task.source.label }} ↗</a>@for (source of task.additionalSources ?? []; track source.url) { <a [href]="source.url" target="_blank" rel="noopener">{{ source.label }} ↗</a> }</div>
                     <p class="lab-teacher-note">This is a formative teaching aid, not a verified publisher answer key or proof of mastery. Check historical claims using the cited source.</p>
                   </details>
-                </section>
-              }
-              <p class="takeaway"><strong>The idea to keep</strong>{{ teaching.takeaway }}</p>
-              @if (teaching.reading; as reading) {
-                <aside class="further-reading"><strong>{{ reading.title }}</strong><p>{{ reading.note }}</p><a class="citation" [href]="reading.source.url" target="_blank" rel="noopener">{{ reading.source.label }} ↗</a></aside>
-              }
+                  }
+                </ng-template>
+              </app-social-studies-teaching>
               <footer class="lesson-footer">
-                <details><summary>Standard {{ item.code }} · scope</summary><p>{{ item.scope }}</p><a [href]="selected.source" target="_blank" rel="noopener">Read California’s complete expectation ↗</a></details>
-                @if (nextTopic(); as next) { <button type="button" (click)="selectTopic(next.code)">Next: {{ next.title }} →</button> }
+                <details><summary>Standard {{ item.code }} · scope</summary><p>{{ item.scope }}</p><a [href]="selected.source" target="_blank" rel="noopener">Read California’s complete expectation ↗</a> · <a [href]="selected.frameworkSource" target="_blank" rel="noopener">Teaching framework ↗</a></details>
               </footer>
             </article>
           }
         }
       </section>
-      <nav class="chapter-nav" aria-label="Other chapters">
-        @for (item of chapters; track item.id) {
-          <a [routerLink]="[base, 'chapters', item.id]" [attr.aria-current]="item.id === selected.id ? 'page' : null">{{ item.number }}. {{ item.title }}</a>
-        }
-      </nav>
     } @else if (chapterId()) {
       <h1>Chapter not found</h1>
       <a [routerLink]="base">Return to the Social Studies overview</a>
     } @else {
       <section class="overview-intro" aria-labelledby="social-title">
-        <span class="eyebrow">The big picture</span>
         <h1 id="social-title">Social Studies</h1>
         <p>Explore our place, our people, and our community.</p>
         <div class="overview-meta">
-          <span>Five areas to explore</span>
+          <span>{{ scopeMatrix.length }} lessons · {{ chapters.length }} chapters</span>
           <a href="https://www.cde.ca.gov/ci/hs/cf/documents/hssfwchapter6.pdf#page=2" target="_blank" rel="noopener">California Grade 3: Continuity and Change ↗</a>
         </div>
       </section>
-      <section class="daily-teaching-plan" aria-labelledby="daily-teaching-title">
-        <h2 id="daily-teaching-title">Prepare your next teaching session</h2>
+      <section class="topic-grid" aria-label="Social studies topics">
+        @for (item of chapters; track item.id) {
+          <article class="subject-card topic-card" [style.--accent]="item.color" [style.--accent-end]="item.color" [style.--soft]="item.soft">
+            <header class="chapter-card-heading">
+              <span class="chapter-count" aria-hidden="true">{{ item.number }}</span>
+              <div><h2><a [routerLink]="[base, 'chapters', item.id]">{{ item.title }}</a></h2><span>Chapter {{ item.number }} · {{ item.expectations.length }} lessons</span></div>
+            </header>
+            @if (!failedChapterImages().includes(item.id)) {
+              <img class="chapter-preview" [src]="chapterImage(item).url" alt="" (error)="hideChapterImage(item.id)" decoding="async">
+            }
+            <p class="chapter-question">{{ item.question }}</p>
+            <ol class="chapter-lessons">
+              @for (lesson of item.expectations; track lesson.code) {
+                <li><a [routerLink]="[base, 'chapters', item.id]" [queryParams]="{ standard: lesson.code }">
+                  <span>{{ numberFor(lesson.code) }}</span><strong>{{ lesson.title }}</strong>
+                </a></li>
+              }
+            </ol>
+            <a class="topic-source" [href]="item.source" target="_blank" rel="noopener">California {{ item.standard }} ↗</a>
+          </article>
+        }
+      </section>
+      <details class="daily-teaching-plan"><summary>Plan a teaching session</summary>
         <p>A suggested starting sequence: two recaps, a current focus, and four future sessions. It does not record what has been taught or understood. Adjust after checking the learner's explanation.</p>
         <div class="daily-topic-grid">
           @for (topic of dailyPlan; track topic.code) {
@@ -215,23 +248,7 @@
           }
         </div>
         <p class="daily-agenda"><strong>Suggested 30-minute agenda:</strong> warm-up 5 minutes; evidence 5; model 4; guided practice 4; differentiated practice 5; checks 4; independent explanation and wrap-up 3.</p>
-      </section>
-      <section class="topic-grid" aria-label="Social studies topics">
-        @for (item of chapters; track item.id) {
-          <article class="subject-card topic-card" [style.--accent]="item.color" [style.--accent-end]="item.color" [style.--soft]="item.soft">
-            <a class="topic-link" [routerLink]="[base, 'chapters', item.id]">
-              <img class="chapter-preview" [src]="chapterImage(item.id).url" [alt]="chapterImage(item.id).alt" referrerpolicy="no-referrer">
-              <span class="subject-kicker">California {{ item.standard }}</span>
-              <h2 class="subject-title-link">{{ item.title }}</h2>
-              <p>{{ item.question }}</p>
-              <span class="subject-action"><span class="subject-action-label">Explore chapter</span><span aria-hidden="true">→</span></span>
-            </a>
-            <a class="image-credit" [href]="chapterImage(item.id).source.url" target="_blank" rel="noopener">{{ chapterImage(item.id).credit }} ↗</a>
-            <a class="topic-source" [href]="item.source" target="_blank" rel="noopener">California {{ item.standard }} ↗</a>
-          </article>
-        }
-      </section>
-      <p class="overview-note">Portal chapters follow California’s five areas. Inside: original supplemental explanations, source images, and examples organized by the state’s substandards.</p>
+      </details>
       <details class="standards-matrix"><summary>All 19 standards: curriculum-to-lesson matrix</summary>
         <p>Each linked standard has its original full lesson plus a student sequence, teacher answers, evidence, guided and independent practice, and understanding checks. This is an original supplement; a content mapping does not establish learner mastery.</p>
         <div class="matrix-scroll"><table><thead><tr><th scope="col">Standard</th><th scope="col">Official requirement, paraphrased</th><th scope="col">Teaching objective and evidence</th></tr></thead><tbody>

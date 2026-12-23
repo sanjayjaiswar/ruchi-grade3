@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 
 type WordJob = 'noun' | 'verb' | 'adjective';
 
@@ -29,6 +29,45 @@ export class GrammarFoundations {
   job: WordJob = 'noun';
   color: (typeof this.colors)[number] = this.colors[0];
   action: (typeof this.actions)[number] = 'swims';
+  readonly sequence = [
+    { job: 'noun', label: 'Name it', line: 'First, the noun duck names the animal in the pond.' },
+    { job: 'adjective', label: 'Describe it', line: 'Add yellow. The adjective changes the duck’s color, not what animal it is.' },
+    { job: 'verb', label: 'Show the action', line: 'Add splashes. The verb makes the duck move and shows what happens to the water.' },
+  ] as const;
+  readonly sceneStep = signal<number | null>(null);
+  readonly playing = signal(false);
+  readonly sceneText = signal('');
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  constructor() { inject(DestroyRef).onDestroy(() => this.pauseScene()); }
+  pauseScene() {
+    if (this.timer !== undefined) clearTimeout(this.timer);
+    this.timer = undefined;
+    this.playing.set(false);
+  }
+  private setSceneStep(step: number) {
+    const entry = this.sequence[step];
+    if (!entry) return;
+    this.job = entry.job;
+    this.color = step === 0 ? this.colors[1] : this.colors[0];
+    this.action = step === 2 ? 'splashes' : 'swims';
+    this.sceneStep.set(step);
+    this.sceneText.set(entry.line);
+  }
+  jumpScene(step: number) {
+    this.pauseScene();
+    this.setSceneStep(step);
+  }
+  playScene() {
+    this.pauseScene();
+    this.playing.set(true);
+    const run = (step: number) => {
+      this.setSceneStep(step);
+      if (step < this.sequence.length - 1) this.timer = setTimeout(() => run(step + 1), 2700);
+      else this.timer = setTimeout(() => this.pauseScene(), 2700);
+    };
+    run(0);
+  }
+  manualScene() { this.pauseScene(); this.sceneStep.set(null); this.sceneText.set(''); }
   questionIndex = 0;
   guess: WordJob | null = null;
   finished = false;

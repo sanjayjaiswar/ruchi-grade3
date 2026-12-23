@@ -1,0 +1,62 @@
+@if(plan();as data) {
+  <section class="course-visual" [attr.data-course-lesson]="lesson()" [attr.data-course-session]="session()" [attr.data-course-mode]="mode()" [attr.data-theme]="artTheme()" [attr.aria-label]="mode()==='teaching'?'Visual Teaching: '+data.title:'Hands-on Visual Lab: '+data.title">
+    <header class="course-heading">
+      <div>
+        <p class="course-label">Session {{session()}} · {{mode()==='teaching'?'Visual Teaching':'Hands-on Visual Lab'}}</p>
+        <h3>{{data.title}}</h3>
+        <p>{{mode()==='teaching'?data.cue:data.challenge}}</p>
+      </div>
+      <button type="button" (click)="reset()" class="course-reset">Reset</button>
+    </header>
+    @if(mode()==='teaching') {
+      <div class="course-toolbar" aria-label="Animation controls">
+        <button type="button" class="course-play" (click)="play()">{{ playing() ? 'Pause' : step()===2 ? 'Replay' : 'Play' }}</button>
+        <button type="button" (click)="to(0)" [attr.aria-pressed]="step()===0">1. Start</button>
+        <button type="button" (click)="to(1)" [attr.aria-pressed]="step()===1">2. Change</button>
+        <button type="button" (click)="to(2)" [attr.aria-pressed]="step()===2">3. Explain</button>
+      </div>
+    } @else {
+      <div class="course-toolbar lab-toolbar" aria-label="Change the math model">
+        @for(control of labControls();track control.label){
+          <button type="button" (click)="act(control)" [attr.aria-pressed]="control.chosen??null">{{control.label}}</button>
+        }
+      </div>
+    }
+    @if (stage();as diagram) {
+      <figure class="course-stage" [attr.data-step]="step()" [attr.data-family]="artTheme()">
+        <svg viewBox="0 0 640 310" aria-hidden="true" focusable="false">
+          <defs><pattern [attr.id]="'course-grid-'+mode()" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" class="course-grid-dot"/></pattern></defs>
+          <rect x="0" y="0" width="640" height="310" [attr.fill]="'url(#course-grid-'+mode()+')'" class="course-grid"/>
+          @for(m of diagram.marks;track m.id){
+            <g [attr.data-tone]="m.tone" [attr.opacity]="m.alpha" [attr.transform]="transform(m)">
+              @switch(m.shape){
+                @case('rect'){<rect [attr.x]="m.x" [attr.y]="m.y" [attr.width]="m.w" [attr.height]="m.h" rx="4"/>}
+                @case('circle'){<circle [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="m.r"/>}
+                @case('line'){<line [attr.x1]="m.x" [attr.y1]="m.y" [attr.x2]="m.w" [attr.y2]="m.h"/>}
+                @case('path'){<path [attr.d]="m.d"/>}
+                @case('text'){<text [attr.x]="m.x" [attr.y]="m.y" text-anchor="middle">{{m.text}}</text>}
+              }
+            </g>
+          }
+        </svg>
+        <figcaption aria-live="polite">
+          @if(mode()==='teaching') {
+            <span>{{data.teach[step()]}}</span>
+            @if(step()===2){<strong>{{diagram.result}}</strong>}
+          } @else {
+            <span>{{changed()?data.hint:data.cue}}</span>
+            @if(changed()){<strong>{{diagram.result}}</strong>}
+          }
+        </figcaption>
+      </figure>
+    }
+    @if(mode()==='teaching'){
+      <details class="course-audio">
+        <summary>Listen to the strategy</summary>
+        <audio controls preload="none" [src]="'assets/iready-course-labs/l'+lesson()+'-s'+session()+'.mp3'" [attr.aria-label]="'Lesson '+lesson()+' session '+session()+' narration'"></audio>
+        <p>{{data.teach.join(' ')}}</p>
+      </details>
+    }
+    <small class="course-source">Original model for this session’s skill. The official worksheet and worked examples are unchanged.</small>
+  </section>
+}

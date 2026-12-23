@@ -1,0 +1,106 @@
+<details class="paint-panel" open #panel (toggle)="onPanelToggle(panel.open)">
+  <summary aria-label="Paint-can animation for page 403"><span class="paint-mark" aria-hidden="true">✦</span> Paint-can animation <span class="page-tag">Page 403</span></summary>
+  <div class="paint-studio">
+    <figure class="paint-scene">
+      <svg viewBox="0 0 600 336" role="img" aria-labelledby="p403-art-title p403-art-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="p403-art-title">Pablo's paint cans at the Puerto Rican flag mural</title>
+        <desc id="p403-art-desc">{{ directions() }}</desc>
+        <defs>
+          <linearGradient id="p403-wall" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff2c6"/><stop offset="1" stop-color="#ffd6b6"/>
+          </linearGradient>
+          <linearGradient id="p403-table" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e5d2"/>
+          </linearGradient>
+          <pattern id="p403-bricks" width="80" height="38" patternUnits="userSpaceOnUse">
+            <path d="M0 1H80M0 20H80M30 1v19M65 20v18" fill="none" stroke="#ca7e57" stroke-opacity=".16" stroke-width="2"/>
+          </pattern>
+          <g id="p403-small">
+            <ellipse cx="1" cy="15" rx="17" ry="5" fill="#6a4160" opacity=".16"/>
+            <path d="M-15-9l2 20c1 6 24 6 26 0l2-20z" fill="#0b857d" stroke="#124d57" stroke-width="2"/>
+            <path d="M-13-3h26v11h-26z" fill="#a6eee5"/><path d="M-6 0l4 5m2-5 4 5" stroke="#176267" stroke-width="1.7" stroke-linecap="round"/>
+            <ellipse cy="-9" rx="15" ry="4.5" fill="#eafff8" stroke="#124d57" stroke-width="2"/>
+            <path d="M-14-6q-9 16 5 17" fill="none" stroke="#34515a" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g id="p403-other">
+            <ellipse cx="1" cy="16" rx="19" ry="5" fill="#6a4160" opacity=".16"/>
+            <path d="M-16-11l2 23c1 6 27 6 28 0l2-23z" fill="#c44b23" stroke="#743928" stroke-width="2"/>
+            <path d="M-14-4h28v12h-28z" fill="#ffdf8f"/><circle r="2.3" fill="#8b3d26" cy="2"/>
+            <ellipse cy="-11" rx="16" ry="4.5" fill="#fff6de" stroke="#743928" stroke-width="2"/>
+            <path d="M-16-6q-9 17 6 18" fill="none" stroke="#743928" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <rect width="600" height="119" fill="url(#p403-wall)"/>
+        <rect width="600" height="106" fill="url(#p403-bricks)" aria-hidden="true"/>
+        <path d="M12 56q35-23 65-39M33 64l29-18M501 76l83-41M528 79l56-21" fill="none" stroke="#e98d50" stroke-width="8" stroke-linecap="round" opacity=".32" aria-hidden="true"/>
+        <g transform="translate(226 9)" aria-hidden="true">
+          <rect x="-5" y="-3" width="156" height="80" rx="6" fill="#75465f" opacity=".2"/>
+          <rect width="145" height="70" rx="3" fill="#fffdf8" stroke="#fffdf8" stroke-width="5"/>
+          <path d="M0 0h145v14H0zM0 28h145v14H0zM0 56h145v14H0z" fill="#de3448"/>
+          <path d="M0 0l61 35L0 70z" fill="#2974d1"/>
+          <path d="M22 23l2.8 8.3 8.7.1-7 5.1 2.6 8.3-7.1-5-7.1 5 2.6-8.3-7-5.1 8.7-.1z" fill="#fff"/>
+          <g transform="translate(158 56) rotate(-35)">
+            <path d="M0 0h52" stroke="#774a33" stroke-width="8" stroke-linecap="round"/>
+            <path d="M-12-6H5V6H-12Z" fill="#acbbc0" stroke="#48626c" stroke-width="1.5"/>
+            <path d="M-12-6Q-28-9-35 0q7 9 23 6Z" fill="#de3448"/>
+          </g>
+        </g>
+        <rect y="94" width="600" height="242" fill="url(#p403-table)"/>
+        <path d="M0 95h600M0 329h600" stroke="#d2a974" stroke-width="3"/>
+        @if (stage() === 0) {
+          <g class="scene-zone" aria-hidden="true">
+            <rect x="47" y="134" width="253" height="158" rx="17" fill="#caeee4" stroke="#84bdac" stroke-width="2"/>
+            <rect x="353" y="134" width="173" height="158" rx="17" fill="#ffe4b3" stroke="#d9ab71" stroke-width="2"/>
+            <text class="svg-label" x="173" y="120" text-anchor="middle">12 small cans</text>
+            <text class="svg-label" x="440" y="120" text-anchor="middle">3 other cans</text>
+          </g>
+        } @else {
+          <g class="scene-zone" aria-hidden="true">
+            <rect x="40" y="105" width="520" height="89" rx="14" fill="#f5e3c9" stroke="#d7ba98" stroke-width="2"/>
+            @for (row of rows; track row) {
+              @if (row < filledRows() || row === filledRows() && !complete()) {
+                <rect x="168" [attr.y]="rowY(row)-21" width="261" height="41" rx="11"
+                  [attr.fill]="row < filledRows() ? '#dbf4de' : '#fffaf1'"
+                  [attr.stroke]="row < filledRows() ? '#70ab7b' : '#a3886c'"
+                  [attr.stroke-dasharray]="row < filledRows() ? null : '5 5'" stroke-width="2"/>
+                @if (row < filledRows()) {
+                  <text class="svg-label shelf-label" x="449" [attr.y]="rowY(row)+5">5 cans</text>
+                }
+              }
+            }
+            @if (complete()) {
+              <text class="svg-label" x="300" y="156" text-anchor="middle">All cans are in rows</text>
+            }
+          </g>
+        }
+        @for (index of cans; track index) {
+          <g class="paint-can" [style.transform]="transform(index)" [attr.data-paint-can]="index"
+             [attr.data-other]="isOther(index)" [attr.data-row]="index < filledRows() * 5 ? rowIndex(index) : null"
+             aria-hidden="true">
+            <use [attr.href]="isOther(index) ? '#p403-other' : '#p403-small'"/>
+          </g>
+        }
+      </svg>
+    </figure>
+    <div class="paint-coach">
+      <p class="paint-context">Pablo is painting a Puerto Rican flag mural.</p>
+      <h4>{{ title() }}</h4>
+      <p class="paint-directions" aria-live="polite" aria-atomic="true">{{ directions() }}</p>
+      <div class="paint-actions" role="group" aria-label="Paint-can animation controls">
+        @if (!complete()) {
+          <button type="button" class="paint-primary" [disabled]="playing()" (click)="next()">{{ nextLabel() }}</button>
+        }
+        <button type="button" (click)="togglePlay()">{{ playing() ? 'Pause' : complete() ? 'Watch again' : 'Watch it' }}</button>
+        @if (stage() > 0 || playing()) {
+          <button type="button" (click)="reset()">Start over</button>
+        }
+      </div>
+      <p class="paint-return">Show your thinking in the writing area above.</p>
+    </div>
+  </div>
+  <details class="paint-listen">
+    <summary>Listen to the strategy</summary>
+    <audio controls preload="none" src="assets/iready-lesson18/p-403.mp3" aria-label="Strategy audio for page 403"></audio>
+    <p>First, put the two sets of paint cans together. Then make rows of five. Count the rows once all the cans are on the table.</p>
+  </details>
+</details>

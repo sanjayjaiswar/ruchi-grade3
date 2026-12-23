@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "hello",
+    "group": "01 · Foundations",
+    "title": "Hello, Scratch!",
+    "concept": "Sprites, stage, events and sequence",
+    "why": "A sprite is a character. The stage is the world it lives in. Code blocks snap together and run in order.",
+    "goal": "Make the cat move and say hello.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "move [10] steps",
+              "body": []
+            },
+            {
+              "category": "Looks",
+              "label": "say [Hello!] for [2] seconds",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click the default cat thumbnail below the stage. In the Sprite name field, rename Sprite1 to Cat. Click the Code tab.",
+        "check": "Cat is selected with a purple outline; colored block categories appear on the left."
+      },
+      {
+        "zone": "Events",
+        "action": "Click the yellow Events category. Drag the “when green flag clicked” hat block into the middle code area.",
+        "check": "A yellow hat block sits alone.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Motion",
+        "action": "Click blue Motion. Drag “move 10 steps” directly below the hat until it snaps.",
+        "check": "The blue block connects under the yellow block.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Looks",
+        "action": "Click purple Looks. Drag “say Hello! for 2 seconds” underneath the blue block.",
+        "check": "Three blocks are connected in one stack.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "stage",
+        "action": "Click the green flag above the stage. Watch what happens.",
+        "check": "The cat moves 10 steps and says Hello! for two seconds."
+      }
+    ],
+    "predict": "Which block starts the program?",
+    "choices": [
+      "move 10 steps",
+      "when green flag clicked",
+      "say Hello!"
+    ],
+    "correct": 1,
+    "explain": "The yellow hat listens for the green flag. The blocks underneath run from top to bottom.",
+    "challenge": "Change Hello! to a greeting of your choice, then test again."
+  },
+  {
+    "id": "coordinates",
+    "group": "01 · Foundations",
+    "title": "Move on a map",
+    "concept": "Coordinates: x and y",
+    "why": "The stage center is (0, 0). x means left/right; y means up/down. Negative numbers go left or down.",
+    "goal": "Place the cat, then move it right and up.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "go to x: [-100] y: [-60]",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change x by [120]",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change y by [80]",
+              "body": []
+            },
+            {
+              "category": "Looks",
+              "label": "say [I made it!] for [2] seconds",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click the default cat thumbnail below the stage. In the Sprite name field, rename Sprite1 to Cat. Click the Code tab.",
+        "check": "Cat is selected with a purple outline; colored block categories appear on the left."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag the green flag hat from Events to the code area.",
+        "check": "Yellow hat is at the top.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Motion",
+        "action": "Drag “go to x: y:” under it. Click the x number and type -100. Click y and type -60.",
+        "check": "The reset block shows x -100, y -60.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Motion",
+        "action": "Drag “change x by 10” below. Replace 10 with 120.",
+        "check": "The cat will go right by 120.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "Motion",
+        "action": "Drag “change y by 10” below. Replace 10 with 80.",
+        "check": "The cat will move up by 80.",
+        "script": 0,
+        "stack": 0,
+        "block": 3
+      },
+      {
+        "zone": "Looks",
+        "action": "Drag a say-for-seconds block underneath. Type I made it! in the text field.",
+        "check": "The stack has five blocks.",
+        "script": 0,
+        "stack": 0,
+        "block": 4
+      },
+      {
+        "zone": "stage",
+        "action": "Click the green flag above the stage. Watch what happens.",
+        "check": "It starts at (-100,-60) and ends at (20,20)."
+      }
+    ],
+    "predict": "Which axis moves up and down?",
+    "choices": [
+      "x",
+      "y",
+      "Both always"
+    ],
+    "correct": 1,
+    "explain": "The vertical axis is y. Positive y moves up.",
+    "challenge": "Set change y by to -80. Predict the new position."
+  },
+  {
+    "id": "spin",
+    "group": "01 · Foundations",
+    "title": "Make a spin dance",
+    "concept": "Loops and timing",
+    "why": "A repeat loop runs the blocks inside it a set number of times. A wait lets your eyes see each change.",
+    "goal": "Spin a full circle in four quarter turns.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Control",
+              "label": "repeat [4]",
+              "body": [
+                {
+                  "category": "Motion",
+                  "label": "turn ↻ [90] degrees",
+                  "body": []
+                },
+                {
+                  "category": "Control",
+                  "label": "wait [0.25] seconds",
+                  "body": []
+                }
+              ]
+            },
+            {
+              "category": "Looks",
+              "label": "say [Ta-da!] for [2] seconds",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click the default cat thumbnail below the stage. In the Sprite name field, rename Sprite1 to Cat. Click the Code tab.",
+        "check": "Cat is selected with a purple outline; colored block categories appear on the left."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag the green flag hat into the code area.",
+        "check": "It is the start of the stack.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Control",
+        "action": "Drag orange “repeat 10” below the hat. Change 10 to 4.",
+        "check": "The orange C-shaped block has room inside.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Motion",
+        "action": "Drag clockwise turn into the opening of repeat. Change the number to 90.",
+        "check": "The turn block is INSIDE repeat.",
+        "script": 0,
+        "stack": 0,
+        "block": 1,
+        "focus": "turn ↻ [90] degrees",
+        "child": 0
+      },
+      {
+        "zone": "Control",
+        "action": "Drag “wait 1 seconds” directly below turn, still INSIDE repeat. Type 0.25.",
+        "check": "Both turn and wait sit inside the orange C.",
+        "script": 0,
+        "stack": 0,
+        "block": 1,
+        "focus": "wait [0.25] seconds",
+        "child": 1
+      },
+      {
+        "zone": "Looks",
+        "action": "Drag “say Ta-da! for 2 seconds” below the bottom of repeat, outside it.",
+        "check": "The greeting happens after the four turns.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "stage",
+        "action": "Click the green flag above the stage. Watch what happens.",
+        "check": "The cat turns four times and says Ta-da! once."
+      }
+    ],
+    "predict": "4 turns of 90 degrees make how many degrees?",
+    "choices": [
+      "90",
+      "180",
+      "360"
+    ],
+    "correct": 2,
+    "explain": "4 × 90 = 360, one full turn.",
+    "challenge": "Use repeat 8 and turn 45 degrees. Will it finish facing the same way?"
+  },
+  {
+    "id": "costumes",
+    "group": "01 · Foundations",
+    "title": "Make a costume animation",
+    "concept": "Costume, appearance and timing",
+    "why": "Costumes are drawings belonging to one sprite. Changing costumes makes animation. A wait separates the frames.",
+    "goal": "Alternate between two cat costumes.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Control",
+              "label": "repeat [6]",
+              "body": [
+                {
+                  "category": "Looks",
+                  "label": "next costume",
+                  "body": []
+                },
+                {
+                  "category": "Control",
+                  "label": "wait [0.3] seconds",
+                  "body": []
+                }
+              ]
+            },
+            {
+              "category": "Looks",
+              "label": "say [Showtime!] for [2] seconds",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Select the default cat. Rename Sprite1 to Cat. Click the Costumes tab to see the two built-in cat costumes, then click Code.",
+        "check": "Cat is selected, with two costumes and an empty code area."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag the green flag hat into the code area.",
+        "check": "The hat is first.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Control",
+        "action": "Add repeat 6 beneath the hat.",
+        "check": "The loop will run six times.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Looks",
+        "action": "Find “next costume” and drag it inside the repeat loop.",
+        "check": "Purple block sits inside orange.",
+        "script": 0,
+        "stack": 0,
+        "block": 1,
+        "focus": "next costume",
+        "child": 0
+      },
+      {
+        "zone": "Control",
+        "action": "Put wait 0.3 seconds directly under next costume inside the loop.",
+        "check": "Two blocks are inside repeat.",
+        "script": 0,
+        "stack": 0,
+        "block": 1,
+        "focus": "wait [0.3] seconds",
+        "child": 1
+      },
+      {
+        "zone": "Looks",
+        "action": "Add say Showtime! for 2 seconds outside the loop, underneath it.",
+        "check": "The final speech comes after the animation.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "stage",
+        "action": "Click the green flag above the stage. Watch what happens.",
+        "check": "The cat changes between the two drawings six times, then talks."
+      }
+    ],
+    "predict": "What lets us see the different costumes?",
+    "choices": [
+      "A wait block",
+      "The project title",
+      "The sprite thumbnail"
+    ],
+    "correct": 0,
+    "explain": "A short wait gives every costume time to appear.",
+    "challenge": "Change the wait from 0.3 to 1. Which version looks faster?"
+  },
+  {
+    "id": "keyboard",
+    "group": "02 · Interactions",
+    "title": "Arrow-key explorer",
+    "concept": "Keyboard events",
+    "why": "Different hat blocks can start separate scripts. Each arrow key will run just its own movement.",
+    "goal": "Move a cat in all four directions.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when [right arrow] key pressed",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change x by [20]",
+              "body": []
+            }
+          ],
+          [
+            {
+              "category": "Events",
+              "label": "when [left arrow] key pressed",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change x by [-20]",
+              "body": []
+            }
+          ],
+          [
+            {
+              "category": "Events",
+              "label": "when [up arrow] key pressed",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change y by [20]",
+              "body": []
+            }
+          ],
+          [
+            {
+              "category": "Events",
+              "label": "when [down arrow] key pressed",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "change y by [-20]",
+              "body": []
+            }
+          ],
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "go to x: [0] y: [0]",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click the default cat thumbnail below the stage. In the Sprite name field, rename Sprite1 to Cat. Click the Code tab.",
+        "check": "Cat is selected with a purple outline; colored block categories appear on the left."
+      },
+      {
+        "zone": "Events",
+        "action": "Choose Events; drag “when space key pressed”. Open its dropdown and select right arrow.",
+        "check": "The hat now says right arrow.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Motion",
+        "action": "Snap “change x by 10” beneath it. Type 20.",
+        "check": "Right arrow moves x by 20.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Events",
+        "action": "Make a second separate hat with left arrow. Add “change x by -20” from Motion.",
+        "check": "Two separate stacks: right +20, left -20.",
+        "script": 0,
+        "stack": 1,
+        "block": 0,
+        "focus": "when [left arrow] key pressed"
+      },
+      {
+        "zone": "Events",
+        "action": "Make an up arrow hat. Snap “change y by 20” below it.",
+        "check": "Up uses y, not x.",
+        "script": 0,
+        "stack": 2,
+        "block": 0
+      },
+      {
+        "zone": "Events",
+        "action": "Make a down arrow hat. Snap “change y by -20” below it.",
+        "check": "Down uses y -20.",
+        "script": 0,
+        "stack": 3,
+        "block": 0
+      },
+      {
+        "zone": "Motion",
+        "action": "Add a separate green flag hat with “go to x: 0 y: 0” below it.",
+        "check": "Green flag resets to center.",
+        "script": 0,
+        "stack": 4,
+        "block": 1
+      },
+      {
+        "zone": "stage",
+        "action": "Click green flag. Press each arrow on a physical keyboard. On a touchscreen, use a keyboard if available.",
+        "check": "Right/left move along x; up/down along y."
+      }
+    ],
+    "predict": "What should the left-arrow stack do?",
+    "choices": [
+      "change x by -20",
+      "change y by 20",
+      "change x by 20"
+    ],
+    "correct": 0,
+    "explain": "Negative x moves the sprite to the left.",
+    "challenge": "Make right move by 40. Is it twice as far?"
+  },
+  {
+    "id": "click-art",
+    "group": "02 · Interactions",
+    "title": "Tap the color star",
+    "concept": "Click events and effects",
+    "why": "An event can happen when you tap a sprite rather than the green flag. Effects change the way the sprite looks.",
+    "goal": "Tap the star and change its color.",
+    "sprites": [
+      "Star"
+    ],
+    "scripts": [
+      {
+        "sprite": "Star",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when this sprite clicked",
+              "body": []
+            },
+            {
+              "category": "Looks",
+              "label": "change [color] effect by [25]",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click Choose a Sprite under the stage. Search Star and choose it. Select the original cat thumbnail and click its trash icon. Select Star and open the Code tab.",
+        "check": "Only the Star sprite remains; its Code area is empty."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag “when this sprite clicked” into the code area.",
+        "check": "The yellow hat mentions this sprite.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Looks",
+        "action": "Drag “change color effect by 25” under the hat.",
+        "check": "The purple effects block is attached.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "stage",
+        "action": "Tap the star on the stage five times. You do not need to use a keyboard.",
+        "check": "Each tap changes its color."
+      }
+    ],
+    "predict": "What causes the effect to change?",
+    "choices": [
+      "Click the sprite itself",
+      "Click a blank spot on the stage",
+      "Rename the project"
+    ],
+    "correct": 0,
+    "explain": "This sprite clicked runs when that particular sprite is tapped.",
+    "challenge": "Try an effect other than color and compare."
+  },
+  {
+    "id": "score",
+    "group": "03 · Games & stories",
+    "title": "Star collector",
+    "concept": "Variables and random positions",
+    "why": "A variable is a named place to remember a value. Score can start at zero and increase after every successful tap.",
+    "goal": "Make a tap game where every star gives one point.",
+    "sprites": [
+      "Star"
+    ],
+    "scripts": [
+      {
+        "sprite": "Star",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Variables",
+              "label": "set [Score] to [0]",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "go to x: [0] y: [0]",
+              "body": []
+            }
+          ],
+          [
+            {
+              "category": "Events",
+              "label": "when this sprite clicked",
+              "body": []
+            },
+            {
+              "category": "Variables",
+              "label": "change [Score] by [1]",
+              "body": []
+            },
+            {
+              "category": "Motion",
+              "label": "go to [random position]",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click Choose a Sprite under the stage. Search Star and choose it. Select the original cat thumbnail and click its trash icon. Select Star and open the Code tab.",
+        "check": "Only the Star sprite remains; its Code area is empty."
+      },
+      {
+        "zone": "Variables",
+        "action": "Click the orange Variables category, then Make a Variable. Type Score, select For all sprites, and press OK.",
+        "check": "The Score monitor appears."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag the green flag hat. From Variables snap “set Score to 0” below it.",
+        "check": "Every new game resets the score.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Motion",
+        "action": "Snap “go to x: 0 y: 0” directly below set Score.",
+        "check": "Starting star position is the center.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "Events",
+        "action": "Drag a separate “when this sprite clicked” hat into the code area.",
+        "check": "A new script responds to taps.",
+        "script": 0,
+        "stack": 1,
+        "block": 0
+      },
+      {
+        "zone": "Variables",
+        "action": "Below the tap hat, drag “change Score by 1”.",
+        "check": "Every tap adds one point.",
+        "script": 0,
+        "stack": 1,
+        "block": 1
+      },
+      {
+        "zone": "Motion",
+        "action": "Drag “go to random position” beneath the score block.",
+        "check": "The star moves after each tap.",
+        "script": 0,
+        "stack": 1,
+        "block": 2
+      },
+      {
+        "zone": "stage",
+        "action": "Click the flag. Tap the star three times. Click the flag to reset and play again.",
+        "check": "The score becomes 1, 2, 3; the flag resets it to 0."
+      }
+    ],
+    "predict": "What is the score after three taps?",
+    "choices": [
+      "0",
+      "3",
+      "6"
+    ],
+    "correct": 1,
+    "explain": "Each tap increases the stored Score by one.",
+    "challenge": "Change the points per tap to 2. What will the score be after four taps?"
+  },
+  {
+    "id": "story",
+    "group": "03 · Games & stories",
+    "title": "Two friends talk",
+    "concept": "Broadcasting and receiving",
+    "why": "Broadcasts are named messages that sprites can send to each other. A receiving sprite runs its matching script.",
+    "goal": "Make a cat call the robot and get a reply.",
+    "sprites": [
+      "Cat",
+      "Robot"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Looks",
+              "label": "say [Hello, Robot!] for [2] seconds",
+              "body": []
+            },
+            {
+              "category": "Events",
+              "label": "broadcast [hello]",
+              "body": []
+            }
+          ]
+        ]
+      },
+      {
+        "sprite": "Robot",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when I receive [hello]",
+              "body": []
+            },
+            {
+              "category": "Looks",
+              "label": "say [Hello, Cat!] for [2] seconds",
+              "body": []
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Select the default cat and rename Sprite1 to Cat in the Sprite name field. Click Choose a Sprite, search Robot and choose it. Set Cat x to -110 and Robot x to 110; set both y to 0. Select Cat again and open Code.",
+        "check": "Cat is on the left and Robot is on the right. Cat is selected; both code areas are empty."
+      },
+      {
+        "zone": "Events",
+        "action": "With Cat selected, drag the green flag hat into its code area.",
+        "check": "Cat has a green flag script.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Looks",
+        "action": "Add say Hello, Robot! for 2 seconds under the hat.",
+        "check": "Cat speaks first.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Events",
+        "action": "Drag broadcast below say. Open the message dropdown, choose New message, type hello, and confirm. Select hello.",
+        "check": "Cat sends the message after speaking.",
+        "script": 0,
+        "stack": 0,
+        "block": 2
+      },
+      {
+        "zone": "sprite",
+        "action": "Click Robot thumbnail under the stage.",
+        "check": "Robot is selected; its code area is empty."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag “when I receive hello” from Events into Robot’s code area. Use the message dropdown to select hello.",
+        "check": "Robot listens for the exact same message.",
+        "script": 1,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Looks",
+        "action": "Attach say Hello, Cat! for 2 seconds below the receive hat.",
+        "check": "Robot has a two-block script.",
+        "script": 1,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "stage",
+        "action": "Click the green flag above the stage. Watch what happens.",
+        "check": "Cat talks, then Robot replies after Cat finishes."
+      }
+    ],
+    "predict": "Why does Robot wait for Cat?",
+    "choices": [
+      "It hears the hello message",
+      "The color of its costume",
+      "It is on the right of the stage"
+    ],
+    "correct": 0,
+    "explain": "Cat broadcasts only after its two-second say block finishes.",
+    "challenge": "Change the two speech messages. Keep the broadcast and receive names the same."
+  },
+  {
+    "id": "quiz",
+    "group": "03 · Games & stories",
+    "title": "Multiplication quiz",
+    "concept": "Sensing, comparisons and conditionals",
+    "why": "Ask stores what the player types in answer. A comparison checks whether it equals the correct value. An if block runs only when that test is true.",
+    "goal": "Check an answer to 3 × 4.",
+    "sprites": [
+      "Cat"
+    ],
+    "scripts": [
+      {
+        "sprite": "Cat",
+        "stacks": [
+          [
+            {
+              "category": "Events",
+              "label": "when ⚑ green flag clicked",
+              "body": []
+            },
+            {
+              "category": "Sensing",
+              "label": "ask [What is 3 x 4?] and wait",
+              "body": []
+            },
+            {
+              "category": "Control",
+              "label": "if < answer = 12 > then",
+              "body": [
+                {
+                  "category": "Looks",
+                  "label": "say [Correct!] for [2] seconds",
+                  "body": []
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "zone": "file",
+        "action": "Open Scratch in a new tab. Start a new project: choose Create, or use File → New if the editor is already open. Save any previous work first. No download is needed.",
+        "check": "You see the default cat (Sprite1), an empty code area, and the green flag."
+      },
+      {
+        "zone": "sprite",
+        "action": "Click the default cat thumbnail below the stage. In the Sprite name field, rename Sprite1 to Cat. Click the Code tab.",
+        "check": "Cat is selected with a purple outline; colored block categories appear on the left."
+      },
+      {
+        "zone": "Events",
+        "action": "Drag the green flag hat to start.",
+        "check": "One start block.",
+        "script": 0,
+        "stack": 0,
+        "block": 0
+      },
+      {
+        "zone": "Sensing",
+        "action": "Add “ask … and wait” underneath. Type What is 3 x 4? in the question box.",
+        "check": "The light-blue ask block waits for input.",
+        "script": 0,
+        "stack": 0,
+        "block": 1
+      },
+      {
+        "zone": "Control",
+        "action": "Snap “if then” below ask. Leave its hexagonal condition empty for now.",
+        "check": "The orange if block has an empty test slot.",
+        "script": 0,
+        "stack": 0,
+        "block": 2,
+        "focus": "if < > then"
+      },
+      {
+        "zone": "Operators",
+        "action": "Drag the green equals comparison into the hexagonal hole of if.",
+        "check": "The comparison fits inside the condition.",
+        "script": 0,
+        "stack": 0,
+        "block": 2,
+        "focus": "< [ ] = [ ] >"
+      },
+      {
+        "zone": "Sensing",
+        "action": "Drag the oval answer reporter into the left box of equals. Type 12 in the right box.",
+        "check": "The condition reads answer = 12.",
+        "script": 0,
+        "stack": 0,
+        "block": 2,
+        "focus": "answer"
+      },
+      {
+        "zone": "Looks",
+        "action": "Drag say Correct! for 2 seconds inside the if body, not underneath it.",
+        "check": "The speech runs only if the condition is true.",
+        "script": 0,
+        "stack": 0,
+        "block": 2,
+        "focus": "say [Correct!] for [2] seconds",
+        "child": 0
+      },
+      {
+        "zone": "stage",
+        "action": "Click green flag. Type 12 and press Enter or the checkmark. Run again and enter 10.",
+        "check": "12 gives Correct!; 10 gives no response. That is expected for this simple if-only script."
+      }
+    ],
+    "predict": "If the answer is 10, should Correct! appear?",
+    "choices": [
+      "Yes",
+      "No"
+    ],
+    "correct": 1,
+    "explain": "10 is not equal to 12, so the blocks inside if are skipped.",
+    "challenge": "Try 5 × 4 and update both the question and the correct answer."
+  }
+]

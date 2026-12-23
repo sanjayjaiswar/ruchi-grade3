@@ -8,5 +8,6 @@ import { TeachingImage } from './social-studies.lessons';
 })
 export class SocialStudiesImage {
   readonly picture = input.required<TeachingImage>();
+  readonly inline = input(false);
   readonly failedUrl = signal<string | null>(null);
 }

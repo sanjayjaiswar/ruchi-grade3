@@ -1,0 +1,8 @@
+Original, unmodified Scratch library sprite artwork, credited to Scratch and the sprite artists. Used here to teach Scratch's actual built-in sprite library.
+Catalogue: https://github.com/scratchfoundation/scratch-gui/blob/develop/src/lib/libraries/sprites.json
+Cat A: bcf454acf82e4504149f7ffe07081dbc.svg
+Cat B: 0fb9be3e8397c983338cb71dc84d0b25.svg
+Star: 551629f2a64c1f3703e57aaa133effa6.svg
+Robot: 89679608327ad572b93225d06fe9edda.svg
+Assets: https://assets.scratch.mit.edu/internalapi/asset/{md5ext}/get/
+All downloaded files were checked against the catalogue's MD5 identifiers.

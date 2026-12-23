@@ -53,11 +53,11 @@ summary { cursor: pointer; font-weight: 700; }
 .reference-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; }
 /* Same readable title/tab scale as the Maths lesson shell, sharing one row. */
 .lesson-open { --page-height: max(320px, calc(100dvh - 280px)); padding-bottom: 10px; }
-.lesson-bar { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(480px, 1fr); align-items: stretch; border: 1px solid var(--color-border); border-radius: 8px 8px 0 0; background: #fff8ef; }
+.lesson-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; border: 1px solid var(--color-border); border-radius: 8px 8px 0 0; background: #fff8ef; }
 .lesson-heading { padding: 10px 14px; min-width: 0; }
 .lesson-heading h1 { margin: 0 0 4px; font-size: clamp(26px, 2vw, 32px); line-height: 1.15; letter-spacing: 0; }
 .lesson-heading p { margin: 0; color: var(--color-text-secondary); font-size: 15px; font-weight: 650; }
-.view-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 8px; padding: 8px; background: var(--google-blue-soft); border-left: 1px solid var(--color-border); }
+.view-tabs { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 1fr) minmax(min-content, 1fr) minmax(min-content, 1.15fr); align-content: center; gap: 8px; padding: 8px; background: var(--google-blue-soft); border-left: 1px solid var(--color-border); }
 .view-tabs button { min-height: 48px; padding: 5px 10px; border: 1px solid #b8c9e7; background: #fff; color: var(--primary-strong); }
 .view-tabs button:nth-child(1) { background: #fff2ce; }
 .view-tabs button:nth-child(2) { background: #def5e8; }
@@ -85,10 +85,12 @@ summary { cursor: pointer; font-weight: 700; }
 .study-footer span { font-size: 14px; color: var(--color-text-secondary); }
 .primary { background: var(--primary-strong); color: white; border-color: var(--primary-strong); }
 .primary:hover:not(:disabled) { background: var(--google-blue-deep); color: white; }
-.page-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.page-navigation { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; max-width: 100%; margin-bottom: 12px; overflow-x: auto; }
+.page-navigation > *, .page-tools > * { flex: 0 0 auto; white-space: nowrap; }
+.page-navigation :is(button, a):focus-visible { outline-offset: -2px; }
 .page-navigation button { min-height: 38px; padding: 6px 12px; font-size: 16px; }
 .page-navigation .active { background: var(--google-blue-soft); border-color: var(--primary-strong); color: var(--primary-strong); }
-.page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; }
+.page-tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; }
 .page-tools button { font-size: 14px; }
 .page-tools a { margin-left: 4px; }
 .solution-layout { display: grid; grid-template-columns: minmax(320px, min(42%, calc(var(--page-height) * .8))) minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -183,8 +185,295 @@ figcaption { color: var(--color-text-secondary); margin-top: 5px; font-size: 13p
 @media (max-width:610px) { .catalog-groups { grid-template-columns:minmax(0,1fr); } .lesson-picker-heading input { width:100%; } }
 .catalog-groups > .empty { grid-column:1 / -1; }
 .foundation-next { margin-top:6px; }
-@media (max-width: 520px) { .app-header nav { gap:8px; flex-wrap:wrap; } }
+@media (max-width: 520px) { .app-header nav { gap:8px; } }
 .spelling-tile:not(:hover):not(:focus-visible) .subject-title-link { text-decoration: none; }
 .app-header nav a { text-decoration: none; }
 .app-header nav a:hover { color: #003b8e; }
-.app-header nav { align-items: center; flex-wrap: wrap; }
+.app-header nav { align-items: center; flex-wrap: nowrap; min-width: 0; max-width: 100%; overflow-x: auto; }
+.app-header nav > a { flex: 0 0 auto; white-space: nowrap; }
+.app-header nav > a:focus-visible { outline-offset: -2px; }
+
+/* Match the approved Grade 3 lesson treatment without changing spelling content or page controls. */
+.lesson-open .app-header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: clamp(12px, 2vw, 36px);
+}
+.spelling-location {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 7px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid #ccd7e4;
+  color: #172b43;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.spelling-location .location-page {
+  margin-inline-start: 5px;
+  padding: 2px 8px;
+  border: 1px solid #c6d7ed;
+  border-radius: 6px;
+  background: #e8f1fc;
+  color: #194c91;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.lesson-bar .lesson-heading h1 { margin: 0 0 2px; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.lesson-bar .lesson-heading p { color: #485d75; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.lesson-bar .lesson-heading p a { font-weight: 650; }
+.lesson-bar .view-tabs { background: #f7faff; }
+.lesson-bar .view-tabs button {
+  position: relative;
+  padding-top: 9px;
+  border: 1px solid #cad6e6;
+  background: #fff;
+  color: #16273d;
+  --edge-start: #d7971c;
+  --edge-end: #f3cc68;
+  --edge-dark: #775619;
+}
+.lesson-bar .view-tabs button:nth-child(2) { --edge-start: #268963; --edge-end: #8adbb6; --edge-dark: #106343; }
+.lesson-bar .view-tabs button:nth-child(3) { --edge-start: #835bc6; --edge-end: #c0a2ef; --edge-dark: #603b95; }
+.lesson-bar .view-tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 4px 7px auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--edge-start), var(--edge-end));
+}
+.lesson-bar .view-tabs button.active {
+  border-color: var(--edge-dark);
+  outline: none;
+  box-shadow: inset 0 0 0 1.6px var(--edge-dark);
+  color: var(--edge-dark);
+}
+.lesson-bar .view-tabs button.active::before { height: 5px; }
+.lesson-bar .view-tabs button:focus-visible { outline: 2px dashed #573521; outline-offset: 2px; }
+.lesson-bar .view-tabs strong { font-size: 15px; font-weight: 700; }
+.lesson-bar .view-tabs small { color: #485d75; font-size: 12px; font-weight: 600; }
+.focused .lesson-bar .spelling-location { border: 0; padding: 5px 10px; }
+.focused .lesson-bar { display: grid; grid-template-columns: minmax(235px,.6fr) minmax(0,1fr); }
+
+/* The catalog keeps its existing groups and numbers. Color stays on the card edge. */
+.subject-card.spelling-tile {
+  background: linear-gradient(var(--group-accent), var(--group-soft)) left / 3px 100% no-repeat #fff;
+  padding-inline-start: 10px;
+}
+.subject-card.spelling-tile:hover {
+  background: linear-gradient(var(--group-accent), var(--group-soft)) left / 3px 100% no-repeat #fff;
+  border-color: var(--group-ink);
+}
+@media (max-width: 760px) {
+  .lesson-open .app-header { grid-template-columns: max-content minmax(0, 1fr); gap: 5px 10px; }
+  .lesson-open .app-header nav { grid-column: 1 / -1; }
+  .spelling-location { padding-inline-start: 7px; font-size: 14px; gap: 2px 4px; }
+  .spelling-location .location-page { margin-inline-start: 0; font-size: 13px; }
+  .focused .lesson-bar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  .spelling-page.lesson-open { padding-inline: 8px; }
+  .spelling-page.lesson-open .app-header .brand { gap: 6px; }
+  .spelling-page.lesson-open .app-header .brand strong { font-size: 17px; }
+  .spelling-page.lesson-open .app-header .letter-art span { width: 20px; }
+  .lesson-bar .view-tabs button { padding-inline: 3px; }
+}
+
+/* Keep all four lesson views in sight. Captions may wrap; the rail never scrolls. */
+.lesson-bar .view-tabs { min-width: 0; }
+.lesson-bar .view-tabs .how-tab { --edge-start: #3376cb; --edge-end: #85c6ff; --edge-dark: #174b91; }
+.how-page { padding: clamp(12px, 2vw, 22px); }
+.how-page > header { margin: 0 0 14px; }
+.how-page > header h2 { margin: 0 0 3px; font-size: 22px; }
+.how-page > header p { margin: 0; font-size: 15px; line-height: 1.45; }
+.method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.method-grid > app-spelling-tile-lab, .single-method > *, .method-grid > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+@media (max-width: 690px) { .method-grid { grid-template-columns: minmax(0,1fr); } }
+.how-practice { margin-block-start: 12px; }
+.how-practice > summary { color: #244f98; font-size: 15px; padding: 5px 0; }
+.how-practice[open] > summary { margin-bottom: 8px; }
+
+/* Match the lesson's existing type and keep secondary captions in their place. */
+.lesson-bar .view-tabs button { font-family: inherit; }
+.lesson-bar .view-tabs button > strong {
+  font-size: clamp(13px, 3.45vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lesson-bar .view-tabs button > small {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+@media (max-width: 520px) {
+  .lesson-bar .view-tabs button > small { font-size: 12px; }
+}
+
+/* Spelling directory, lessons and foundations share the Grade 3 lesson chrome. */
+.spelling-page {
+  --spelling-chrome-line: #d7dceb;
+  --spelling-chrome-ink: #172033;
+  --spelling-chrome-muted: #47566a;
+  --spelling-chrome-link: #174ea6;
+}
+.spelling-page:not(.focused) > .app-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 15px;
+  min-height: 58px;
+  margin-inline: -16px;
+  margin-block-end: 10px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--spelling-chrome-line);
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(23 32 51 / 8%);
+}
+.spelling-page.lesson-open:not(.focused) > .app-header {
+  grid-template-columns: auto minmax(124px, 1fr) minmax(0, max-content);
+}
+.app-header .brand { min-width: 0; width: max-content; max-width: 100%; gap: 10px; }
+.app-header .brand-copy { display: grid; min-width: 0; line-height: 1.2; }
+.app-header .brand strong { color: var(--spelling-chrome-ink); font-size: 1.0625rem; font-weight: 750; }
+.app-header .brand small { margin-top: 2px; color: var(--spelling-chrome-muted); font-size: .875rem; font-weight: 600; }
+.app-header .letter-art { flex: none; }
+.app-header nav {
+  display: flex;
+  justify-self: end;
+  justify-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 1px 4px;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.app-header nav > :is(a, button) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid #cbd7e6;
+  border-radius: 8px;
+  color: var(--spelling-chrome-link);
+  background: #fff;
+  font: 700 .9375rem/1.25 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.app-header nav > :is(a, button):hover { background: #edf4ff; border-color: #7fa5df; }
+.app-header nav > a.active {
+  border-color: #2f62c9;
+  color: #fff;
+  background: #285bb9;
+}
+.app-header nav > :is(a, button):focus-visible { outline-offset: -3px; }
+.lesson-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.lesson-heading-copy { min-width: 0; }
+.lesson-bar .lesson-heading p { font-size: .875rem; }
+.adjacent-lessons { display: flex; flex: none; align-items: center; gap: 5px; }
+.adjacent-lessons a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #285bb9;
+  border-radius: 8px;
+  background: #285bb9;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+.adjacent-lessons a:hover { background: #1d488f; }
+.lesson-bar .view-tabs {
+  align-items: stretch;
+  gap: 6px;
+  padding: 5px 6px 6px;
+}
+.lesson-bar .view-tabs > button {
+  min-height: 44px;
+  padding: 9px 8px 6px;
+  white-space: normal;
+}
+.lesson-bar .view-tabs button > strong { font-size: .9375rem; }
+.spelling-reviews { scroll-margin-top: 115px; background: #fff; }
+.spelling-reviews > summary { padding-block: 3px; }
+.review-links a { display: inline-flex; align-items: center; min-height: 42px; }
+@media (max-width: 900px) {
+  .spelling-page.lesson-open:not(.focused) > .app-header { grid-template-columns: auto minmax(0, 1fr); }
+  .spelling-page.lesson-open:not(.focused) > .app-header nav { grid-column: 1 / -1; justify-self: stretch; }
+}
+@media (max-width: 710px) {
+  .spelling-page:not(.focused) > .app-header { grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; }
+  .spelling-page:not(.focused) > .app-header nav { grid-column: 1 / -1; justify-self: stretch; }
+  .app-header .brand small { display: none; }
+  .app-header nav > :is(a, button) { min-height: 40px; }
+}
+@media (max-width: 500px) {
+  .spelling-page { padding-inline: 8px; }
+  .spelling-page:not(.focused) > .app-header { margin-inline: -8px; }
+  .lesson-heading { padding-inline: 9px; }
+  .adjacent-lessons a { width: 40px; height: 40px; }
+  .lesson-picker-heading { margin: 9px 0 12px; }
+}
+
+.sample-line-budget { color:#304e70; font-size:.875rem; font-weight:650; }
+.grammar-short { display:none; }
+@media (max-width: 580px) {
+  .lesson-bar .view-tabs {
+    gap: 4px;
+    grid-template-columns: minmax(min-content,.8fr) minmax(min-content,1.1fr) minmax(min-content,1fr) minmax(min-content,1.45fr);
+  }
+  .lesson-bar .view-tabs > button { padding-inline: 5px; }
+  .lesson-bar .view-tabs > button > small,
+  .lesson-bar .view-tabs .selection-mark { display: none; }
+  .grammar-short { display:inline; }
+  .grammar-wide { display:none; }
+  .app-header nav,.page-navigation { scrollbar-width:thin; }
+}
+/* At extreme zoom, show a second row rather than hiding a view. */
+@media (max-width: 345px) {
+  .lesson-bar .view-tabs { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
+}
+.worked-word-row { margin:9px 0; padding:8px 10px; border:1px solid #c5d2e3; border-radius:8px; background:#f2f7ff; }
+.worked-word-row summary { cursor:pointer; color:#1e4b88; font-weight:700; }
+.worked-word-row p { margin:6px 0 0; }
+@media(max-width:580px) {
+  .spelling-page .app-header nav { gap:4px; }
+  .spelling-page .app-header nav :is(a,button) { padding-inline:7px; min-height:40px; font-size:.9rem; }
+}
+
+.open-writing-answer { margin:8px 0 0; font:inherit; font-size:.9375rem; font-weight:700; color:#174a91; background:#fff; border:1px solid #a8bfda; border-radius:7px; padding:6px 9px; min-height:42px; }
+.open-writing-answer:hover { background:#eaf3ff; }
+.other-page-exercises { margin:15px 0 7px; font-size:1.1rem; }
+/* Authored lines model the space on the original worksheet, not timed captions.
+   Prose stays one paragraph and reflows naturally on narrow screens. */
+.solution-answer:has(.writing-paper) { container-type:inline-size; }
+.writing-paper { padding:8px 14px; margin:0; border:1px solid #c5d2e3; border-radius:7px; background:#f7faff; line-height:1.5; color:#163252; }
+.writing-paper .paper-prose { margin:0; line-height:inherit; }
+.writing-paper .paper-line { display:block; padding-block:5px 4px; border-bottom:1px solid #d4dfec; }
+.writing-paper .paper-prose:last-child .paper-line:last-child,
+.writing-paper > .authored-line:last-child { border-bottom:0; }
+.writing-paper .sample-title { color:#183b68; font-weight:750; }
+@container (max-width: 24rem) {
+  .writing-paper { padding:10px 12px; }
+  .writing-paper .paper-prose { padding-block:5px; }
+  .writing-paper .paper-prose .paper-line { display:inline; padding:0; border:0; }
+}

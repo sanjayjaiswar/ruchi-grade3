@@ -5,6 +5,7 @@ export interface SolutionSection {
   items: SolutionItem[];
   explanation?: string;
   sample?: boolean;
+  lineLimit?: number;
 }
 export type LessonSolutions = readonly [SolutionSection[], SolutionSection[], SolutionSection[]];
 
@@ -29,8 +30,8 @@ export function copyWords(words: string): SolutionSection {
   return ordered('Words Across the Curriculum — write the words', 'Say each word, then copy it on the matching line.', words,
     'Check each letter against the model before moving to the next word.');
 }
-export function writing(prompt: string, answer: string, explanation: string): SolutionSection {
-  return { title: 'Words in Writing', instruction: prompt, sample: true,
+export function writing(prompt: string, answer: string, explanation: string, lineLimit: number): SolutionSection {
+  return { title: 'Words in Writing', instruction: prompt, sample: true, lineLimit,
     items: [{ prompt: 'One possible response', answer, explanation }],
     explanation: 'Original supplemental sample, not a publisher answer. Other responses can be correct when they meet the workbook’s directions.' };
 }

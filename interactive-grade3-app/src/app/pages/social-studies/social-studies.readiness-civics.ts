@@ -119,11 +119,11 @@ export const SOCIAL_STUDIES_CIVICS_PLANS: Record<string, SocialStudiesPlan> = {
     independent: { prompt: 'Explain one local landmark and one national example from the cards. For each, give its history and meaning. Identify one question the evidence does not answer.', answer: 'Sample: The 1997 San José memorial recalls the 1777 pueblo founding. The Constitution signed in 1787 describes justice and liberty as goals. These cards do not tell us how every person experienced those events. Other correctly supported pairings are acceptable.', criteria: ['Uses a local and a national example.', 'Gives accurate dates or historical details.', 'Connects each example to meaning or a shared ideal.', 'Identifies a reasonable limit of the evidence.'] },
     misconceptions: ['A memorial\'s date need not equal the event\'s date.', 'Symbols have meanings that need evidence, not guesses from color or shape.', 'A stated ideal is not proof that everyone enjoyed it.', 'One landmark cannot represent every person\'s story.'],
     nextPreparation: 'For 3.4.4, connect the Constitution with three different government jobs, then compare actual local institutions.',
-    visual: { kind: 'timeline', title: 'Event, document, symbol, memorial', caption: 'These dated cards have different purposes. Their order is chronological, not a claim that one caused the next.', nodes: [
-      { id: 'pueblo', label: '1777 - pueblo founded', detail: 'The event remembered by the later San José memorial.', source: memorial },
+    visual: { kind: 'timeline', title: 'What happened, and what was made to remember it?', caption: 'Find 1777 and 1997. Both cards tell part of the same San José story: the first dates the event, and the last dates the artwork that remembers it.', nodes: [
+      { id: 'pueblo', label: '1777 · the event', detail: 'The Spanish pueblo was founded in 1777. This is the date of the event, not the date of the artwork.', source: memorial },
       { id: 'constitution', label: '1787 - Constitution signed', detail: 'A document setting out a national government framework.', source: constitutionHistory },
       { id: 'flag', label: '1960 - 50-star flag design', detail: 'Stars represent states; stripes retain the memory of the original colonies.', source: flag },
-      { id: 'memorial', label: '1997 - memorial created', detail: 'A later artwork remembering the 1777 pueblo founding.', source: memorial }
+      { id: 'memorial', label: '1997 · the memorial', detail: 'The artwork was made in 1997, 220 years after the 1777 founding. Its date tells us when people made the memorial, not when the pueblo began.', source: memorial }
     ], correctOrder: ['pueblo', 'constitution', 'flag', 'memorial'] }, sources: [standards(), memorial, constitutionHistory, constitution, flag]
   },
   '3.4.4': {
@@ -153,10 +153,10 @@ export const SOCIAL_STUDIES_CIVICS_PLANS: Record<string, SocialStudiesPlan> = {
     independent: { prompt: 'Explain the three federal branches in your own words. Then give two correct San José roles and explain where the local state court fits.', answer: 'Sample: The legislative branch makes laws, the executive carries them out, and the judicial interprets and applies them. San José\'s council adopts city laws; its manager runs daily services. The Santa Clara County Superior Court is a state court, not a City Hall branch.', criteria: ['Correctly distinguishes all three federal functions.', 'Names the council and manager\'s different local jobs.', 'Identifies the Superior Court as a California state court.', 'Does not turn the branch comparison into a false city organizational chart.'] },
     misconceptions: ['A mayor\'s job is not automatically identical to the President\'s.', 'San José\'s city manager does not control the state court.', 'Branches are functions, not three levels of government.', 'Courts do not have to approve every law before it can operate.'],
     nextPreparation: 'For 3.4.5, change the question from "Which job?" to "Which government and relationship?"',
-    visual: { kind: 'comparison', title: 'Functions and local institutions', caption: 'Comparison cards, not a chain of command. The state court is independent of the San José city organization.', nodes: [
-      { id: 'legislative', label: 'Make laws', detail: 'San José City Council adopts city ordinances. Compare this local example with the federal legislative evidence card above.', source: city },
-      { id: 'executive', label: 'Carry out policies', detail: 'San José\'s city manager oversees daily city services. Compare this local example with the federal executive evidence card above.', source: city },
-      { id: 'judicial', label: 'Interpret laws in cases', detail: 'Courts have judicial functions. The local Superior Court is part of California\'s state judicial system.', source: court }
+    visual: { kind: 'comparison', title: 'Who does what when a city makes a rule?', caption: 'Imagine San José adopts a new park rule. Match each job to the right institution. This is a comparison, not a chain of command.', nodes: [
+      { id: 'legislative', label: 'Make laws', detail: 'The City Council adopts a city ordinance, such as a park rule. At the national level, Congress makes federal laws.', source: city },
+      { id: 'executive', label: 'Carry out policies', detail: 'The city manager oversees city staff who put city policies into practice, for example by arranging new signs. The manager does not adopt the rule.', source: city },
+      { id: 'judicial', label: 'Interpret laws in cases', detail: 'If a legal dispute comes before the Superior Court, the court applies the law to the case. It is a California state court, not a City Hall department.', source: court }
     ] }, sources: [standards(), legislative, executive, judicial, city, court]
   },
   '3.4.5': {

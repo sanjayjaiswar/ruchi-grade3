@@ -32,3 +32,18 @@ button:disabled { opacity: .6; cursor: default; }
 @keyframes water-jump { from { transform: scale(.85); opacity: .3; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .splash { animation: none; } }
 @media (max-width: 640px) { .jobs, .learn { grid-template-columns: minmax(0,1fr); } }
+
+.scene-controls { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.scene-controls button { min-height:36px; }
+.duck-body { transition:fill .55s ease; }
+.duck-art { transition:transform .7s cubic-bezier(.28,.65,.36,1); }
+svg[data-step="2"] .duck-art { transform:translate(43px, -6px); }
+svg[data-step="2"] .splash { transform-origin:210px 121px; animation:splash-story .7s ease-out both; }
+.duck-ring { animation:ring-story .6s ease-out both; }
+@keyframes splash-story { from {transform: translateX(26px) scale(.35);opacity:0} to { transform:translateX(26px) scale(1);opacity:1 } }
+@keyframes ring-story { from { opacity:0; stroke-dashoffset:16 } to { opacity:1; stroke-dashoffset:0 } }
+@media (prefers-reduced-motion: reduce) {
+  .duck-art,.duck-body { transition:none; }
+  .duck-ring, svg[data-step="2"] .splash { animation:none; }
+  svg[data-step="2"] .splash { transform:translateX(26px); }
+}

@@ -1,9 +1,49 @@
 <div class="problem-visual-shell" *ngIf="spec">
-<section class="problem-visual-workspace" [class.is-solved]="mode === 'solved'">
-  <header class="visual-header">
+<section class="problem-visual-workspace" [class.is-solved]="mode === 'solved'" [class.is-pen-practice]="penPractice" [attr.data-pen-surface]="penPractice ? penSurface : null">
+  <header class="visual-header" *ngIf="!penNotesOnly">
     <strong>{{ spec.title }}</strong>
     <span>{{ stageLabel || (mode === 'solved' ? (revealStage === undefined ? 'Visual teaching' : 'Building the model') : 'Short practice') }}</span>
   </header>
+
+  <div class="try-it-save" *ngIf="penPractice && tryItSaveKey">
+    <span role="status">{{ saveStatus }}</span>
+    <button type="button" (click)="savePractice()" [disabled]="storageBusy">Save</button>
+  </div>
+
+  <ng-template #penPanel let-notes="notes" let-placeholder="placeholder" let-label="label">
+    <div class="try-it-pen-panel" role="group" [attr.aria-label]="label || 'Drawing workspace'">
+      <div class="source-response-sketch">
+        <div class="try-it-pen-toolbar">
+          <strong>Draw your work</strong>
+          <div class="try-it-pen-colors" role="group" aria-label="Pen color">
+            <button *ngFor="let color of penColors" type="button"
+              class="try-it-pen-color" [style.--pen-ink]="color.ink"
+              [attr.aria-label]="color.name + ' pen'" [attr.title]="color.name + ' pen'"
+              [attr.aria-pressed]="selectedPenColor === color.ink"
+              (click)="selectedPenColor = color.ink">
+              <span class="try-it-pen-swatch" aria-hidden="true">
+                <svg *ngIf="selectedPenColor === color.ink" width="15" height="15" viewBox="0 0 16 16"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 8l3 3 7-7"></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <canvas width="1200" height="540" [attr.aria-label]="label || 'Try It drawing workspace'"
+          (pointerdown)="startSketch($event)"
+          (pointermove)="continueSketch($event)"
+          (pointerup)="finishSketch($event)"
+          (pointercancel)="finishSketch($event)"></canvas>
+        <button class="try-it-clear" type="button" (click)="clearSketchFromControl($event)">Clear drawing</button>
+      </div>
+      <label *ngIf="notes" class="optional-written-response try-it-typed-note">
+        <span>Type a note <small>(optional)</small></span>
+        <textarea rows="2" aria-label="Optional written response"
+          [placeholder]="placeholder || 'Write a short equation or explanation.'"></textarea>
+      </label>
+    </div>
+  </ng-template>
 
   <ng-template #sourceResponseTemplate let-response>
     <strong *ngIf="response.label">{{ response.label }}</strong>
@@ -17,6 +57,7 @@
         [style.gridColumn]="part.columnSpan === 'all' ? '1 / -1' : (part.columnSpan || null)"
         [class.has-divider]="part.dividerBefore"
         [class.has-open-workspace]="part.openWorkspace"
+        [class.pen-exercise]="penPractice && (part.sketchWorkspace || part.openWorkspace)"
         [class.has-fillable-lines]="part.interactiveLines">
         <div class="source-response-prompt">
           <p><b *ngIf="part.lead">{{ part.lead }}</b>{{ part.prompt }}</p>
@@ -41,9 +82,12 @@
             <ng-template #plainResponseLine>{{ line }}</ng-template>
           </span>
         </div>
-        <details
-          class="optional-response-tools"
-          *ngIf="mode === 'blank' && (part.sketchWorkspace || part.openWorkspace || part.responsePlaceholder)">
+        <ng-container *ngIf="penPractice && (part.sketchWorkspace || part.openWorkspace)"
+          [ngTemplateOutlet]="penPanel"
+          [ngTemplateOutletContext]="{ notes: part.responsePlaceholder || part.openWorkspace, placeholder: part.responsePlaceholder, label: part.lead ? part.lead + ' drawing workspace' : undefined }">
+        </ng-container>
+        <details class="optional-response-tools"
+          *ngIf="mode === 'blank' && !(penPractice && (part.sketchWorkspace || part.openWorkspace)) && (part.sketchWorkspace || part.openWorkspace || part.responsePlaceholder)">
           <summary>
             <span>Optional notes or drawing</span>
             <small>Open only if it helps you think</small>
@@ -76,7 +120,7 @@
     </div>
   </ng-template>
 
-  <article class="visual-section" *ngFor="let section of visibleSections(spec.sections)">
+  <article class="visual-section" *ngFor="let section of (penNotesOnly ? [] : visibleSections(spec.sections))">
     <ng-container *ngIf="placeValueBlocksSection(section) as blocks">
       <strong *ngIf="blocks.label">{{ blocks.label }}</strong>
       <div class="visual-place-value-blocks" [attr.aria-label]="blocks.hundreds + (blocks.hundreds === 1 ? ' hundred, ' : ' hundreds, ') + blocks.tens + (blocks.tens === 1 ? ' ten, and ' : ' tens, and ') + blocks.ones + (blocks.ones === 1 ? ' one' : ' ones')">
@@ -224,7 +268,11 @@
           <p class="unit-form-workspace-prompt" *ngIf="part.workspacePrompt">
             {{ part.workspacePrompt }}
           </p>
-          <details class="optional-response-tools" *ngIf="mode === 'blank' && part.openWorkspace">
+          <ng-container *ngIf="penPractice && (part.openWorkspace || part.sketchWorkspace)"
+            [ngTemplateOutlet]="penPanel"
+            [ngTemplateOutletContext]="{ notes: part.openWorkspace, label: part.lead ? part.lead + ' drawing workspace' : undefined }">
+          </ng-container>
+          <details class="optional-response-tools" *ngIf="mode === 'blank' && !penPractice && part.openWorkspace">
             <summary>
               <span>Optional notes or drawing</span>
               <small>Open only if it helps you think</small>
@@ -623,9 +671,10 @@
           (input)="setInlineValue(array, 'label', 0, 0, token.answerIndex || 0, $any($event.target).value)" />
         <ng-container *ngIf="!token.input">{{ token.text }}</ng-container>
       </ng-container></strong>
-      <div class="visual-array" [ngClass]="'is-' + array.item" [class.is-area-covering]="array.unitModel === 'square-unit'" [class.is-ten-rods]="array.unitModel === 'ten-rod'" [class.is-tall]="array.rows > 6 && array.columns < 5" [class.is-source-known]="array.mode === 'solved'" [class.is-source-extra]="array.mode === 'blank'" [class.is-selectable]="mode === 'blank' && array.selectableCells" [style.gridTemplateColumns]="arrayColumns(array)">
+      <div class="visual-array" [ngClass]="'is-' + array.item" [class.is-area-covering]="array.unitModel === 'square-unit'" [class.is-ten-rods]="array.unitModel === 'ten-rod'" [class.is-tall]="array.rows > 6 && array.columns < 5" [class.is-source-known]="array.mode === 'solved'" [class.is-source-extra]="array.mode === 'blank'" [class.is-selectable]="mode === 'blank' && array.selectableCells" [class.is-teaching-share]="mode === 'solved' && array.teachingBuild === 'share'" [style.gridTemplateColumns]="arrayColumns(array)">
         <span
           *ngFor="let cell of range(array.rows * array.columns); let cellIndex = index"
+          [attr.data-teaching-round]="mode === 'solved' && array.teachingBuild ? (array.teachingBuild === 'rows' ? mathRow(cellIndex, array.columns) : cellIndex % array.columns) : null"
           [class.is-after-split]="arrayCellIsAfterSplit(array, cellIndex)"
           [class.is-after-column-split]="arrayCellIsAfterColumnSplit(array, cellIndex)"
           [class.is-source-shaded]="arrayCellIsSourceShaded(array, cellIndex)"
@@ -712,7 +761,13 @@
         <div class="visual-data-chart-row" *ngFor="let item of chart.values" [class.is-target]="item.target">
           <b>{{ item.label }}</b>
           <div class="visual-data-chart-bar" *ngIf="chart.chart === 'bar'" [class.has-numeric-axis]="!!chart.axisTicks" [style.--axis-intervals]="chart.axisTicks ? chart.axisTicks.length - 1 : null">
-            <span [style.width]="chartBarWidth(chart, item)"></span>
+            @if (chart.segmentByUnit && mode === 'solved') {
+              <span class="visual-unit-bar" [style.width]="chartBarWidth(chart, item)" aria-hidden="true">
+                <i *ngFor="let symbol of chartSymbols(chart, item); let tickIndex = index" [attr.data-graph-interval]="tickIndex"></i>
+              </span>
+            } @else {
+              <span [style.width]="chartBarWidth(chart, item)"></span>
+            }
           </div>
           <div class="visual-data-chart-symbols" *ngIf="chart.chart === 'picture'">
             <span class="visual-data-chart-symbol" *ngFor="let symbol of chartSymbols(chart, item)"></span>
@@ -1837,8 +1892,14 @@
     </ng-container>
   </article>
 
+  <ng-container *ngIf="penPractice && !hasInlinePen">
+    <!-- Key the pad to the activity spec, so switching exercises never carries over ink. -->
+    <article class="visual-section try-it-pen-fallback" *ngFor="let activity of [spec]">
+      <ng-container *ngTemplateOutlet="penPanel"></ng-container>
+    </article>
+  </ng-container>
 </section>
-<aside class="visual-source-note" *ngIf="spec.sourceNote">
+<aside class="visual-source-note" *ngIf="spec.sourceNote && !penNotesOnly">
   <strong>About this explanation</strong>
   <span>{{ spec.sourceNote }}</span>
 </aside>

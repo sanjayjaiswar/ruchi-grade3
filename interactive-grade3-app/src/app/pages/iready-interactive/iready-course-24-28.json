@@ -1,0 +1,489 @@
+[
+  {
+    "lesson": 24,
+    "session": 1,
+    "title": "Compare ribbons from the same roll",
+    "cue": "Two ribbons began equally long. Lina uses two fifths of hers; Rafael uses four fifths of his. Who uses more?",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        2,
+        5,
+        4,
+        5
+      ],
+      "variant": "compare",
+      "labels": [
+        "Lina",
+        "Rafael"
+      ]
+    },
+    "teach": [
+      "Align the left ends and keep the two whole ribbons the same length.",
+      "Split each ribbon into fifths. Each fifth is the same length on both ribbons.",
+      "Shade 2 on Lina’s ribbon and 4 on Rafael’s. Rafael’s shading extends two equal parts farther."
+    ],
+    "challenge": "Use the model to point to the extra fifths. Who uses more?",
+    "hint": "Once the parts are equal in size, count how many parts each person used."
+  },
+  {
+    "lesson": 24,
+    "session": 2,
+    "title": "Same count, different-size pieces",
+    "cue": "Two trays of cornbread are the same size. One serving uses two thirds; another uses two sixths. Both servings have two pieces.",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        2,
+        3,
+        2,
+        6
+      ],
+      "variant": "compare",
+      "labels": [
+        "Thirds",
+        "Sixths"
+      ]
+    },
+    "teach": [
+      "Set the two full trays side by side at the same scale.",
+      "Partition one into thirds and the other into sixths. A third is wider than a sixth.",
+      "Take two pieces from each. Two thirds covers more than two sixths, even though each serving uses two pieces."
+    ],
+    "challenge": "Compare the servings and show why “both have two pieces” is not enough.",
+    "hint": "Look at the width of a single third compared with a sixth."
+  },
+  {
+    "lesson": 24,
+    "session": 3,
+    "title": "Let one half settle the comparison",
+    "cue": "Maya shades three eighths of a sign; Jo shades two thirds of an equally sized sign. Use one half without redrawing both with the same denominator.",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        3,
+        8,
+        2,
+        3
+      ],
+      "variant": "compare",
+      "labels": [
+        "Maya",
+        "Jo"
+      ]
+    },
+    "teach": [
+      "Line up both signs at zero and imagine one midpoint for both wholes.",
+      "Three eighths stops before one half because four eighths is one half.",
+      "Two thirds extends past the midpoint. Anything past that line is larger than anything before it."
+    ],
+    "challenge": "Find which shaded end stops before halfway and which goes past it.",
+    "hint": "One half of eight parts is four. One third is below halfway, but two thirds is above it."
+  },
+  {
+    "lesson": 25,
+    "session": 1,
+    "title": "Read the comparison from left to right",
+    "cue": "Two same-size paper strips show one sixth and five sixths. Write the comparison for that order.",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        1,
+        6,
+        5,
+        6
+      ],
+      "variant": "compare",
+      "labels": [
+        "First strip",
+        "Second strip"
+      ]
+    },
+    "teach": [
+      "Show equal sixth-size sections on both strips.",
+      "Start at the same end. Five sixths goes farther than one sixth.",
+      "The open side goes next to the greater amount: one sixth is less than five sixths."
+    ],
+    "challenge": "Build the left-to-right comparison. What must change if you swap the strips?",
+    "hint": "The narrow tip is beside the smaller amount."
+  },
+  {
+    "lesson": 25,
+    "session": 2,
+    "title": "Check equality with matching endpoints",
+    "cue": "Two runners each cover part of the same path: one covers one half; the other covers two fourths. Compare their finishing marks.",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "variant": "equivalent",
+      "labels": [
+        "Halves",
+        "Fourths"
+      ]
+    },
+    "teach": [
+      "Use the same path length and start line for both runners.",
+      "Divide the second path into fourths. Two fourths reach the end of the first half.",
+      "Both marks meet at the same location. The comparison uses the equals sign, even though the counts and part sizes differ."
+    ],
+    "challenge": "Show that both finishes would be the same point on one number line.",
+    "hint": "Fold or imagine folding the whole at its midpoint; both runners end there."
+  },
+  {
+    "lesson": 25,
+    "session": 3,
+    "title": "Repair a false fraction claim",
+    "cue": "A label says three fourths is less than three eighths. Instead of looking only at the denominators, test what the shaded strips say.",
+    "model": {
+      "kind": "fraction",
+      "values": [
+        3,
+        4,
+        3,
+        8
+      ],
+      "variant": "compare",
+      "labels": [
+        "Fourths",
+        "Eighths"
+      ]
+    },
+    "teach": [
+      "Choose two strips that represent the same whole.",
+      "Take three parts from each strip. Each fourth is wider than an eighth.",
+      "The fourths extend farther. Replace “is less than” with “is greater than.”"
+    ],
+    "challenge": "Test the claim. State the corrected comparison and the reason.",
+    "hint": "Count the same number of pieces, then compare the sizes of those pieces."
+  },
+  {
+    "lesson": 26,
+    "session": 1,
+    "title": "One paper strip, one plot mark",
+    "cue": "Measure four paper strips to the nearest whole inch: 2, 3, 3, and 4 inches. Show exactly one mark for each strip.",
+    "model": {
+      "kind": "graph",
+      "values": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "variant": "lineplot",
+      "labels": [
+        "2 in",
+        "3 in",
+        "4 in"
+      ]
+    },
+    "teach": [
+      "Align each paper strip with the zero end of the ruler before reading its other end.",
+      "Transfer the 2-inch strip to the 2 tick. Put both 3-inch marks over the same tick, stacked.",
+      "Add the mark at 4 inches. The plot should have four marks; it has one for each strip."
+    ],
+    "challenge": "Find the tick with two marks. What does the two count?",
+    "hint": "The tick label tells the length. The height tells the number of strips."
+  },
+  {
+    "lesson": 26,
+    "session": 2,
+    "title": "Find quarter-inch lengths",
+    "cue": "A ruler is divided into fourths of an inch. Three bookmarks measure 2 inches, 2¼ inches, and 2¾ inches.",
+    "model": {
+      "kind": "graph",
+      "values": [
+        0.25,
+        1,
+        1,
+        0,
+        1
+      ],
+      "variant": "lineplot",
+      "labels": [
+        "2 in",
+        "2¼ in",
+        "2½ in",
+        "2¾ in"
+      ]
+    },
+    "teach": [
+      "Start every bookmark at zero. Four equal spaces fit between neighboring inch numbers.",
+      "Read past the 2-inch mark: one small space is one fourth inch; three are three fourths inch.",
+      "Place the three Xs at their measured positions. The 2½-inch tick stays on the scale but receives no mark."
+    ],
+    "challenge": "Point to the position one quarter-inch past 2 inches. Why is the middle tick empty?",
+    "hint": "Do not skip a quarter-inch tick just because no bookmark ends there."
+  },
+  {
+    "lesson": 26,
+    "session": 3,
+    "title": "Turn a measurement list into stacks",
+    "cue": "Six craft cords are measured: 3¼, 3½, 3½, 3½, 3¾, and 4 inches. Put equal lengths together on a line plot.",
+    "model": {
+      "kind": "graph",
+      "values": [
+        0.25,
+        1,
+        3,
+        1,
+        1
+      ],
+      "variant": "lineplot",
+      "labels": [
+        "3¼ in",
+        "3½ in",
+        "3¾ in",
+        "4 in"
+      ]
+    },
+    "teach": [
+      "Lay out the four evenly spaced measurements from 3¼ to 4 inches.",
+      "Give each measurement one mark. Move the three marks for 3½ inches to the same horizontal position and stack them.",
+      "Count all the marks again. Three at 3½ plus the three other marks accounts for all six cords."
+    ],
+    "challenge": "Find the most common length and verify it against the original measurement list.",
+    "hint": "Repeated lengths stack vertically; they do not slide to the next tick."
+  },
+  {
+    "lesson": 26,
+    "session": 4,
+    "title": "Read a frequency difference",
+    "cue": "Seven strings are measured. The line plot shows three at 4 inches, one at 4¼ inches, two at 4½ inches, and one at 4¾ inches.",
+    "model": {
+      "kind": "graph",
+      "values": [
+        0.25,
+        3,
+        1,
+        2,
+        1
+      ],
+      "variant": "lineplot",
+      "labels": [
+        "4 in",
+        "4¼ in",
+        "4½ in",
+        "4¾ in"
+      ]
+    },
+    "teach": [
+      "Identify the mark for each string. The tick numbers are measurements, not counts.",
+      "Compare the stack at 4 inches with the stack at 4¾ inches. Match one X in each stack.",
+      "Two Xs remain unmatched at 4 inches, so two more strings measure 4 inches."
+    ],
+    "challenge": "How many more strings measure 4 inches than 4¾ inches? Explain by pairing marks.",
+    "hint": "Subtract the stack heights, not the lengths printed under them."
+  },
+  {
+    "lesson": 27,
+    "session": 1,
+    "title": "Read the hands together",
+    "cue": "An afternoon library club starts when the minute hand points to 7 and the hour hand lies between 3 and 4.",
+    "model": {
+      "kind": "clock",
+      "values": [
+        935
+      ],
+      "variant": "read"
+    },
+    "teach": [
+      "Start at 12 and count the minutes to 7: seven jumps of five minutes.",
+      "The short hand has passed 3 but has not reached 4, so the hour is 3.",
+      "Combine 3 with 35 minutes. Afternoon gives 3:35 p.m."
+    ],
+    "challenge": "Show why the hour is 3, even though the short hand is closer to 4.",
+    "hint": "The hour stays 3 until the minute hand finishes its trip back to 12."
+  },
+  {
+    "lesson": 27,
+    "session": 2,
+    "title": "Count the marks between clock numbers",
+    "cue": "A morning check-in clock shows the long hand two minute marks after the 3 and the short hand just past 8.",
+    "model": {
+      "kind": "clock",
+      "values": [
+        497
+      ],
+      "variant": "read"
+    },
+    "teach": [
+      "The 3 on the clock is 15 minutes after the hour.",
+      "Move two single minutes beyond that numbered mark to reach 17.",
+      "The hour is still 8. Together the hands show 8:17 a.m."
+    ],
+    "challenge": "Locate the two extra minute marks and say the exact time.",
+    "hint": "Multiply by five to reach the numbered mark, then count the single marks."
+  },
+  {
+    "lesson": 27,
+    "session": 3,
+    "title": "Find the end of rehearsal",
+    "cue": "Rehearsal begins at 1:46 p.m. and lasts 38 minutes. Move the clock forward without losing track at 2:00.",
+    "model": {
+      "kind": "clock",
+      "values": [
+        826,
+        864
+      ],
+      "variant": "elapsed"
+    },
+    "teach": [
+      "Start at 1:46. The first forward jump needs 14 minutes to reach 2:00.",
+      "Separate the 38 minutes into 14 used and 24 still to go.",
+      "Move through the remaining 24 minutes. Land at 2:24 p.m. and check that 14 plus 24 is 38."
+    ],
+    "challenge": "Find the end time by making a jump to the hour, then one more jump.",
+    "hint": "There are 60 minutes in an hour: 60 minus 46 leaves 14 minutes to 2:00."
+  },
+  {
+    "lesson": 27,
+    "session": 4,
+    "title": "Find the start by stepping backward",
+    "cue": "An art workshop ends at 11:12 a.m. and takes 35 minutes. Use the known end point to recover the start.",
+    "model": {
+      "kind": "clock",
+      "values": [
+        637,
+        672
+      ],
+      "variant": "back"
+    },
+    "teach": [
+      "Start at 11:12 and move back 12 minutes to 11:00.",
+      "You still need to go back 23 minutes, because 35 minus 12 is 23.",
+      "Another 23 minutes backward brings you to 10:37 a.m. Check it by adding 35 minutes forward."
+    ],
+    "challenge": "Find the start and show both backward jumps.",
+    "hint": "The first jump uses the minutes after the hour. Subtract those from the whole duration."
+  },
+  {
+    "lesson": 27,
+    "session": 5,
+    "title": "Find the full time between two clocks",
+    "cue": "The clock moves from 9:40 a.m. to 10:32 a.m. Find the length of the trip, not just the ending time.",
+    "model": {
+      "kind": "clock",
+      "values": [
+        580,
+        632
+      ],
+      "variant": "elapsed"
+    },
+    "teach": [
+      "Start at 9:40 and advance 20 minutes to the friendly hour, 10:00.",
+      "From 10:00 to 10:32, count 32 more minutes.",
+      "Add the two parts: 20 plus 32 is 52 minutes. Both parts together span the original interval."
+    ],
+    "challenge": "How many minutes elapsed? Use the hour boundary to check.",
+    "hint": "The 32 minutes begins at 10:00; don’t forget the preceding 20."
+  },
+  {
+    "lesson": 28,
+    "session": 1,
+    "title": "Use the same liter cup again",
+    "cue": "A demonstration pitcher receives three full pours from a one-liter measuring cup. Keep the measuring unit the same each time.",
+    "model": {
+      "kind": "measure",
+      "values": [
+        4,
+        1,
+        2
+      ],
+      "variant": "liquid",
+      "labels": [
+        "Pitcher",
+        "One-liter cup"
+      ]
+    },
+    "teach": [
+      "Identify the 1-liter mark on the measuring cup. One fill always contributes the same amount.",
+      "Start at the first full pour and add two more one-liter pours. The level rises one mark each time.",
+      "Read the pitcher at 3 liters. The amount is three measuring-cup fills, not three different units."
+    ],
+    "challenge": "Show how the measuring cup builds three liters of water.",
+    "hint": "A ruler measures length. Repeat a full 1-liter cup to measure liquid volume."
+  },
+  {
+    "lesson": 28,
+    "session": 2,
+    "title": "Estimate the fish tank with one-liter units",
+    "cue": "Use a 1-liter carton to estimate the capacity of the tank. About four carton widths fit across and two rows fit from front to back.",
+    "model": {
+      "kind": "measure",
+      "values": [
+        8,
+        1,
+        7
+      ],
+      "variant": "liquid",
+      "labels": [
+        "Fish tank",
+        "One-liter carton"
+      ]
+    },
+    "teach": [
+      "Imagine the first carton-size part inside the fish tank. Use it as a size benchmark.",
+      "Imagine a row of about four parts and then a second row of the same four parts.",
+      "Eight equal one-liter parts suggest a capacity of about 8 liters. This is an estimate, not a measurement."
+    ],
+    "challenge": "Use the benchmark to explain where the estimate of 8 liters comes from.",
+    "hint": "Two rows of four equal parts tell how many 1-liter units fit."
+  },
+  {
+    "lesson": 28,
+    "session": 3,
+    "title": "Fill matching two-liter cans",
+    "cue": "An artist has 8 liters of blue paint and empty 2-liter cans. Track how much is left after a full can is filled.",
+    "model": {
+      "kind": "measure",
+      "values": [
+        8,
+        8,
+        -2
+      ],
+      "variant": "liquid",
+      "labels": [
+        "Paint bucket",
+        "Two-liter can"
+      ]
+    },
+    "teach": [
+      "Find the 8-liter starting level in the bucket.",
+      "Transfer exactly 2 liters to the first can. The bucket drops to 6 liters; no paint disappeared.",
+      "Keep making full 2-liter transfers: 8 goes to 6, then 4, then 2, then 0. Four cans hold all the paint."
+    ],
+    "challenge": "Show the first transfer. How many equal 2-liter transfers empty the bucket?",
+    "hint": "The answer counts cans. Use 2 liters per can to check with multiplication."
+  },
+  {
+    "lesson": 28,
+    "session": 4,
+    "title": "Find the difference, not the sum",
+    "cue": "The turtle tank holds 20 liters and the frog tank holds 10 liters. Compare the two capacities with a common scale.",
+    "model": {
+      "kind": "measure",
+      "values": [
+        20,
+        20,
+        -10
+      ],
+      "variant": "liquid",
+      "labels": [
+        "Turtle tank",
+        "Frog tank"
+      ]
+    },
+    "teach": [
+      "Begin with the taller volume reading on the common scale: 20 liters.",
+      "Find the matching 10 liters for the frog tank, then move the level back by that amount to isolate the extra.",
+      "The difference is 10 liters. A sum of 30 liters would answer a question about both tanks combined."
+    ],
+    "challenge": "Show how much more the turtle tank holds and name the unit.",
+    "hint": "“How much more” asks for the gap between the two measurements."
+  }
+]

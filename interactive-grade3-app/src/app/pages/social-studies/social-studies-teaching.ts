@@ -1,9 +1,18 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { afterRenderEffect, Component, computed, contentChild, ElementRef, inject, input, signal, TemplateRef } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SocialStudiesImage } from './social-studies-image';
+import type { TeachingImage } from './social-studies.lessons';
+import { SocialStudiesVisual } from './social-studies-visual';
+import { SOCIAL_LESSON_MEDIA } from './social-studies-visuals';
+import { keepActiveInRail } from './social-studies-rail';
+import { SOCIAL_STUDIES_STORIES } from './social-studies.stories';
 import { SOCIAL_STUDIES_READINESS } from './social-studies.readiness';
 
+type LessonView = 'teaching' | 'practice' | 'reading' | 'teacher';
+
 interface TeachingVisit {
-  workspace: 'student' | 'teacher';
-  step: number;
   revealed: string[];
   responses: Record<string, string>;
   answers: Record<string, number>;
@@ -13,15 +22,57 @@ interface TeachingVisit {
   timelineChecked: boolean;
   reviewed: boolean;
 }
-const newVisit = (): TeachingVisit => ({ workspace: 'student', step: 0, revealed: [], responses: {}, answers: {}, checked: [], visualChoice: null, timeline: [], timelineChecked: false, reviewed: false });
+const newVisit = (): TeachingVisit => ({ revealed: [], responses: {}, answers: {}, checked: [], visualChoice: null, timeline: [], timelineChecked: false, reviewed: false });
 
 @Component({
   selector: 'app-social-studies-teaching',
+  imports: [NgTemplateOutlet, SocialStudiesVisual, SocialStudiesImage],
   templateUrl: './social-studies-teaching.html',
   styleUrl: './social-studies-teaching.css'
 })
 export class SocialStudiesTeaching {
   readonly standard = input.required<string>();
+  readonly question = input.required<string>();
+  readonly lessonTitle = input.required<string>();
+  readonly standardUrl = input.required<string>();
+  readonly sourcePicture = input<TeachingImage>();
+  readonly compactActivities = signal(typeof matchMedia !== 'undefined' && matchMedia('(max-width: 670px)').matches);
+  readonly viewTabs = [
+    { id:'teaching', title:'Visual Teaching', note:'See how it works' },
+    { id:'practice', title:'Try It', note:'Practice and explain' },
+    { id:'reading', title:'Read & Sources', note:'Read the evidence' },
+    { id:'teacher', title:'Teacher Guide', note:'Notes and answers' },
+  ] as const;
+  readonly media = computed(() => SOCIAL_LESSON_MEDIA[this.standard()] ?? []);
+  readonly reading = contentChild<TemplateRef<unknown>>('reading');
+  readonly extraPractice = contentChild<TemplateRef<unknown>>('extraPractice');
+  readonly extraGuide = contentChild<TemplateRef<unknown>>('extraGuide');
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  constructor() {
+    afterRenderEffect(() => {
+      this.activeStep();
+      this.view();
+      keepActiveInRail(this.element.nativeElement, '.workspace-tabs');
+      keepActiveInRail(this.element.nativeElement, '.step-nav');
+    });
+  }
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly query = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
+  readonly activeStep = computed(() => {
+    const index = this.steps.findIndex(item => item.title.toLowerCase() === this.query().get('step'));
+    const practice = this.query().get('view') === 'practice';
+    return index >= 0 ? index : practice ? 4 : 1;
+  });
+  readonly view = computed<LessonView>(() => {
+    const raw = this.query().get('view');
+    if (raw === 'reading' || raw === 'teacher') return raw;
+    return this.activeStep() >= 4 ? 'practice' : 'teaching';
+  });
+  readonly visibleSteps = computed(() => this.steps
+    .map((step, index) => ({...step, index}))
+    .filter(step => this.view() === 'practice' ? step.index >= 4 : step.index < 4));
+  readonly story = computed(() => SOCIAL_STUDIES_STORIES[this.standard()]);
   readonly plan = computed(() => SOCIAL_STUDIES_READINESS[this.standard()]);
   readonly standardSource = computed(() => 'https://www.cde.ca.gov/be/st/SS/documents/histsocscistnd.pdf#page=' + (this.standard().startsWith('3.5') ? '18' : this.standard().startsWith('3.3') || this.standard().startsWith('3.4') ? '17' : '16'));
   private readonly visits = signal<Record<string, TeachingVisit>>({});
@@ -42,8 +93,27 @@ export class SocialStudiesTeaching {
   private patch(change: Partial<TeachingVisit>): void {
     this.visits.update(all => ({ ...all, [this.standard()]: { ...(all[this.standard()] ?? newVisit()), ...change } }));
   }
-  setWorkspace(workspace: 'student' | 'teacher'): void { this.patch({ workspace }); }
-  setStep(step: number): void { if (step >= 0 && step < this.steps.length) this.patch({ step }); }
+  setView(view: LessonView): void {
+    if (this.view() === view) return;
+    const step = view === 'practice' ? 'practice' : view === 'teaching' ? 'explore' : null;
+    void this.router.navigate([], { relativeTo: this.route, queryParams: { view, step }, queryParamsHandling:'merge' });
+  }
+  navigateView(event: KeyboardEvent, index: number): void {
+    const last = this.viewTabs.length - 1;
+    const next = event.key === 'ArrowRight' ? (index + 1) % this.viewTabs.length
+      : event.key === 'ArrowLeft' ? (index + last) % this.viewTabs.length
+      : event.key === 'Home' ? 0 : event.key === 'End' ? last : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    const tab = this.viewTabs[next];
+    this.setView(tab.id);
+    this.element.nativeElement.querySelector<HTMLElement>('#social-view-' + tab.id)?.focus();
+  }
+  setStep(step: number): void {
+    if (step < 0 || step >= this.steps.length) return;
+    const view = step >= 4 ? 'practice' : 'teaching';
+    void this.router.navigate([], { relativeTo: this.route, queryParams: { view, step: this.steps[step].title.toLowerCase() }, queryParamsHandling: 'merge' });
+  }
   isRevealed(key: string): boolean { return this.visit().revealed.includes(key); }
   toggle(key: string): void {
     const revealed = this.visit().revealed;

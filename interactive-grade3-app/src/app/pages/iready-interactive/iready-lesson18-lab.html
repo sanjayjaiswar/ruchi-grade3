@@ -1,0 +1,113 @@
+@if (lab(); as activity) {
+  <section class="l18-lab" aria-labelledby="l18-lab-title">
+    <header>
+      <div><h3 id="l18-lab-title">{{ activity.title }}</h3><p>{{ activity.cue }}</p></div>
+      <button type="button" (click)="reset()">Start over</button>
+    </header>
+    @switch (session()) {
+      @case (1) {
+        <div class="lab-grid lab-delivery">
+          <div class="lab-picture">
+            <svg viewBox="0 0 220 170" aria-hidden="true"><use href="assets/iready-lesson18/models.svg#shirt"/></svg>
+            <b class="lab-badge">{{ stock() ? 470 : 438 }} shirts in stock</b>
+          </div>
+          <div>
+            <div class="lab-crates" aria-label="Four crates of shirts">
+              @for (color of colors;track color;let i=$index) {
+                <button type="button" [attr.data-color]="i" [class.unpacked]="opened().includes(i)" [disabled]="opened().includes(i)" (click)="unpack(i)">
+                  <span class="lab-crate-symbol" aria-hidden="true">{{opened().includes(i) ? '✓' : '8'}}</span>{{color}}<small>{{opened().includes(i) ? '8 unpacked' : 'Unpack 8'}}</small>
+                </button>
+              }
+            </div>
+            <div class="lab-progress"><span [style.width.%]="opened().length*25"></span></div>
+            <p><strong>{{ opened().length*8 }} shirts</strong> unpacked from the delivery.</p>
+            @if(opened().length===4&&!stock()) {
+              <div class="lab-controls"><strong>Which operation updates the store?</strong>
+              <button type="button" (click)="stockOperation('+')" aria-label="Add">+</button>
+              <button type="button" (click)="stockOperation('-')" aria-label="Subtract">−</button>
+              <button type="button" (click)="stockOperation('×')" aria-label="Multiply">×</button>
+              <button type="button" (click)="stockOperation('÷')" aria-label="Divide">÷</button></div>
+            }
+          </div>
+        </div>
+      }
+      @case (2) {
+        <div class="lab-pack">
+          <p class="lab-instruction"><strong>{{15 - countInRow(0) - countInRow(1) - countInRow(2)}} left on the table.</strong> Tap a can, then tap a row. You can also drag it.</p>
+          <div class="lab-cans" aria-label="Paint cans on the table">
+            @for (i of counts;track i) {
+              @if (packed()[i]===undefined) {
+                <button type="button" draggable="true" class="lab-can" [class.other]="i>=12" [class.is-picked]="selected()===i" [attr.aria-label]="'Pick up can '+(i+1)" [attr.aria-pressed]="selected()===i" (click)="chooseCan(i)" (dragstart)="beginDrag($event,i)">
+                  <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 10h24l-2 17Q18 35 8 27Z"/><ellipse cx="18" cy="10" rx="12" ry="4"/><path class="handle" d="M7 13q-8 19 13 13"/></svg>
+                </button>
+              }
+            }
+          </div>
+          @for (r of rows;track r) {
+            <button type="button" class="lab-drop" (click)="packInRow(r)" (dragover)="allowDrop($event)" (drop)="dropCan($event,r)" [attr.aria-label]="'Place into row '+(r+1)+', '+countInRow(r)+' of five cans'">
+              <b>Row {{r+1}}</b>
+              <span class="lab-slots" aria-hidden="true">
+                @for (i of slotIDs.slice(0,5);track i) {
+                  <i [class.full]="i<countInRow(r)"></i>
+                }
+              </span><strong>{{countInRow(r)}} / 5</strong>
+            </button>
+          }
+        </div>
+      }
+      @case (3) {
+        <div class="lab-grid">
+          <div class="lab-picture"><svg viewBox="0 0 220 170" aria-hidden="true"><use href="assets/iready-lesson18/models.svg#books"/></svg><b class="lab-badge">$250 library goal</b></div>
+          <div>
+            <p class="lab-instruction">Eight days at $9 each. Tap numbers to fill the blanks from left to right.</p>
+            <div class="lab-expression" aria-label="Build the fundraising equation">
+              ( <b>{{coins()[0]??'?'}}</b> × <b>{{coins()[1]??'?'}}</b> ) + <b>{{coins()[2]??'?'}}</b> = <b>{{coins()[3]??'?'}}</b>
+            </div>
+            <div class="lab-controls" aria-label="Available numbers">
+              @for(n of coinChips;track n){<button type="button" (click)="chooseCoin(n)" [disabled]="coins().includes(n)">{{n}}</button>}
+            </div>
+            <div class="lab-progress"><span [style.width.%]="coins().length>=3?100:coins().length===2?28.8:0"></span></div>
+            <p>{{ coins().length >= 3 ? '$72 raised + $178 still needed' : coins().length === 2 ? '$72 raised so far' : 'The bar fills as you build the equation.' }}</p>
+          </div>
+        </div>
+      }
+      @case (4) {
+        <div class="lab-grid">
+          <div class="lab-picture"><svg viewBox="0 0 220 170" aria-hidden="true"><use href="assets/iready-lesson18/models.svg#stairs"/></svg><b class="lab-badge">Two minutes</b></div>
+          <div>
+            <div class="lab-controls" aria-label="Change the rounding place">
+              <button type="button" (click)="changeRound('ten')" [attr.aria-pressed]="round()==='ten'">Nearest ten</button>
+              <button type="button" (click)="changeRound('hundred')" [attr.aria-pressed]="round()==='hundred'">Nearest hundred</button>
+              <button type="button" (click)="changeRound('exact')" [attr.aria-pressed]="round()==='exact'">Exact steps</button>
+            </div>
+            <div class="lab-expression">{{stairCounts()[0]}} + ({{stairCounts()[0]}} + {{stairCounts()[1]}}) {{round()==='exact'?'=':'≈'}} {{stairCounts()[2]}}</div>
+            <div class="lab-measure" aria-label="Scale from 250 to 430 steps">
+              <span class="lab-goal" style="left:36.67%"><b>316 exact</b></span>
+              <i class="lab-probe" [style.left.%]="(stairCounts()[2]-250)/180*100"><b>{{stairCounts()[2]}}</b></i>
+            </div>
+            <p>Which rounding choice lands closer to the exact climb?</p>
+          </div>
+        </div>
+      }
+      @case (5) {
+        <div class="lab-grid">
+          <div class="lab-picture"><svg viewBox="0 0 220 170" aria-hidden="true"><use href="assets/iready-lesson18/models.svg#money"/></svg><b class="lab-badge">Exact total: $378</b></div>
+          <div>
+            <div class="lab-controls" aria-label="Choose a bill estimate">
+              <button type="button" (click)="changeRound('ten')" [attr.aria-pressed]="round()==='ten'">Nearest ten</button>
+              <button type="button" (click)="changeRound('hundred')" [attr.aria-pressed]="round()==='hundred'">Nearest hundred</button>
+            </div>
+            <div class="lab-crates lab-bills">
+              @for(n of bills();track $index){<div><small>Bill {{$index+1}}</small><b>${{n}}</b></div>}
+            </div>
+            <div class="lab-measure" aria-label="Money set aside on a scale of 275 to 425 dollars">
+              <span class="lab-goal" style="left:68.67%"><b>$378 owed</b></span>
+              <i class="lab-probe" [class.is-short]="billDiff()<0" [style.left.%]="(billTotal()-275)/150*100"><b>${{billTotal()}}</b></i>
+            </div>
+          </div>
+        </div>
+      }
+    }
+    <p class="lab-feedback" role="status">{{notes() || 'Try one move to get started.'}}</p>
+  </section>
+}

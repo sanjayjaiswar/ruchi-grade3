@@ -1,12 +1,17 @@
+import { ClassroomPractice } from '../classroom-practice/classroom-practice';
+import { IReadyCourseVisual } from './iready-course-visual';
+import { IReadyWorksheetInk } from './iready-worksheet-ink';
+import { worksheetInkFor } from './iready-worksheet-ink.data';
+import { LessonLocation, matchesLessonLocation, readLessonView, resolveLessonPosition } from './iready-lesson-location';
 import { IReadyFractionLab } from './iready-fraction-lab';
 import { IReadyStorybook } from './iready-storybook';
 import { IReadyFractionStory } from './iready-fraction-story';
 import { IReadyVisualLab } from './iready-visual-lab';
 import { NgFor, NgIf } from '@angular/common';
-import { Component, OnDestroy, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, ViewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { combineLatest, Subscription } from 'rxjs';
 import { ProblemVisualWorkspaceComponent } from '../../shared/problem-visual-workspace/problem-visual-workspace';
 import { Grade3CmcLesson, Grade3CmcUnit, GRADE3_CMC_UNITS } from '../syllabus-books/syllabus-books.data';
 import {
@@ -36,7 +41,7 @@ import {
 
 @Component({
   selector: 'app-iready-volume2-page',
-  imports: [IReadyVisualLab, IReadyStorybook, IReadyFractionLab, IReadyFractionStory, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent],
+  imports: [ClassroomPractice, IReadyCourseVisual, IReadyWorksheetInk, IReadyVisualLab, IReadyStorybook, IReadyFractionLab, IReadyFractionStory, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent],
   templateUrl: './iready-volume2-page.html',
   styleUrls: ['./iready-volume2-page.css', './iready-consistent-presentation.css']
 })
@@ -62,6 +67,17 @@ export class IReadyVolume2Page implements OnDestroy {
   selectedPrintedPage = 475;
   selectedLibraryKey = IREADY_VOLUME_TWO_LIBRARY[0].key;
   selectedViewerPage = 1;
+  tryActivitiesCollapsed = false;
+  useTypedWorksheetPractice = false;
+  get hasWritableWorktext(): boolean {
+    return this.lessonView === 'try' && worksheetInkFor(this.selectedLessonNumber, this.selectedActivity.printedPage) !== undefined;
+  }
+
+  toggleTypedWorksheetPractice(): void {
+    this.useTypedWorksheetPractice = !this.useTypedWorksheetPractice;
+    this.syncLessonUrl();
+  }
+
   lessonView: 'teaching' | 'try' | 'student' | 'teacher' | 'lab' | 'story' = 'teaching';
   lessonFeedback = 'Page-specific visual teaching is open for this activity.';
   showLessonValidation = false;
@@ -69,11 +85,19 @@ export class IReadyVolume2Page implements OnDestroy {
   private readonly visualCache = new Map<string, ReturnType<typeof v2VisualForActivity>>();
   private readonly subscriptions = new Subscription();
 
-  constructor(private readonly route: ActivatedRoute, private readonly title: Title) {
-    this.subscriptions.add(this.route.paramMap.subscribe((params) => {
+  private restoringLessonUrl = false;
+  private lessonUrlQueued = false;
+
+  constructor(private readonly route: ActivatedRoute, private readonly router: Router, private readonly title: Title,
+    private readonly changeDetector: ChangeDetectorRef) {
+    this.subscriptions.add(combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(([params, query]) => {
       const requestedUnit = Number(params.get('unitNumber'));
       const requestedLesson = Number(params.get('lessonNumber'));
       const requestedLibrary = params.get('groupKey');
+      if (params.has('lessonNumber') && this.lessonFocus && requestedLesson === this.selectedLessonNumber
+          && matchesLessonLocation(query, this.lessonLocation())) return;
+      this.restoringLessonUrl = true;
+      this.lessonView = 'teaching';
       this.lessonFocus = params.has('lessonNumber');
       this.libraryFocus = !this.lessonFocus && params.has('groupKey');
       this.unitFocus = !this.lessonFocus && !this.libraryFocus && params.has('unitNumber');
@@ -81,10 +105,23 @@ export class IReadyVolume2Page implements OnDestroy {
         const lesson = this.findLesson(requestedLesson) ?? this.lessons[0];
         this.selectedLessonNumber = lesson.number;
         this.selectedUnitNumber = this.unitForLesson(lesson.number)?.number ?? 4;
-        this.selectedSessionNumber = 1;
-        this.selectedActivityIndex = 0;
-        this.selectedPrintedPage = v2PagesForSession(this.selectedSession)[0];
+        const sessions = this.activeSessions;
+        const position = resolveLessonPosition(query, sessions.map(s => s.session), number => {
+          const session = sessions.find(s => s.session === number);
+          return session ? v2ActivitiesForSession(session).map(a => ({ key: a.key, pages: [a.printedPage] })) : [];
+        });
+        this.selectedSessionNumber = position.session;
+        this.selectedActivityIndex = position.index;
+        this.selectedPrintedPage = this.selectedActivity.printedPage;
+        this.useTypedWorksheetPractice = query.get('practice') === 'typed'
+          && worksheetInkFor(this.selectedLessonNumber, this.selectedPrintedPage) !== undefined;
         this.resetTeachingStage();
+        const view = readLessonView(query);
+        if (view === 'try-it') this.selectLessonView('try');
+        else if (view === 'visual-lab') this.selectLessonView('lab');
+        else if (view === 'math-stories') this.selectLessonView('story');
+        else if (view === 'student' || view === 'teacher') this.selectLessonView(view);
+        else this.selectLessonView('teaching');
       } else if (this.libraryFocus) {
         const group = IREADY_VOLUME_TWO_LIBRARY.find((candidate) => candidate.key === requestedLibrary) ?? IREADY_VOLUME_TWO_LIBRARY[0];
         this.selectedLibraryKey = group.key;
@@ -94,9 +131,34 @@ export class IReadyVolume2Page implements OnDestroy {
         this.selectedUnitNumber = this.findUnit(requestedUnit)?.number ?? 4;
         this.selectedLessonNumber = this.selectedUnit.lessons[0].number;
       }
-      this.lessonView = 'teaching';
+      this.restoringLessonUrl = false;
       this.updateTitle();
+      this.changeDetector.markForCheck();
     }));
+  }
+
+  private lessonLocation(): LessonLocation {
+    const views = { teaching: 'teaching', try: 'try-it', student: 'student', teacher: 'teacher',
+      lab: 'visual-lab', story: 'math-stories' } as const;
+    return {
+      view: views[this.lessonView], session: this.selectedSessionNumber,
+      activity: this.selectedActivity.key, page: this.selectedActivity.printedPage,
+      practice: this.hasWritableWorktext && this.useTypedWorksheetPractice ? 'typed' : null, exercise: null,
+    };
+  }
+
+  private syncLessonUrl(): void {
+    if (!this.lessonFocus || this.restoringLessonUrl || this.lessonUrlQueued) return;
+    this.lessonUrlQueued = true;
+    queueMicrotask(() => {
+      this.lessonUrlQueued = false;
+      if (this.subscriptions.closed || !this.lessonFocus) return;
+      const state = this.lessonLocation();
+      if (!matchesLessonLocation(this.route.snapshot.queryParamMap, state)) {
+        void this.router.navigate([], { relativeTo: this.route, queryParams: state,
+          queryParamsHandling: 'merge', preserveFragment: true });
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -119,6 +181,16 @@ export class IReadyVolume2Page implements OnDestroy {
     const session = this.activeSessions.find((candidate) => candidate.session === this.selectedSessionNumber) ?? this.activeSessions[0];
     if (!session) throw new Error(`No official Volume 2 session for Lesson ${this.selectedLessonNumber}.`);
     return session;
+  }
+
+  get currentEditionBook(): string {
+    return this.lessonView === 'teacher' ? 'Teacher Guide' : 'Student Worktext';
+  }
+
+  get currentEditionPageLabel(): string {
+    if (this.lessonView === 'student' || this.lessonView === 'try') return `p. ${this.selectedActivity.printedPage}`;
+    if (this.lessonView === 'teacher') return `Reader p. ${this.selectedActivity.teacherViewerPage}`;
+    return '';
   }
 
   get selectedSessionPages(): readonly number[] {
@@ -190,12 +262,19 @@ export class IReadyVolume2Page implements OnDestroy {
 
   get previousLesson(): Grade3CmcLesson | undefined {
     const index = this.lessons.findIndex((lesson) => lesson.number === this.selectedLessonNumber);
-    return index > 0 ? this.lessons[index - 1] : undefined;
+    if (index < 0) return undefined;
+    return this.lessons[index - 1] ?? GRADE3_CMC_UNITS.filter((unit) => unit.volume === 1).at(-1)?.lessons.at(-1);
   }
 
   get nextLesson(): Grade3CmcLesson | undefined {
     const index = this.lessons.findIndex((lesson) => lesson.number === this.selectedLessonNumber);
     return index >= 0 && index < this.lessons.length - 1 ? this.lessons[index + 1] : undefined;
+  }
+
+  adjacentLessonRoute(lesson: Grade3CmcLesson): string {
+    return this.lessons.includes(lesson)
+      ? '/ruchika/grade3/iready-interactive/volumes/2/lessons'
+      : '/ruchika/grade3/iready-interactive/lessons';
   }
 
   unitIdeas(unit: number): readonly IReadyV2UnitIdea[] {
@@ -214,12 +293,12 @@ export class IReadyVolume2Page implements OnDestroy {
     this.selectedSessionNumber = sessionNumber;
     this.selectedActivityIndex = 0;
     this.selectedPrintedPage = v2PagesForSession(this.selectedSession)[0];
-    if (this.lessonView !== 'lab' && this.lessonView !== 'story') this.lessonView = 'teaching';
     this.showLessonValidation = false;
     this.lessonFeedback = this.lessonView === 'story' ? 'Math Stories is open.' : this.lessonView === 'lab' ? 'Visual Lab is open.' : v2HasExactActivityVisual(this.selectedActivity)
       ? 'Page-specific visual teaching is open for this activity.'
       : 'No page-specific visual has passed source review; no substitute is shown.';
     this.resetTeachingStage();
+    this.syncLessonUrl();
   }
 
   selectActivity(activityIndex: number): void {
@@ -232,16 +311,19 @@ export class IReadyVolume2Page implements OnDestroy {
       ? `${this.lessonView === 'teaching' ? 'Solved' : 'Blank'} page-specific visual is open for Student Worktext p. ${activity.printedPage}.`
       : 'No page-specific visual has passed source review; no substitute is shown.';
     this.resetTeachingStage();
+    this.syncLessonUrl();
   }
 
   selectPrintedPage(page: number): void {
     this.selectedPrintedPage = page;
     const activityIndex = this.activeActivities.findIndex((activity) => activity.printedPage === page);
     if (activityIndex >= 0) this.selectedActivityIndex = activityIndex;
+    this.syncLessonUrl();
   }
 
   selectLessonView(view: 'teaching' | 'try' | 'student' | 'teacher' | 'lab' | 'story'): void {
     this.lessonView = view;
+    this.syncLessonUrl();
     this.showLessonValidation = false;
     if (view === 'story') {this.lessonFeedback = 'Math Stories is open.';return;}
     if (view === 'lab') {

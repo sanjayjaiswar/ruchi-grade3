@@ -1,0 +1,80 @@
+@if (frame; as scene) {
+  <section class="film" [attr.data-kind]="scene.method.kind" aria-label="How to Solve demonstration">
+    <div class="film-top">
+      <button type="button" class="play" (click)="toggle()">{{ playLabel }}</button>
+      <span class="progress-caption">{{ status()==='finished' ? 'Demonstration complete' : 'Example ' + (scene.ordinal+1) + ' of ' + methods().length }}</span>
+      <div class="steps">
+        <button type="button" [disabled]="frameNumber()===0" (click)="seek(-1)">Back a step</button>
+        <button type="button" [disabled]="last" (click)="seek(1)">Next step</button>
+      </div>
+    </div>
+    <progress [value]="status()==='finished' ? frames.length : frameNumber()+1" [max]="frames.length" aria-label="Demonstration progress"></progress>
+    <div class="film-stage">
+      <header class="film-heading">
+        <p>{{ scene.method.title }}</p>
+        <h3>{{ scene.name }}</h3>
+      </header>
+      @if (scene.method.kind === 'tiles') {
+        <div class="legend"><span class="vowel">Vowels</span><span class="consonant">Consonants</span></div>
+        <div class="moving-tray" [attr.aria-label]="'Letter bank: ' + scene.method.before + '. Built word: ' + (scene.word || 'none')">
+          <span class="bank label">Letter bank</span><span class="made label">New word</span>
+          @for (tile of syllableTiles(scene); track tile.letter) {
+            <span class="movable" [class.vowel]="tile.vowel" [class.consonant]="!tile.vowel" [class.in-word]="!tile.bank"
+              [style.--place]="tile.index">{{ tile.letter }}</span>
+          }
+        </div>
+      } @else if (gridKind === 'hunt') {
+        <div class="mini-search" aria-label="Find fork by looking at adjacent letters in the same row">
+          @for (letter of hunt; track $index) {
+            <span [class.hit]="scene.phase > 0 && $index>=1 && $index<=4" [style.--beat]="$index">{{letter}}</span>
+          }
+        </div>
+      } @else if (gridKind) {
+        <div class="mini-cross" [class.tea]="gridKind==='tea'" aria-label="Two words share one crossing square">
+          @if(gridKind==='tea'){
+            <span class="cross-up">t</span><span class="cross-mid">e</span><span class="cross-left">c</span>
+            <span class="shared" [class.hit]="scene.phase>0">{{scene.phase>0?'a':'?'}}</span><span class="cross-right">t</span>
+          } @else {
+            <span class="shared" [class.hit]="scene.phase>0">{{scene.phase>0?'j':'?'}}</span><span class="cross-left">o</span>
+            <span class="cross-right">k</span><span class="cross-end">e</span><span class="cross-up">a</span><span class="cross-mid">r</span>
+          }
+        </div>
+      } @else {
+        <div class="film-boards" [class.plan-board]="scene.method.kind==='plan'" [class.clue-board]="scene.method.kind==='clue'">
+          <div class="track starting">
+            <span>{{ scene.method.kind==='plan' ? 'Writing plan' : scene.method.kind==='clue' ? 'Look here first' : 'Start here' }}</span>
+            <div class="chips">
+              @for(group of vowelGroup(scene); track $index) {
+                <div class="chip">@for(part of group;track $index){
+                  <span [class.target]="part.mark && scene.phase>0">{{part.text}}</span>
+                }</div>
+              }
+            </div>
+            @if(scene.method.options; as options) {
+              <div class="candidate-row" aria-label="Possible choices">
+              @for(option of options;track option) {
+                <span [class.picked]="scene.phase>0 && fits(option,scene)" [class.not-picked]="scene.phase>0 && !fits(option,scene)">{{option}}</span>
+              }
+              </div>
+            }
+          </div>
+          <div class="track working" [class.waiting]="scene.phase===0">
+            <span>{{ scene.method.kind==='plan' ? 'Example details' : scene.method.kind==='clue' ? 'What fits' : 'What changes or matches' }}</span>
+            @if (scene.phase > 0) {
+              <div class="chips">
+                @for(group of vowelGroup(scene,true); track $index){
+                  <div class="chip new-chip" [style.--beat]="$index">@for(part of group;track $index){<span [class.target]="part.mark">{{part.text}}</span>}</div>
+                }
+              </div>
+            } @else { <span class="placeholder">{{ status()==='start' ? 'Press Play to see how.' : 'Watch what happens next.' }}</span> }
+          </div>
+        </div>
+      }
+      <p class="film-caption" aria-live="polite">
+        @if (scene.caption) { {{ scene.caption }} }
+        @else { {{ scene.method.kind==='plan' ? 'Match each detail to a part of the plan.' : 'Compare the two sides. Look for the highlighted change or match.' }} }
+      </p>
+      @if (status()==='finished') { <p class="film-try">Use what you saw to try the remaining questions on page {{page()}}.</p> }
+    </div>
+  </section>
+}

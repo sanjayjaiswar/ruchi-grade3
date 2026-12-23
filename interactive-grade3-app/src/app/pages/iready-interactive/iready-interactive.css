@@ -1124,7 +1124,9 @@
 @media (max-width: 900px) {
   .interactive-content { width: calc(100% - 24px); }
   .interactive-header { align-items: flex-start; flex-direction: column; }
-  .interactive-header nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+  .interactive-header nav { width: 100%; min-width: 0; max-width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  .interactive-header nav > a { flex: 0 0 auto; }
+  .interactive-header nav > a:focus-visible { outline-offset: -2px; }
   .focus-lesson-nav { grid-template-columns: auto minmax(0, 1fr); }
   .focus-lesson-actions { grid-column: 1 / -1; }
   .resource-focus-nav { grid-template-columns: auto minmax(0, 1fr); }
@@ -3024,4 +3026,97 @@
 @media(max-width:650px){
   :host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story{grid-template-columns:repeat(3,minmax(0,1fr))}
   :host .compact-lesson-command .compact-view-tabs.with-area-lab.with-math-story button{grid-column:auto}
+}
+
+/* The home directory links directly to both volumes' existing lesson pages. */
+.lesson-directory-volume + .lesson-directory-volume { margin-top: 22px; }
+.lesson-directory-volume-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+.lesson-directory-volume-heading h3 { margin: 0; font-size: 22px; }
+.lesson-directory-volume-heading h3 span { font-size: 15px; font-weight: 500; }
+.lesson-directory-card h4 { font-size: 19px; margin: 5px 0 10px; line-height: 1.25; }
+.lesson-directory-unit-number { font-size: 14px; font-weight: 700; }
+.lesson-directory-card ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.lesson-directory-card li + li { border-top: 1px solid #cad9ec; }
+.lesson-directory-card li a { display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); gap: 8px; align-items: center; min-height: 44px; padding: 7px 2px; font-size: 16px; line-height: 1.35; }
+.lesson-directory-number { color: var(--iready-ink); font-size: 14px; }
+.lesson-directory-unit-link { align-self: flex-start; margin-top: auto; padding: 8px 0; }
+.lesson-directory a { color: #0759c7; text-decoration: none; }
+.lesson-directory a:hover { text-decoration: underline; }
+.lesson-directory a:focus-visible { outline: 2px solid #0759c7; outline-offset: 3px; border-radius: 3px; }
+.lesson-directory-volume-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+/* Keep the lesson chrome and source tabs unchanged outside Try It. */
+.learning-workspace.focused.try-it-layout .source-problem-stage > header {
+  margin-bottom: .55rem;
+}
+.learning-workspace.focused.try-it-layout .source-problem-stage > header h4 {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.24;
+  font-weight: 720;
+}
+.learning-workspace.focused.try-it-layout .activity-title-controls {
+  gap: .45rem .75rem;
+}
+.learning-workspace.focused.try-it-layout .try-workspace-lead {
+  gap: .35rem;
+  padding: .2rem;
+  border: 0;
+  background: transparent;
+}
+.learning-workspace.focused.try-it-layout .try-workspace-lead > strong { display: none; }
+.learning-workspace.focused.try-it-layout .try-workspace-lead button { min-height: 44px; }
+@media (max-width: 1180px) {
+  .learning-workspace.focused.try-it-layout .source-problem-tabs {
+    padding-block: .45rem;
+    gap: .4rem;
+  }
+  .learning-workspace.focused.try-it-layout .source-problem-tabs > button:not(.concept-review-nav) {
+    height: auto;
+    min-height: 52px;
+  }
+}
+
+/* Portrait Try It must override the compact shell's named two-column grid.
+   Otherwise CSS creates a phantom track beside the writing workspace. */
+@media (max-width: 1050px) {
+  .interactive-page.lesson-focus .learning-workspace.focused.try-it-layout .session-panel.compact-session-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "activities" "stage" "footer";
+    column-gap: 0;
+  }
+  .learning-workspace.focused.try-it-layout .source-problem-tabs {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .learning-workspace.focused.try-it-layout .source-problem-stage {
+    min-width: 0;
+    padding-inline: .65rem;
+  }
+  .learning-workspace.focused.try-it-layout .source-problem-stage > header > div > span {
+    min-height: 0;
+    padding-right: 0;
+  }
+}
+
+.interactive-page.lesson-focus .learning-workspace.focused.try-it-layout.try-activities-collapsed .session-panel.compact-session-content {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "footer";
+  column-gap: 0;
+}
+
+/* Page-local shortcut, not a second animation area or a global navigation item. */
+.lesson18-help-link { display:inline-flex; align-items:center; justify-content:center; min-height:36px; margin-inline-start:auto; padding:4px 8px; color:#0759c8; text-decoration:underline; text-underline-offset:.2em; white-space:nowrap; font-size:.94rem; font-weight:740; }
+.lesson18-help-link:hover, .lesson18-help-link:focus-visible { color:#083e8e; background:#e8f3ff; border-radius:6px; }
+#lesson18-visual-help { scroll-margin-block-start:1rem; }
+@media (max-width:420px) {
+  .lab-page-switcher:has(.lesson18-help-link) { gap:4px; padding-inline:6px; flex-wrap:nowrap; }
+  .lab-page-switcher:has(.lesson18-help-link) button { white-space:nowrap; padding-inline:7px; }
+  .lesson18-help-link { padding-inline:4px; }
+}
+
+.lesson18-help-preview { display:flex; flex:0 1 auto; min-width:0; align-items:center; gap:.25rem .55rem; margin-inline-start:auto; color:#284861; font-size:.88rem; font-weight:640; }
+.lesson18-help-link { margin-inline-start:0; }
+@media (max-width:720px) {
+  .lab-page-switcher:has(.lesson18-help-preview) { flex-wrap:wrap; }
+  .lesson18-help-preview { align-self:center; justify-content:flex-end; flex:1 1 148px; }
+  .lesson18-help-title { display:none; }
 }

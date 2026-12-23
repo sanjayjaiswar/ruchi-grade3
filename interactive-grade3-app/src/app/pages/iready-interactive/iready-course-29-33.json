@@ -1,0 +1,154 @@
+[
+  {
+    "lesson": 29, "session": 1, "title": "Balance a bundle of paper clips",
+    "cue": "A classroom balance can compare this little bundle with one-gram weights.",
+    "model": {"kind": "measure", "variant": "mass", "values": [1, 6, 0], "labels": ["g", "paper-clip bundle"]},
+    "teach": ["Put the bundle on one pan. Its side drops when the other pan is empty.", "Add one-gram weights to the other pan. Each new weight adds exactly one gram.", "With six weights the beam is level. Six grams on one side balances six grams on the other."],
+    "challenge": "Add weights until the beam becomes level. How many grams does the bundle balance?",
+    "hint": "Stop when neither pan is lower. Count the weights, then use one gram per weight."
+  },
+  {
+    "lesson": 29, "session": 2, "title": "Estimate a backpack with kilogram weights",
+    "cue": "A filled backpack is a sensible object to compare with one-kilogram weights.",
+    "model": {"kind": "measure", "variant": "mass-compare", "values": [1, 4, 2], "labels": ["kg", "backpack"]},
+    "teach": ["Two kilogram weights do not bring the backpack’s pan up to level.", "Try a third weight. The backpack still tips the beam, but by less.", "Four kilogram weights bring the beam to level, so four kilograms is a reasonable estimate."],
+    "challenge": "Start with two kilogram weights. Add one at a time and find the first count that balances the backpack.",
+    "hint": "Look for the first level position, not the first position where the weights are heavier."
+  },
+  {
+    "lesson": 29, "session": 3, "title": "Find the mass after two packets leave",
+    "cue": "Six clay packets are 150 g each. Two go to another table, leaving four in the tray.",
+    "model": {"kind": "measure", "variant": "mass", "values": [150, 4, 6], "labels": ["g", "four remaining clay packets"]},
+    "teach": ["Six equal packets start at 6 × 150 g = 900 g.", "Remove two weights. They represent the 300 g of clay that went to the other table.", "Four weights balance the clay still in the tray: 4 × 150 g = 600 g."],
+    "challenge": "Remove two of the six weights. Check the balance and tell the mass of the remaining packets.",
+    "hint": "The two removed packets weigh 300 grams. Subtract that mass, not just the number 2."
+  },
+  {
+    "lesson": 29, "session": 4, "title": "Estimate a small apple basket in grams",
+    "cue": "A small basket of two little apples is much too light to weigh several kilograms. Try 50-gram weights.",
+    "model": {"kind": "measure", "variant": "mass-compare", "values": [50, 5, 2], "labels": ["g", "small basket of apples"]},
+    "teach": ["Start with two 50-gram weights. They give a 100-gram benchmark.", "Four weights give 200 grams, still lighter than the small basket.", "Five weights bring it to level: 5 × 50 g = 250 g. Grams fit the size of this object."],
+    "challenge": "Build a weight stack that balances the basket, then say why grams fit better than kilograms here.",
+    "hint": "Read the unit next to each weight and count in groups of 50, not in groups of 1."
+  },
+  {
+    "lesson": 30, "session": 1, "title": "Trace signs by their side counts",
+    "cue": "A sign maker can sort a triangle, square, and trapezoid without using color.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [0, 1, 4], "labels": ["triangle", "square", "trapezoid"]},
+    "teach": ["Trace the triangle once around. Its three straight sides meet at three vertices.", "Trace the square. Four sides meet at four corners, and all its corners are right angles.", "Trace the trapezoid. It has four sides too, even though its corners and side lengths differ from the square’s."],
+    "challenge": "Select two signs that share the same side count, then find a corner property that separates them.",
+    "hint": "The two signs with four sides do not need to look alike."
+  },
+  {
+    "lesson": 30, "session": 2, "title": "Sort picture frames two different ways",
+    "cue": "A square and a longer rectangle both have square corners. A slanted rhombus has a different corner pattern.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [1, 2, 3], "labels": ["square frame", "long rectangular frame", "slanted rhombus frame"]},
+    "teach": ["Compare the square frame and the long rectangle. Both have four right angles.", "Now compare the square with the slanted rhombus. Both have four equal sides.", "The same square is in two groups, because each group sorts by a different attribute."],
+    "challenge": "Select the frames that share four right angles. Then change the rule and find the frames with four equal sides.",
+    "hint": "Check angles for the first sort and side lengths for the second."
+  },
+  {
+    "lesson": 30, "session": 3, "title": "Test a claim about four-sided figures",
+    "cue": "A student says every four-sided figure has four right angles. Find a shape that tests the claim.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [2, 3, 0], "labels": ["rectangle", "slanted rhombus", "triangle"]},
+    "teach": ["The rectangle has four sides and four right angles, so it fits the claim.", "The slanted rhombus has four sides but not four right angles. That single example disproves the claim.", "The triangle has three sides. It cannot test a rule about four-sided figures."],
+    "challenge": "Select the one shape that proves the claim is not always true. Describe the two attributes you checked.",
+    "hint": "The counterexample must have four sides; then look for a corner that is not a right angle."
+  },
+  {
+    "lesson": 31, "session": 1, "title": "Give a square more than one shape name",
+    "cue": "A square floor tile can earn several category names because it satisfies more than one rule.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [1, 2, 3], "labels": ["square tile", "rectangular tile", "rhombus tile"]},
+    "teach": ["Trace four sides on the square. That makes it a quadrilateral.", "Put a right-angle marker in every corner. That makes it a rectangle.", "Check that its four sides match. It is also a rhombus, so all three category names can be true at once."],
+    "challenge": "Select the square tile and find evidence for both the rectangle name and the rhombus name.",
+    "hint": "Use corner evidence for rectangle and side-length evidence for rhombus."
+  },
+  {
+    "lesson": 31, "session": 2, "title": "Compare the rules for three tiles",
+    "cue": "Compare a long rectangle, a slanted rhombus, and a square by checking what they share and what sets them apart.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [2, 3, 1], "labels": ["long rectangle", "slanted rhombus", "square"]},
+    "teach": ["All three tiles have four sides. Each is a quadrilateral.", "The long rectangle has four right angles, but its long sides and short sides do not all match.", "The slanted rhombus has four equal sides but no right angles. The square combines the equal sides with the right angles."],
+    "challenge": "Select each tile in turn. Which two share equal side lengths? Which two share right angles?",
+    "hint": "A tile can match another on one rule and differ from it on the other."
+  },
+  {
+    "lesson": 31, "session": 3, "title": "Design a rhombus without right angles",
+    "cue": "Pick a model for a four-sided badge with four equal sides and no right angles, then draw your own version.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [3, 1, 2], "labels": ["slanted rhombus", "square", "long rectangle"]},
+    "teach": ["Read both rules before selecting a shape: four equal sides and no right angles.", "The square satisfies the equal-side rule but fails the no-right-angle rule.", "The slanted rhombus meets both rules. Use it as a model and check those attributes in your own sketch."],
+    "challenge": "Select the badge model that meets both rules. Sketch it and mark the four equal sides.",
+    "hint": "A square has equal sides, but each of its corners is a right angle."
+  },
+  {
+    "lesson": 31, "session": 4, "title": "Classify tiles by their parallel sides",
+    "cue": "Forget which way the tile points. Compare the pairs of opposite sides instead.",
+    "model": {"kind": "shape", "variant": "attributes", "values": [4, 3, 1], "labels": ["trapezoid", "slanted rhombus", "square"]},
+    "teach": ["The trapezoid shown has one pair of parallel sides. They run in the same direction.", "The slanted rhombus has two parallel pairs, even though it has no right angles.", "The square has two parallel pairs as well. Turning any of these tiles keeps its side and angle properties."],
+    "challenge": "Select the tile with exactly one pair of parallel sides. Explain how you ruled out the other two.",
+    "hint": "Imagine extending opposite edges. Parallel edges stay the same distance apart."
+  },
+  {
+    "lesson": 32, "session": 1, "title": "Tile a floor and trim its edge",
+    "cue": "A reading nook is 4 units long and 3 units wide. Floor tiles cover the inside; trim follows the edge.",
+    "model": {"kind": "shape", "variant": "perimeter", "values": [3, 4], "labels": ["reading nook"]},
+    "teach": ["Fill the nook with one-square-unit tiles: 3 rows of 4 make 12 square units.", "Trace the outside. The two long edges are 4 units each and the two short edges are 3 units each.", "Add the edges: 4 + 3 + 4 + 3 = 14 units. Covering and tracing measure different things."],
+    "challenge": "Show the tiles and then trace the edge. Which answer needs square units, and which needs units?",
+    "hint": "Count squares inside for area. Count only boundary lengths for perimeter."
+  },
+  {
+    "lesson": 32, "session": 2, "title": "Find the missing short side",
+    "cue": "There are 22 units of border around a rectangular sign. Both long edges are 7 units.",
+    "model": {"kind": "shape", "variant": "missing-side", "values": [4, 7], "labels": ["rectangular sign"]},
+    "teach": ["Trace the two long edges first. Together, 7 + 7 uses 14 units of border.", "That leaves 22 − 14 = 8 units for the two matching short edges.", "Divide the remaining 8 units equally. Each short edge is 4 units; 7 + 4 + 7 + 4 checks the total."],
+    "challenge": "Predict the short side before revealing it. Trace the edge to check that all four sides use 22 units.",
+    "hint": "After taking out the two 7-unit sides, do not give all the remaining length to one short side."
+  },
+  {
+    "lesson": 32, "session": 3, "title": "Fit the same 18 tiles in two rectangles",
+    "cue": "A 3-by-6 display and a 2-by-9 display use the same tiles. Does each need the same amount of edge trim?",
+    "model": {"kind": "shape", "variant": "compare-perimeter", "values": [3, 6, 2, 9], "labels": ["3 × 6 display", "2 × 9 display"]},
+    "teach": ["Cover the two displays. Both have 18 tiles, so their areas are equal.", "Trace the 3-by-6 display: 3 + 6 + 3 + 6 = 18 units around.", "Trace the longer, thinner 2-by-9 display: 2 + 9 + 2 + 9 = 22 units around. Same area, different perimeters."],
+    "challenge": "Compare the tile totals and then the two borders. Point to the display that needs four more units of trim.",
+    "hint": "Equal numbers of tiles do not tell you that the edge lengths are equal."
+  },
+  {
+    "lesson": 32, "session": 4, "title": "Build two pens from the same fence length",
+    "cue": "One dog pen is 2 by 6. Another is 4 by 4. Both use the same total fence length.",
+    "model": {"kind": "shape", "variant": "compare-area", "values": [2, 6, 4, 4], "labels": ["long pen", "square pen"]},
+    "teach": ["Trace each fence. The long pen uses 2 + 6 + 2 + 6 and the square pen uses 4 + 4 + 4 + 4. Both use 16 units.", "Count the area inside the long pen: 2 × 6 = 12 square units.", "Count the area inside the square pen: 4 × 4 = 16 square units, four more squares inside the same length of fence."],
+    "challenge": "Trace both pens to check the equal fence lengths. Then identify which pen covers more ground and by how much.",
+    "hint": "To compare the ground inside, multiply each rectangle’s length by its width."
+  },
+  {
+    "lesson": 32, "session": 5, "title": "Choose the right measure for a stage mat",
+    "cue": "A 5-by-4 stage mat needs grip strips on its outer edges and an even layer of foam over its entire surface.",
+    "model": {"kind": "shape", "variant": "perimeter", "values": [4, 5], "labels": ["stage mat"]},
+    "teach": ["Follow the strips around the edge. Add 5 + 4 + 5 + 4 to get 18 linear units.", "Cover the mat. Four rows of five squares give 20 square units of foam.", "Check what each answer measures. The edge strips need a length; the foam needs an area."],
+    "challenge": "Select which model view answers the foam question. Switch views to show why the grip strips need a different number.",
+    "hint": "If the material covers the whole inside, look for square units."
+  },
+  {
+    "lesson": 33, "session": 1, "title": "Color one third of a tile mural",
+    "cue": "A 3-by-6 mural has 18 matching tiles. Divide it into three shares that each cover the same area.",
+    "model": {"kind": "shape", "variant": "equal-area", "values": [3, 6, 3], "labels": ["tile mural", "three equal shares"]},
+    "teach": ["Name the whole before coloring it. All 18 tiles belong to one mural.", "Split the mural into three regions of six tiles. The shapes of the regions can differ.", "Each region is one of three same-area shares, so six tiles make one third of this mural."],
+    "challenge": "Show a three-part split, then check the tile count in each region before naming one region.",
+    "hint": "Each share must cover 18 ÷ 3 = 6 tiles. Do not judge the shares by their shape alone."
+  },
+  {
+    "lesson": 33, "session": 2, "title": "See one fourth inside twelve squares",
+    "cue": "A strip of twelve marker squares has three shaded. Regroup the small squares into four same-size sections.",
+    "model": {"kind": "fraction", "variant": "equivalent", "values": [3, 12, 1, 4], "labels": ["twelve small squares", "four equal sections"]},
+    "teach": ["Count twelve equal squares in the whole. Three are shaded, so the shaded portion is three twelfths.", "Group every three small squares into one larger section. Four equal sections fill the same strip.", "The shaded area stays in the same place when the grouping changes. It is one fourth and also three twelfths."],
+    "challenge": "Switch from twelve small parts to four larger parts. Check that both shaded portions end in the same place.",
+    "hint": "Three small squares form one group; four of those groups fill the whole."
+  },
+  {
+    "lesson": 33, "session": 3, "title": "Repair a partition with unequal areas",
+    "cue": "Three groups of eight, four, and six tiles cover an 18-tile mosaic, but they do not show thirds yet.",
+    "model": {"kind": "shape", "variant": "equal-area", "values": [3, 6, 3], "labels": ["mosaic repair", "show three equal shares"]},
+    "teach": ["Count the proposed groups: 8, 4, and 6 use all 18 tiles, but the areas are unequal.", "Give two tiles from the 8-tile group to the 4-tile group. The 6-tile group can stay as it is.", "Check all three counts. With 6, 6, and 6 tiles, each region now covers one third of the whole."],
+    "challenge": "Work out the tile move needed to repair 8, 4, and 6. Use the equal-area model to check the result.",
+    "hint": "Keep 18 tiles in the whole. Make each part match the group that already has six."
+  }
+]

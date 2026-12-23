@@ -1,0 +1,62 @@
+<main class="scratch-page">
+  <header class="scratch-header">
+    <a routerLink="/ruchika/grade3" class="brand" aria-label="Back to Grade 3 portal"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span><strong>Scratch Coding Lab</strong><small>Creative coding studio</small></span></a>
+    <nav aria-label="Scratch navigation"><a routerLink="/ruchika/grade3/scratch">All lessons</a><a [href]="lesson ? '/scratch-tour/?lesson='+lesson.id : '/scratch-tour/#voyage'" class="primary">Animated tour</a><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer" class="primary">Open Scratch editor ↗</a></nav>
+  </header>
+  @if (!lesson) {
+    <section class="hero">
+      <div><p class="eyebrow">CODING STUDIO · LEARN BY MAKING</p><h1>Learn Scratch, one block at a time.</h1><p class="lead">Start by meeting the editor, then build animations, games and interactive stories. Every lesson shows exactly where to click, what to drag and what you should see.</p>
+      <div class="hero-actions"><a class="primary" href="/scratch-tour/?lesson=hello">Watch lesson 1</a><a class="secondary" href="/scratch-tour/#voyage">Play all lessons</a><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer" class="secondary">Open real Scratch</a></div></div>
+      <div class="first-program" aria-label="Your first code example"><span class="mini-label">YOUR FIRST THREE BLOCKS</span><div class="block event hat">when ⚑ green flag clicked</div><div class="block motion">move <b>10</b> steps</div><div class="block looks">say <b>Hello!</b> for <b>2</b> seconds</div><span class="mini-label">Click the green flag. Watch the cat!</span></div>
+    </section>
+    <section class="instructions" aria-label="How lessons work"><div><b>1</b><span><strong>Learn</strong>Read a short idea.</span></div><div><b>2</b><span><strong>Build</strong>Follow each numbered action in Scratch.</span></div><div><b>3</b><span><strong>Test</strong>Run your code and compare the result.</span></div></section>
+    <div class="roadmap-head"><h2>Your coding roadmap</h2><div class="progress-label">{{done.length}} of {{lessons.length}} complete <progress [value]="done.length" [max]="lessons.length"></progress></div></div>
+    <div class="roadmap-groups">
+    @for (group of groups; track group; let gi = $index) {
+      <section class="group" [class]="'group group-'+gi"><h3>{{group}}</h3><div class="lesson-grid">
+        @for (l of byGroup(group); track l.id) {
+          <a class="lesson-card" [href]="'/scratch-tour/?lesson='+l.id">
+            <span class="lesson-n">{{label(l)}} @if(done.includes(l.id)){<span class="check">✓</span>}</span><strong>{{l.title}}</strong><span>{{l.concept}}</span><span class="card-action">Watch lesson</span>
+          </a>
+        }
+      </div></section>
+    }
+    </div>
+    <section class="notice"><h2>Before you begin</h2><p>Use a tablet or computer with Scratch open in another tab. No account is needed to build or download a project. Sign in to save online; keep projects unshared unless a parent approves. Save a local copy with File → Save to your computer.</p><p>Build each project from a new blank Scratch project. The optional Scratch 3 (.sb3) starter and completed example files are for comparison or extra practice, not required to begin.</p><p><a href="https://www.scratchfoundation.org/learn/learning-library/getting-started" target="_blank" rel="noopener noreferrer">Official Scratch Getting Started</a> · <a href="https://scratch.mit.edu/mystuff/" target="_blank" rel="noopener noreferrer">My Stuff (saved projects)</a> · <a href="https://scratch.mit.edu/ideas" target="_blank" rel="noopener noreferrer">Scratch Ideas &amp; tutorials</a></p></section>
+  } @else {
+    <div class="lesson-breadcrumb"><a routerLink="/ruchika/grade3/scratch">Scratch roadmap</a><span>{{lesson.group}}</span><span>{{label(lesson)}}</span></div>
+    <section class="lesson-intro"><div><p class="eyebrow">{{lesson.concept}}</p><h1>{{lesson.title}}</h1><p>{{lesson.why}}</p><p class="goal"><strong>Your mission:</strong> {{lesson.goal}}</p></div><div class="downloads"><a [href]="'/scratch-tour/?lesson='+lesson.id" class="primary">Watch animated lesson</a><a [href]="file(lesson,'starter')" download class="secondary">Optional starter (.sb3)</a><a [href]="file(lesson,'example')" download class="secondary">Worked example (.sb3)</a><small>Start with a blank Scratch project. These optional files are for comparison only. Save your work before opening a different project.</small></div></section>
+    <div class="step-rail" aria-label="Lesson steps">
+      @for(s of lesson.steps; track $index){<button type="button" [class.selected]="stepIndex===$index" [attr.aria-current]="stepIndex===$index?'step':null" (click)="selectStep($index)"><span>{{$index+1}}</span><small>{{s.zone==='file'?'New':s.zone==='sprite'?'Sprite':s.zone==='stage'?'Test':s.zone}}</small></button>}
+    </div>
+    @if(currentStep; as s){
+      <div class="lesson-workspace">
+        <section class="action-panel" aria-labelledby="step-title"><div class="step-status"><span>STEP {{stepIndex+1}} / {{lesson.steps.length}}</span><span>{{actionType}}</span></div><progress [value]="stepIndex+1" [max]="lesson.steps.length"></progress><h2 id="step-title">{{s.action}}</h2><div class="where"><b>Find it in Scratch</b><span>{{cue}}</span></div><div class="expected"><strong>What you should see</strong><p>{{s.check}}</p></div><div class="step-actions"><button type="button" class="secondary" [disabled]="stepIndex===0" (click)="selectStep(stepIndex-1)">Previous</button><button type="button" class="primary" [disabled]="stepIndex===lesson.steps.length-1" (click)="selectStep(stepIndex+1)">Next step</button></div>
+          @if(stepIndex===lesson.steps.length-1){<div class="finished">Run your project in the real editor, then answer the check below.</div>}
+        </section>
+        <section class="editor-guide" aria-label="Scratch editor reference map"><div class="guide-title"><strong>Find it in the editor</strong><span>Illustrated guide · not the live editor</span></div>
+          <div class="editor-top"><span class="editor-brand">Scratch</span><span class="location file" [class.lit]="isActive('file')"><i>1</i> File ▾</span><span>Code</span><span>Costumes</span><span>Sounds</span></div>
+          <div class="editor-body"><div class="palette"><div class="area-label" [class.lit]="categories.includes(s.zone)"><i>3</i> Blocks</div>
+            @for(c of categories;track c){<span class="category" [class.lit]="isActive(c)"><i class="dot" [class]="color(c)"></i>{{c}}</span>}
+            @if(currentBlock;as b){<div class="palette-sample"><small>Find this block</small><div class="block" [class]="color(b.category)">{{b.label}}</div></div>}
+          </div><div class="code-area" [class.lit]="categories.includes(s.zone)"><div class="area-label"><i>4</i> Code area <small>{{s.zone==='file'?'Sprite1':activeScript?.sprite}}</small></div>
+            @if(s.zone==='file'||(s.zone==='sprite'&&stepIndex===1)){<p class="empty-code">Start with an empty code area.</p>} @else {
+            @if(activeScript; as script){@for(stack of script.stacks;track $index;let si=$index){<div class="stack" [class.current-stack]="si===selectedStack&&categories.includes(s.zone)">
+            @for(b of stack;track $index;let bi=$index){<div class="block" [class]="color(b.category)" [class.hat]="bi===0&&b.category==='Events'" [class.block-highlight]="isBlockActive(si,bi)">{{b.label}}
+              @if(b.body.length){<div class="nested">@for(child of b.body;track $index;let ci=$index){<div class="block" [class]="color(child.category)" [class.block-highlight]="isBlockActive(si,bi) && s.child===ci">{{child.label}}</div>}</div>}
+            </div>}
+            </div>}}
+            <span class="stack-label">Target code for {{activeScript?.sprite}} · build it one step at a time</span> }
+          </div>
+          <div class="stage-box"><div class="stage-tools" [class.lit]="isActive('stage')"><i>5</i><span class="flag">⚑</span><span class="stop">●</span> Stage</div>
+            <div class="mini-stage" [class.lit]="isActive('stage')">@if(s.zone==='file'||lesson.sprites.includes('Cat')){<img class="sprite-icon" src="/scratch-tour/sprites/cat.svg" alt="Cat sprite">}@if(s.zone!=='file'&&lesson.sprites.includes('Star')){<img class="sprite-icon" src="/scratch-tour/sprites/star.svg" alt="Star sprite">}@if(s.zone!=='file'&&lesson.sprites.includes('Robot')){<img class="sprite-icon" src="/scratch-tour/sprites/robot.svg" alt="Robot sprite">}</div>
+            <div class="area-label" [class.lit]="isActive('sprite')"><i>2</i> Sprites</div><div class="sprite-list">@if(s.zone==='file'){<span class="active-sprite">Sprite1 (Cat)</span>}@else{@for(sp of lesson.sprites;track sp){<span [class.active-sprite]="activeScript?.sprite===sp">{{sp}}</span>}}</div>
+          </div></div>
+          <div class="guide-bottom"><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer">Open actual Scratch editor ↗</a><span>Yellow outline = where to look now.</span></div>
+        </section>
+      </div>
+    }
+    <section class="knowledge"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>{{lesson.predict}}</h2><div class="choices">@for(choice of lesson.choices;track $index){<button type="button" [class.correct]="selectedAnswer===$index&&$index===lesson.correct" [class.incorrect]="selectedAnswer===$index&&$index!==lesson.correct" (click)="selectAnswer($index)">{{choice}}</button>}</div>@if(selectedAnswer!==null){<p role="status" class="feedback">{{selectedAnswer===lesson.correct? 'Correct! '+lesson.explain : 'Not quite. Try another answer.'}}</p>}</div><div class="challenge"><p class="eyebrow">MAKE IT YOUR OWN</p><h2>Try a change</h2><p>{{lesson.challenge}}</p><p>Predict first, change the block in Scratch, then test.</p></div></section>
+    <section class="finish"><div><strong>{{completed?'✓ Lesson marked complete':'Finished building and testing in Scratch?'}}</strong><p>Your progress stays in this browser, not in your Scratch account.</p></div><div><button type="button" class="secondary" [disabled]="completed||selectedAnswer!==lesson.correct" (click)="markDone()">{{completed?'Completed':'Mark complete'}}</button>@if(nextLesson;as next){<a routerLink="/ruchika/grade3/scratch" [queryParams]="{lesson:next.id}" class="primary">Next lesson</a>}@else{<a routerLink="/ruchika/grade3/scratch" class="primary">Back to roadmap</a>}</div></section>
+  }
+</main>

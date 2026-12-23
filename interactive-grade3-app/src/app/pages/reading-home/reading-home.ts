@@ -1,3 +1,4 @@
+import { ClassroomPractice } from '../classroom-practice/classroom-practice';
 import readingSourceCatalog from '../../data/reading-source-pages.data.json';
 import publisherCatalog from '../../data/reading-publisher-pages.data.json';
 import { ReadingSourceViewer, ReadingSourcePage } from './reading-source-viewer';
@@ -63,7 +64,7 @@ type StandardsDomainId = 'rl' | 'ri' | 'rf' | 'w' | 'sl' | 'l';
 
 @Component({
   selector: 'app-reading-home-page',
-  imports: [NgFor, NgIf, RouterLink, ReadingSourceViewer],
+  imports: [ClassroomPractice, NgFor, NgIf, RouterLink, ReadingSourceViewer],
   templateUrl: './reading-home.html',
   styleUrl: './reading-home.css'
 })

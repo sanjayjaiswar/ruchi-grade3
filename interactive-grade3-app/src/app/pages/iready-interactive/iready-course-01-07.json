@@ -1,0 +1,658 @@
+[
+  {
+    "lesson": 1,
+    "session": 1,
+    "title": "Zoom in to find 368",
+    "cue": "A library has 368 picture books. Which two tens surround the count?",
+    "model": {
+      "kind": "line",
+      "values": [
+        360,
+        370,
+        368,
+        370
+      ],
+      "variant": "round"
+    },
+    "teach": [
+      "The 36 full tens put 368 beyond 360, but short of 370.",
+      "Place the marker eight ones past 360 and two before 370.",
+      "Zoom out in your head: these tens themselves fall between 300 and 400."
+    ],
+    "challenge": "Place 368 on the line and identify the neighboring tens.",
+    "hint": "Look for a multiple of ten before and after the marker."
+  },
+  {
+    "lesson": 1,
+    "session": 2,
+    "title": "Read the halfway tick",
+    "cue": "A music club practices for 73 minutes. Find the nearest ten.",
+    "model": {
+      "kind": "line",
+      "values": [
+        70,
+        80,
+        73,
+        70
+      ],
+      "variant": "round"
+    },
+    "teach": [
+      "Mark the two tens: 70 and 80.",
+      "Halfway is 75. The marker for 73 lands to its left.",
+      "The shorter hop is three back to 70. To 80 is seven."
+    ],
+    "challenge": "Use the marker to choose the closer ten.",
+    "hint": "Find the halfway tick first."
+  },
+  {
+    "lesson": 1,
+    "session": 3,
+    "title": "Compare the neighboring hundreds",
+    "cue": "Use the line to estimate a display of 542 books to the nearest hundred.",
+    "model": {
+      "kind": "line",
+      "values": [
+        500,
+        600,
+        542,
+        500
+      ],
+      "variant": "round"
+    },
+    "teach": [
+      "Mark 500 and 600 as the neighboring hundreds.",
+      "Halfway is 550. The 542 marker stops before that halfway tick.",
+      "The trip back to 500 is 42 books, shorter than the 58 to 600."
+    ],
+    "challenge": "Choose the hundred that is closer to the marker.",
+    "hint": "Five tens past 500 would reach halfway. Here there are just four tens and two ones."
+  },
+  {
+    "lesson": 1,
+    "session": 4,
+    "title": "Make the halfway decision",
+    "cue": "A school collects 655 cans. Round that count to the nearest ten.",
+    "model": {
+      "kind": "line",
+      "values": [
+        650,
+        660,
+        655,
+        660
+      ],
+      "variant": "round"
+    },
+    "teach": [
+      "Place 655 between 650 and 660.",
+      "Look at both hops: each is five, so neither is shorter.",
+      "At an exact tie, use the greater ten. 655 rounds to 660."
+    ],
+    "challenge": "Show the two matching distances and choose the rounded ten.",
+    "hint": "When the marker is at the middle tick, use the tie rule."
+  },
+  {
+    "lesson": 2,
+    "session": 1,
+    "title": "Line up matching places",
+    "cue": "One table counted 143 buttons and another counted 216. Combine them.",
+    "model": {
+      "kind": "place",
+      "values": [
+        143,
+        216,
+        1
+      ],
+      "variant": "sum"
+    },
+    "teach": [
+      "Break apart 143 as 100 + 40 + 3 and 216 as 200 + 10 + 6.",
+      "Join flats to flats, rods to rods, and loose ones to loose ones.",
+      "Three hundreds, five tens, and nine ones make 359."
+    ],
+    "challenge": "Combine one place at a time, then read the total.",
+    "hint": "Read hundreds, tens, and then ones."
+  },
+  {
+    "lesson": 2,
+    "session": 2,
+    "title": "Bundle ten rods into a flat",
+    "cue": "Two albums hold 160 and 270 photos. Find the combined count.",
+    "model": {
+      "kind": "place",
+      "values": [
+        160,
+        270,
+        1
+      ],
+      "variant": "regroup"
+    },
+    "teach": [
+      "Join six tens and seven tens to make thirteen tens.",
+      "Exchange ten rods for one hundred flat and leave three rods behind.",
+      "Add the new flat to the three you had. Four hundreds and three tens make 430."
+    ],
+    "challenge": "Make the trade and show what stays in the tens column.",
+    "hint": "Ten rods have the same value as one hundred flat."
+  },
+  {
+    "lesson": 2,
+    "session": 3,
+    "title": "Follow two exchanges in the algorithm",
+    "cue": "Use blocks and written digits to add 268 and 157.",
+    "model": {
+      "kind": "place",
+      "values": [
+        268,
+        157,
+        1
+      ],
+      "variant": "regroup"
+    },
+    "teach": [
+      "Join 8 + 7 ones. Exchange ten for a rod and record 5 loose ones.",
+      "The new rod makes 12 tens. Exchange ten rods for a flat and leave two tens.",
+      "The trades leave four hundreds, two tens, and five ones: 425."
+    ],
+    "challenge": "Show where each traded bundle moves before recording the total.",
+    "hint": "Finish the ones trade before you count the tens."
+  },
+  {
+    "lesson": 2,
+    "session": 4,
+    "title": "Check the exact sum with an estimate",
+    "cue": "Two bins hold 286 and 467 craft sticks. Estimate first and find the exact sum.",
+    "model": {
+      "kind": "place",
+      "values": [
+        286,
+        467,
+        1
+      ],
+      "variant": "estimate"
+    },
+    "teach": [
+      "Round to 290 and 470. Expect about 760 sticks.",
+      "Now add the actual values. Exchange ten ones for a ten, then ten rods for a flat.",
+      "The exact sum is 753, seven below the estimate. Use 753 for the actual count."
+    ],
+    "challenge": "Compare the estimate to the exact sum.",
+    "hint": "Use the original addends when finding the exact count."
+  },
+  {
+    "lesson": 3,
+    "session": 1,
+    "title": "Remove blocks from matching places",
+    "cue": "A box holds 576 stickers. A class uses 241. Show what stays.",
+    "model": {
+      "kind": "place",
+      "values": [
+        576,
+        241,
+        -1
+      ],
+      "variant": "difference"
+    },
+    "teach": [
+      "Build 576 with five flats, seven rods, and six loose ones.",
+      "Remove two flats, four rods, and one loose one.",
+      "Three flats, three rods, and five ones remain: 335."
+    ],
+    "challenge": "Remove each place value and read the remainder.",
+    "hint": "Remove hundreds from hundreds, tens from tens, and ones from ones."
+  },
+  {
+    "lesson": 3,
+    "session": 2,
+    "title": "Trade into two smaller places",
+    "cue": "A hall has 364 seats and 187 are occupied. Find the empty seats.",
+    "model": {
+      "kind": "place",
+      "values": [
+        364,
+        187,
+        -1
+      ],
+      "variant": "regroup"
+    },
+    "teach": [
+      "Rename one ten as ten ones, so you have 14 ones before subtracting 7.",
+      "Trade one hundred for ten rods. You now have 15 tens before subtracting 8.",
+      "After removing one hundred as well, read one flat, seven rods, and seven ones: 177."
+    ],
+    "challenge": "Make both trades before removing 187.",
+    "hint": "A trade preserves the starting value."
+  },
+  {
+    "lesson": 3,
+    "session": 3,
+    "title": "Measure the gap by jumping forward",
+    "cue": "A counter goes from 168 to 207. How much did it increase?",
+    "model": {
+      "kind": "line",
+      "values": [
+        168,
+        207,
+        200,
+        207
+      ],
+      "variant": "subtract-jumps"
+    },
+    "teach": [
+      "Read the difference as the distance from 168 to 207. Start at 168.",
+      "Jump 32 to the friendly number 200, then move 7 more to 207.",
+      "The two jumps make 39 altogether, so 207 − 168 = 39."
+    ],
+    "challenge": "Use 200 to bridge the gap and combine the jumps.",
+    "hint": "Count to 170 and then to 200 if the first jump seems too large."
+  },
+  {
+    "lesson": 3,
+    "session": 4,
+    "title": "Record what the trade changes",
+    "cue": "Find 482 − 159. Match the changes to the written digits.",
+    "model": {
+      "kind": "place",
+      "values": [
+        482,
+        159,
+        -1
+      ],
+      "variant": "regroup"
+    },
+    "teach": [
+      "Two loose ones cannot cover nine. Rename one ten as ten ones.",
+      "Now remove 9 from 12 ones and 5 from the seven tens left.",
+      "Remove one hundred from four hundreds. The remaining places read 323."
+    ],
+    "challenge": "Follow one rod into the ones column and read the new tens digit.",
+    "hint": "The ten ones must come from a rod, not from an extra group."
+  },
+  {
+    "lesson": 3,
+    "session": 5,
+    "title": "Check the difference in reverse",
+    "cue": "A museum has 630 tickets and hands out 214. Find how many stay.",
+    "model": {
+      "kind": "place",
+      "values": [
+        630,
+        214,
+        -1
+      ],
+      "variant": "regroup"
+    },
+    "teach": [
+      "There are no loose ones. Exchange one rod for ten ones.",
+      "Remove four ones, one ten, and two hundreds. Read 416 from the blocks left.",
+      "Put back all 214 tickets to check: 416 + 214 returns to 630."
+    ],
+    "challenge": "Find how many tickets stay, then explain the add-back check.",
+    "hint": "Add back the whole 214, not just the ones digit."
+  },
+  {
+    "lesson": 4,
+    "session": 1,
+    "title": "Make packets of three",
+    "cue": "A craft table makes four packets with three beads in every packet.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        4,
+        3
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Make one packet of three; every packet must match.",
+      "Fill three more packets: 3 + 3 + 3 + 3.",
+      "Four equal groups of three make twelve beads. Write 4 × 3 = 12."
+    ],
+    "challenge": "Build all four packets and read the multiplication fact.",
+    "hint": "The first factor counts packets. The second counts beads per packet."
+  },
+  {
+    "lesson": 4,
+    "session": 2,
+    "title": "Read the two directions of an array",
+    "cue": "Cards are laid out in three rows with six cards in each row.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        3,
+        6
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Trace one row from left to right. It contains six cards.",
+      "Complete three rows with the columns lined up.",
+      "Three equal rows of six make 3 × 6 = 18 cards."
+    ],
+    "challenge": "Find the number without counting each card.",
+    "hint": "Skip-count 6, 12, 18 as each row is filled."
+  },
+  {
+    "lesson": 4,
+    "session": 3,
+    "title": "Match each factor to its meaning",
+    "cue": "Five art trays each hold four chalk sticks.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        5,
+        4
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Count the five trays before counting the sticks.",
+      "Build four in each tray and check that the trays match.",
+      "Five trays with four sticks each gives 5 × 4 = 20 sticks."
+    ],
+    "challenge": "Explain where both factors and the product appear in your trays.",
+    "hint": "The product counts every stick, not just the four in a tray."
+  },
+  {
+    "lesson": 5,
+    "session": 1,
+    "title": "Count finished bags of ten",
+    "cue": "Seven bags hold ten seed markers each.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        7,
+        10
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "One completed bag contains ten markers.",
+      "As you fill the bags, count 10, 20, 30, 40, 50, 60, 70.",
+      "Seven groups of ten gives 7 × 10 = 70."
+    ],
+    "challenge": "Count the markers by bags instead of ones.",
+    "hint": "Each finished bag adds ten markers."
+  },
+  {
+    "lesson": 5,
+    "session": 2,
+    "title": "Pair two fives to make ten",
+    "cue": "There are six rows of five tomato seedlings.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        6,
+        5
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Find the five seedlings in the first row.",
+      "Add equal rows and count 5, 10, 15, 20, 25, 30.",
+      "Every pair of rows makes ten. Six fives make three tens."
+    ],
+    "challenge": "Find the total using fives or pairs of fives.",
+    "hint": "Join each two five-seedling rows into a count of ten."
+  },
+  {
+    "lesson": 5,
+    "session": 3,
+    "title": "Count what's inside the empty groups",
+    "cue": "Six cups are on the table, but none has a marker inside.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        6,
+        0
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Count six cups. That is the number of groups, not the number of markers.",
+      "Look inside each cup: every group has zero markers.",
+      "Six groups of zero make zero. A single marker per cup would make six instead."
+    ],
+    "challenge": "Show six empty groups and count the markers.",
+    "hint": "The cups are not the objects being counted."
+  },
+  {
+    "lesson": 5,
+    "session": 4,
+    "title": "Use a double to count clips",
+    "cue": "Eight music stands have two clips each.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        8,
+        2
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Build one pair of clips per stand.",
+      "See two matching columns, each with eight clips.",
+      "Eight doubled makes sixteen. Both 8 × 2 and 2 × 8 count them."
+    ],
+    "challenge": "Build the pairs and use a double to find the total.",
+    "hint": "Count the first column of eight, then another matching eight."
+  },
+  {
+    "lesson": 6,
+    "session": 1,
+    "title": "Build four rows of six",
+    "cue": "Arrange tiles in four rows with six tiles in each row.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        4,
+        6
+      ],
+      "variant": "build"
+    },
+    "teach": [
+      "Fill a row with six tiles.",
+      "Complete four equal rows without gaps.",
+      "Count four groups of six, not 4 + 6. There are 24 tiles."
+    ],
+    "challenge": "Build the array and find its product.",
+    "hint": "Count six in each row; the width does not change."
+  },
+  {
+    "lesson": 6,
+    "session": 2,
+    "title": "Split three rows into one and two",
+    "cue": "Break apart 3 × 7 into familiar facts.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        3,
+        7,
+        1
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Put the split after the first row. The width stays seven.",
+      "The pieces have 1 × 7 = 7 and 2 × 7 = 14 objects.",
+      "The parts account for all the objects: 7 + 14 = 21."
+    ],
+    "challenge": "Show the two partial products that make 21.",
+    "hint": "Keep seven objects in each row on both sides of the divide."
+  },
+  {
+    "lesson": 6,
+    "session": 3,
+    "title": "Double a two-row array",
+    "cue": "Four rows of eight chairs are set out. Use a known two-row fact.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        4,
+        8,
+        2
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Put the divide after row two. The two parts match.",
+      "Each part holds 2 × 8 = 16 chairs.",
+      "Double 16 to make 32, which is 4 × 8."
+    ],
+    "challenge": "Show the total as two equal partial products.",
+    "hint": "Put the divider between rows, not between chairs in a row."
+  },
+  {
+    "lesson": 6,
+    "session": 4,
+    "title": "Turn six rows into two groups of three",
+    "cue": "Find 6 × 5 by combining two rectangles you already know.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        6,
+        5,
+        3
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Divide after row three, keeping five objects in each row.",
+      "Each side has three rows, or 3 × 5 = 15.",
+      "The six rows together hold 15 + 15 = 30."
+    ],
+    "challenge": "Build the two three-row pieces and add their counts.",
+    "hint": "Both pieces have the same height and width."
+  },
+  {
+    "lesson": 6,
+    "session": 5,
+    "title": "Find a four-row part and a two-row part",
+    "cue": "Six trays hold seven art stamps each. Split the six trays.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        6,
+        7,
+        4
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Split the trays into four and two.",
+      "The four trays have 28 stamps; the two have 14.",
+      "28 + 14 = 42. Every tray is counted once."
+    ],
+    "challenge": "Find both partial products before joining them.",
+    "hint": "Use 6 = 4 + 2, but keep seven stamps in every tray."
+  },
+  {
+    "lesson": 7,
+    "session": 1,
+    "title": "Add a row to a known fact",
+    "cue": "A game board uses seven rows of six counters. Start with six rows you know.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        7,
+        6,
+        6
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Find six rows of six above the divider: 36 counters.",
+      "One row of six remains below the divider.",
+      "The new row grows the total to 36 + 6 = 42."
+    ],
+    "challenge": "Show what the final row adds to the known fact.",
+    "hint": "Add six counters, not one, when you add a row."
+  },
+  {
+    "lesson": 7,
+    "session": 2,
+    "title": "Break seven into five and two",
+    "cue": "Seven rows hold eight cards each. Count five easy rows first.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        7,
+        8,
+        5
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Separate five rows from the remaining two.",
+      "The larger piece contains 40 cards and the smaller one contains 16.",
+      "Put them together: 40 + 16 = 56 cards."
+    ],
+    "challenge": "Build the five-row and two-row pieces and combine their totals.",
+    "hint": "The parts have different heights but the same width."
+  },
+  {
+    "lesson": 7,
+    "session": 3,
+    "title": "Turn eight rows into two fours",
+    "cue": "Eight rows hold six counters each. Double a four-row fact.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        8,
+        6,
+        4
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Separate the array between rows four and five.",
+      "Count 4 × 6 = 24 in either half.",
+      "Combine the same total twice: 24 + 24 = 48."
+    ],
+    "challenge": "Use one half to explain the count in the other half.",
+    "hint": "The divide line doesn't remove any counters."
+  },
+  {
+    "lesson": 7,
+    "session": 4,
+    "title": "Take a row away from ten",
+    "cue": "Find nine rows of seven by starting with ten rows of seven.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        9,
+        7
+      ],
+      "variant": "subtract"
+    },
+    "teach": [
+      "Ten rows of seven hold 70 counters.",
+      "Remove one whole row of seven; keep the other nine rows.",
+      "Subtract seven, not one: 70 − 7 = 63."
+    ],
+    "challenge": "Take away the extra row and read the product.",
+    "hint": "The removed row is a full group of seven."
+  },
+  {
+    "lesson": 7,
+    "session": 5,
+    "title": "Choose an easy split for nine rows",
+    "cue": "Nine shelves hold eight books each. Break the shelves into easy counts.",
+    "model": {
+      "kind": "groups",
+      "values": [
+        9,
+        8,
+        5
+      ],
+      "variant": "split"
+    },
+    "teach": [
+      "Split the shelves into five shelves and four shelves.",
+      "Find 5 × 8 = 40 and 4 × 8 = 32.",
+      "Add 40 + 32 = 72. Check that the picture still has nine shelves."
+    ],
+    "challenge": "Show that your two partial products account for all the books.",
+    "hint": "The split changes the calculation, not the number of books in any row."
+  }
+]

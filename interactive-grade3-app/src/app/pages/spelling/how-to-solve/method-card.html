@@ -1,0 +1,64 @@
+<article class="method" [class.lead]="lead()" [attr.data-kind]="method().kind">
+  <header>
+    <p class="tag">{{ label() }}</p>
+    <h3>{{ method().title }}</h3>
+    <p class="prompt">{{ method().action }}</p>
+  </header>
+  @if (isHunt) {
+    <div class="seek" aria-label="Practice word search">
+      @for (letter of hunt; track $index) {
+        <button type="button" [attr.aria-pressed]="search.has($index)"
+          [attr.aria-label]="letter + ', row ' + (1 + ($index - $index % 6) / 6) + ', column ' + (1 + $index % 6)"
+          (click)="mark($index)">{{ letter }}</button>
+      }
+    </div>
+    <button type="button" class="action" (click)="searchChecked = true">Check my path</button>
+    @if (searchChecked) {<p class="feedback" role="status">{{ searchCorrect ? 'Yes. Each letter touched the next one, in order.' : 'Start over at f, then follow o, r and k in the same row.' }}</p>}
+  } @else if (isCross) {
+    <div class="crossword" [class.cross-six]="method().before.startsWith('t ·')" aria-label="Practice crossword">
+      @if (method().before.startsWith('t ·')) {
+        <span class="grid-t">t</span><span class="grid-e">e</span><span class="grid-c">c</span><span class="cross-square">{{ revealed ? 'a' : '?' }}</span><span class="grid-last">t</span>
+      } @else {
+        <span class="cross-square">{{ revealed ? 'j' : '?' }}</span><span class="grid-e">o</span><span class="grid-last">k</span><span class="grid-four">e</span><span class="grid-down">a</span><span class="grid-bottom">r</span>
+      }
+    </div>
+  } @else {
+    <div class="sample before" aria-label="Starting example">
+      <span class="sample-label">{{ caption }}</span>
+      <div class="pieces">
+        @for (group of groups(method().before); track $index) {
+          <span class="piece">@for (part of group; track $index) {
+            <span [class.focus-part]="part.focus && (revealed || method().kind === 'sound')">{{ part.text }}</span>
+          }</span>
+        }
+      </div>
+    </div>
+  }
+  @if (method().options; as options) {
+    <div class="choices" aria-label="Try a choice">
+      @for (option of options; track option) {
+        <button type="button" [attr.aria-pressed]="chosen === option" (click)="chosen = option; revealed = isRight">{{ option }}</button>
+      }
+    </div>
+    @if (chosen && !isRight) {<p class="feedback" role="status">Not quite. Check the clue and try another.</p>}
+  }
+  <button type="button" [class.action]="!revealed" class="step" [attr.aria-expanded]="revealed" (click)="revealed = !revealed">
+    {{ revealed ? 'Reset example' : revealText }}
+  </button>
+  @if (revealed) {
+    <div class="sample after" aria-live="polite">
+      <span class="sample-label">{{ method().kind === 'plan' ? 'One way to plan' : 'What to notice' }}</span>
+      <div class="pieces">
+        @for (group of groups(method().after); track $index) {
+          <span class="piece" [style.--beat]="$index">@for (part of group; track $index) {
+            <span [class.focus-part]="part.focus">{{ part.text }}</span>
+          }</span>
+        }
+      </div>
+      <p>{{ method().why }}</p>
+    </div>
+  }
+  @if (method().kind === 'plan' && revealed) {
+    <label class="writing-note">Your own idea <input type="text" placeholder="A few words to get started" maxlength="120" [value]="draft" (input)="draft = $any($event.target).value"></label>
+  }
+</article>

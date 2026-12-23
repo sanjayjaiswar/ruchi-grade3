@@ -25,6 +25,9 @@ const grade3Routes: Routes = [
 export const routes: Routes = [
   { path: '', redirectTo: 'ruchika/grade3', pathMatch: 'full' },
   { path: 'ruchika/grade3', component: PortalHomePage },
+  { path: 'ruchika/grade3/weekly-practice', redirectTo: 'ruchika/grade3', pathMatch: 'full' },
+  { path: 'ruchika/grade3/weekly/2026-12-07', redirectTo: 'ruchika/grade3', pathMatch: 'full' },
+  { path: 'ruchika/grade3/scratch', title: 'Scratch Coding Lab', loadComponent: () => import('./pages/scratch/scratch').then(m => m.ScratchPage) },
   { path: 'ruchika/grade3/spelling/foundations', title: 'Grammar Foundations · Grade 3', data: { foundations: true }, loadComponent: () => import('./pages/spelling/spelling').then(m => m.SpellingPage) },
   { path: 'ruchika/grade3/spelling/lessons/:lessonNumber', title: 'Spelling lesson · Grade 3', loadComponent: () => import('./pages/spelling/spelling').then(m => m.SpellingPage) },
   { path: 'ruchika/grade3/spelling', title: 'Spelling · Grade 3', loadComponent: () => import('./pages/spelling/spelling').then(m => m.SpellingPage) },

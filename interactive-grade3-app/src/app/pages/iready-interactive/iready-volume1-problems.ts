@@ -4117,7 +4117,7 @@ const sourceProblems: readonly IReadySourceProblem[] = [
       { lead: 'Try It', prompt: 'Recover the obscured rectangular array.', lines: ['rows = ___', 'squares per row = ___', 'area = ___ square units'], answers: [['3'], ['5'], ['15']], openWorkspace: true },
       { lead: 'Look Ahead', prompt: 'Write both multiplication equations and connect length × width to area.', lines: ['3×5=___', '5×3=___'], answers: [['15'], ['15']] }
     ]),
-    solvedVisual: { title: 'Hidden squares recovered by structure', sourceNote: supplementalVisualNote, sections: [{ kind: 'array', label: 'Garden array', rows: 3, columns: 5, item: 'square', caption: 'The visible rows and columns determine the hidden squares: 3×5=15 square units.' }] }
+    solvedVisual: { title: 'Hidden squares recovered by structure', sourceNote: supplementalVisualNote, sections: [{ kind: 'array', label: 'Garden array · 3 rows of 5', rows: 3, columns: 5, item: 'square', unitModel: 'square-unit', teachingBuild: 'rows', caption: 'Each row adds 5 square units: 5, 10, 15. The missing squares do not change the row length. Count the squares inside, not the sides.' }] }
   },
   {
     key: 'v1-u3-l15-s1-prepare-practice', unit: 3, lesson: 15, session: 1, order: 2,
@@ -4140,7 +4140,7 @@ const sourceProblems: readonly IReadySourceProblem[] = [
       { lead: 'Try It', prompt: 'Find the area of the 4-centimeter by 2-centimeter rectangle.', lines: ['4×2=___', 'area = ___ square centimeters'], answers: [['8'], ['8']], openWorkspace: true },
       { lead: 'Model It', prompt: 'Relate 4 squares in a row and 2 squares in a column to the factors.', lines: ['length factor = ___', 'width factor = ___'], answers: [['4'], ['2']] }
     ]),
-    solvedVisual: { title: 'Dimensions become array factors', sourceNote: supplementalVisualNote, sections: [{ kind: 'array', label: '4 cm by 2 cm', rows: 2, columns: 4, item: 'square', caption: 'Two rows of four 1-centimeter squares give 4×2=8 square centimeters.' }] }
+    solvedVisual: { title: 'Dimensions become array factors', sourceNote: supplementalVisualNote, sections: [{ kind: 'array', label: '4 cm across · 2 cm down', rows: 2, columns: 4, item: 'square', unitModel: 'square-unit', teachingBuild: 'rows', caption: 'Each tile is 1 cm by 1 cm, so each covers 1 square centimeter. Two rows of four cover 8 square centimeters.' }] }
   },
   {
     key: 'v1-u3-l15-s2-connect-apply', unit: 3, lesson: 15, session: 2, order: 2,
@@ -4367,7 +4367,7 @@ const sourceProblems: readonly IReadySourceProblem[] = [
       { lead: 'Look Ahead 2b', prompt: 'There are 12 bananas with 6 in each bunch.', lines: ['___×6=12', '12÷6=___'], answers: [['2'], ['2']] }
     ]),
     solvedVisual: { title: 'Array and banana solutions', sourceNote: supplementalVisualNote, sections: [
-      { kind: 'array', label: 'Baseball array', rows: 5, columns: 8, item: 'circle', caption: 'Five rows of 8 make 40 baseballs.' },
+      { kind: 'array', label: 'Baseball array · 5 equal rows', rows: 5, columns: 8, item: 'circle', teachingBuild: 'rows', caption: 'Each row adds 8 baseballs: 8, 16, 24, 32, 40. If the total is missing, multiply 5 × 8. If the number in each of 5 rows is missing, divide 40 ÷ 5.' },
       { kind: 'equations', label: 'Related banana equations', lines: ['2×6=12 and 12÷2=6', '2×6=12 and 12÷6=2'] }
     ] }
   },
@@ -4392,8 +4392,8 @@ const sourceProblems: readonly IReadySourceProblem[] = [
       { lead: 'Try It', prompt: 'Share 24 corals equally among 4 tanks.', lines: ['4×c=24', '24÷4=c', 'c=___ corals'], answers: [['6'], ['6'], ['6']], openWorkspace: true }
     ]),
     solvedVisual: { title: 'Four equal coral groups', sourceNote: supplementalVisualNote, sections: [
-      { kind: 'array', label: 'Coral tanks', rows: 4, columns: 6, item: 'circle', caption: 'Four tanks with 6 corals each contain 24 corals.' },
-      { kind: 'equations', label: 'Related equations', lines: ['4×6=24', '24÷4=6'] }
+      { kind: 'array', label: 'Coral tanks · one tank per row', rows: 4, columns: 6, item: 'circle', teachingBuild: 'share', caption: 'Start with 24 corals and 4 tanks. Deal one coral to each tank per round. Six rounds use all 24, so each tank gets 6 corals.' },
+      { kind: 'equations', label: 'Find the missing group size', lines: ['24 ÷ 4 = 6 corals in each tank', '4 tanks × 6 corals in each = 24 corals'] }
     ] }
   },
   {
@@ -4695,7 +4695,7 @@ const sourceProblems: readonly IReadySourceProblem[] = [
       { lead: 'Try It', prompt: 'Use the 2-point key to find each teammate’s score.', lines: ['Abu = ___', 'Ode = ___', 'Gil = ___', 'Max = ___ points'], answers: [['2'], ['6'], ['10'], ['8']] },
       { lead: 'Look Ahead', prompt: 'State the matching bar-graph scale.', lines: ['scale = ___ points'], answers: [['2']], openWorkspace: true }
     ]),
-    solvedVisual: { title: 'Two graphs, one data set', sourceNote: supplementalVisualNote, sections: [{ kind: 'data-chart', chart: 'picture', label: 'Picture graph · Student p. 427', values: [{ label: 'Abu', value: 2 }, { label: 'Ode', value: 6 }, { label: 'Gil', value: 10 }, { label: 'Max', value: 8 }], unitSize: 2, keyLabel: 'Each symbol represents 2 points.' }, { kind: 'data-chart', chart: 'bar', label: 'Bar graph · Student p. 428', values: [{ label: 'Abu', value: 2 }, { label: 'Ode', value: 6 }, { label: 'Gil', value: 10 }, { label: 'Max', value: 8 }], maxValue: 10, axisTicks: [0, 2, 4, 6, 8, 10], unitSize: 2, scaleLabel: 'Number of points scored · 2 points per interval', caption: 'Both graphs show the same scores.' }] }
+    solvedVisual: { title: 'Two graphs, one data set', sourceNote: supplementalVisualNote, sections: [{ kind: 'data-chart', chart: 'picture', label: 'Picture graph · Student p. 427', values: [{ label: 'Abu', value: 2 }, { label: 'Ode', value: 6 }, { label: 'Gil', value: 10 }, { label: 'Max', value: 8 }], unitSize: 2, keyLabel: 'Each symbol represents 2 points.' }, { kind: 'data-chart', chart: 'bar', label: 'Bar graph · Student p. 428', values: [{ label: 'Abu', value: 2 }, { label: 'Ode', value: 6 }, { label: 'Gil', value: 10 }, { label: 'Max', value: 8 }], maxValue: 10, axisTicks: [0, 2, 4, 6, 8, 10], unitSize: 2, segmentByUnit: true, scaleLabel: 'One picture symbol = one bar segment = 2 points', caption: 'Gil has 5 symbols and 5 bar segments. Max has 4. The extra segment is 2 more points, not 1.' }] }
   },
   {
     key: 'v1-u3-l19-s1-prepare-practice', unit: 3, lesson: 19, session: 1, order: 2,

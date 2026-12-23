@@ -1,9 +1,10 @@
 import '@browser.style/analog-clock';
 import { NgClass, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
-import { AfterViewChecked, Component, ElementRef, Input, OnChanges } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, Input, OnChanges, OnDestroy } from '@angular/core';
 import { animate, stagger } from 'animejs';
 import { scaleLinear } from 'd3-scale';
 import { TimeBoardComponent } from '../time-board/time-board';
+import { readTryItWork, TryItChoices, writeTryItWork } from './try-it-saved-work';
 import type {
   ProblemVisualArraySection,
   ProblemVisualAdditionStudioSection,
@@ -48,13 +49,60 @@ import type {
   templateUrl: './problem-visual-workspace.html',
   styleUrl: './problem-visual-workspace.css'
 })
-export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChanges {
+export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChanges, OnDestroy {
   @Input({ required: true }) spec?: ProblemVisualSpec;
   @Input() mode: 'blank' | 'solved' = 'blank';
   @Input() stageLabel?: string;
   @Input() revealStage?: number;
+  @Input() replayRevision = 0;
   @Input() focusRevealStage = false;
   @Input() showValidation = false;
+  // Set only by the two i-Ready Try It views.
+  @Input() penLesson?: number;
+  @Input() penNotesOnly = false;
+  @Input() tryItSaveKey?: string;
+  saveStatus = '';
+  storageBusy = false;
+  private mountedSaveKey?: string;
+  private storageGeneration = 0;
+  private readonly markedCanvases = new WeakSet<HTMLCanvasElement>();
+
+  hasInlinePen = false;
+  readonly penColors = [
+    { name: 'Black', ink: '#202124' },
+    { name: 'Blue', ink: '#174ea6' },
+    { name: 'Green', ink: '#137333' },
+    { name: 'Red', ink: '#b3261e' },
+    { name: 'Purple', ink: '#681da8' },
+    { name: 'Orange', ink: '#a84600' }
+  ];
+  selectedPenColor = this.penColors[0].ink;
+
+  get penPractice(): boolean {
+    return this.mode === 'blank' && this.penLesson !== undefined;
+  }
+
+  get penSurface(): 'square' | 'dot' | 'writing' {
+    const lesson = this.penLesson ?? 0;
+    if ([14, 15, 16, 19, 26, 32, 33].includes(lesson)) return 'square';
+    if ([4, 5, 6, 7, 8, 10, 11, 17, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31].includes(lesson)) return 'dot';
+    return 'writing';
+  }
+
+  private hasResponseDrawing(sections: ProblemVisualSection[]): boolean {
+    return sections.some(section => {
+      switch (section.kind) {
+        case 'source-response-workspace':
+        case 'unit-form-workspace':
+          return section.parts.some(part => part.openWorkspace || part.sketchWorkspace);
+        case 'card-grid':
+          return section.cards.some(card => this.hasResponseDrawing(card.sections));
+        default:
+          return false;
+      }
+    });
+  }
+
   private animationSignature = '';
   private interactionSignature = '';
   private readonly interactiveMatchPairs = new Map<number, number>();
@@ -76,7 +124,7 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
   selectedExpressionTopIndex?: number;
   continuousMotionPaused = false;
 
-  constructor(private readonly elementRef: ElementRef<HTMLElement>) {}
+  constructor(private readonly elementRef: ElementRef<HTMLElement>, private readonly changeDetector: ChangeDetectorRef) {}
 
   visibleSections(sections: ProblemVisualSection[] = []): ProblemVisualSection[] {
     if (this.mode !== 'solved' || this.revealStage === undefined) {
@@ -90,7 +138,8 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
   }
 
   ngOnChanges(): void {
-    const nextSignature = `${this.mode}|${this.revealStage ?? 'all'}|${this.spec?.title ?? ''}|${this.spec?.sections.map((section) => section.kind).join(',') ?? ''}`;
+    this.hasInlinePen = this.penPractice && !this.penNotesOnly && this.hasResponseDrawing(this.spec?.sections ?? []);
+    const nextSignature = `${this.mode}|${this.revealStage ?? 'all'}|${this.spec?.title ?? ''}|${this.spec?.sections.map((section) => section.kind).join(',') ?? ''}|${this.tryItSaveKey ?? ''}`;
     if (nextSignature === this.interactionSignature) {
       return;
     }
@@ -106,13 +155,142 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
   ngAfterViewChecked(): void {
     this.updateLibraryClocks();
     this.updateInlineInputWidths();
+    this.restoreCurrentPractice();
     const signature = `${this.mode}|${this.revealStage ?? 'all'}|${this.spec?.title ?? ''}|${this.spec?.sections.map((section) => section.kind).join(',') ?? ''}`;
-    if (signature === this.animationSignature) {
+    const replaySignature = signature + '|' + this.replayRevision;
+    if (replaySignature === this.animationSignature) {
       return;
     }
 
-    this.animationSignature = signature;
+    this.animationSignature = replaySignature;
     queueMicrotask(() => this.playWorkspaceAnimation());
+  }
+
+  ngOnDestroy(): void { this.storageGeneration++; }
+
+  private practiceCanvases(): HTMLCanvasElement[] {
+    return Array.from(this.elementRef.nativeElement.querySelectorAll<HTMLCanvasElement>('canvas:not(app-time-board canvas)'));
+  }
+
+  private practiceFields(): Array<HTMLInputElement | HTMLTextAreaElement> {
+    return Array.from(this.elementRef.nativeElement.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input:not([type="range"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea'));
+  }
+
+  private practiceOwners(): object[] {
+    const owners: object[] = [];
+    const seen = new Set<object>();
+    const visit = (value: unknown) => {
+      if (!value || typeof value !== 'object' || seen.has(value)) return;
+      seen.add(value);
+      owners.push(value);
+      Object.values(value).forEach(visit);
+    };
+    visit(this.spec?.sections);
+    return owners;
+  }
+
+  private restoreCurrentPractice(): void {
+    const key = this.penPractice ? this.tryItSaveKey : undefined;
+    if (key === this.mountedSaveKey) return;
+    this.mountedSaveKey = key;
+    const generation = ++this.storageGeneration;
+    queueMicrotask(async () => {
+      if (generation !== this.storageGeneration) return;
+      this.saveStatus = '';
+      this.storageBusy = !!key;
+      if (!key) return;
+      const canvases = this.practiceCanvases();
+      const fields = this.practiceFields();
+      canvases.forEach(canvas => this.clearSketch(canvas));
+      fields.forEach(field => { field.value = ''; });
+      const owners = this.practiceOwners();
+      owners.forEach(owner => {
+        this.selectedArrayCells.delete(owner);
+        this.selectedFractionCells.delete(owner);
+        this.selectedOfficialHotspots.delete(owner);
+        this.selectedPerimeterSides.delete(owner);
+        this.selectedDataCells.delete(owner);
+        this.interactiveLinePlotCounts.delete(owner);
+      });
+      this.changeDetector.markForCheck();
+      try {
+        const saved = await readTryItWork(key);
+        if (!saved || generation !== this.storageGeneration) return;
+        saved.fields.forEach((value, index) => {
+          const field = fields[index];
+          if (!field || field.value) return;
+          field.value = value;
+          field.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        saved.matches.forEach(([top, bottom]) => this.interactiveMatchPairs.set(top, bottom));
+        saved.choices.forEach(({ owner, arrays, fractions, hotspots, perimeter, cells, plot }) => {
+          const item = owners[owner];
+          if (!item) return;
+          if (arrays) this.selectedArrayCells.set(item, new Set(arrays));
+          if (fractions) this.selectedFractionCells.set(item, new Set(fractions));
+          if (hotspots) this.selectedOfficialHotspots.set(item, new Set(hotspots));
+          if (perimeter) this.selectedPerimeterSides.set(item, new Set(perimeter));
+          if (cells) this.selectedDataCells.set(item, new Set(cells));
+          if (plot) this.interactiveLinePlotCounts.set(item, plot);
+        });
+        await Promise.all(saved.ink.map(async ({ index, image }) => {
+          const canvas = canvases[index];
+          if (!canvas) return;
+          const bitmap = await createImageBitmap(image);
+          try {
+            if (generation !== this.storageGeneration) return;
+            canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            this.markedCanvases.add(canvas);
+          } finally { bitmap.close(); }
+        }));
+        if (generation === this.storageGeneration) this.saveStatus = 'Saved work restored';
+      } catch {
+        if (generation === this.storageGeneration) this.saveStatus = 'Could not open saved work';
+      } finally {
+        if (generation === this.storageGeneration) {
+          this.storageBusy = false;
+          this.changeDetector.markForCheck();
+        }
+      }
+    });
+  }
+
+  async savePractice(): Promise<void> {
+    const key = this.mountedSaveKey;
+    if (!key || this.storageBusy) return;
+    const generation = this.storageGeneration;
+    this.storageBusy = true;
+    this.saveStatus = '';
+    try {
+      const fields = this.practiceFields().map(field => field.value);
+      const matches = Array.from(this.interactiveMatchPairs.entries());
+      const choices = this.practiceOwners().flatMap((item, owner): TryItChoices[] => {
+        const arrays = this.selectedArrayCells.get(item);
+        const fractions = this.selectedFractionCells.get(item);
+        const hotspots = this.selectedOfficialHotspots.get(item);
+        const perimeter = this.selectedPerimeterSides.get(item);
+        const cells = this.selectedDataCells.get(item);
+        const plot = this.interactiveLinePlotCounts.get(item);
+        return arrays?.size || fractions?.size || hotspots?.size || perimeter?.size || cells?.size || plot?.some(n => n !== 0)
+          ? [{ owner, arrays: arrays && [...arrays], fractions: fractions && [...fractions], hotspots: hotspots && [...hotspots],
+            perimeter: perimeter && [...perimeter], cells: cells && [...cells], plot: plot && [...plot] }] : [];
+      });
+      const images = this.practiceCanvases().map((canvas, index) => this.markedCanvases.has(canvas)
+        ? new Promise<{ index: number; image: Blob }>((resolve, reject) =>
+          canvas.toBlob(image => image ? resolve({ index, image }) : reject(new Error('Could not save ink')), 'image/png'))
+        : null);
+      const ink = await Promise.all(images.filter(image => image !== null));
+      await writeTryItWork(key, { fields, matches, choices, ink });
+      if (generation === this.storageGeneration) this.saveStatus = 'Saved on this device';
+    } catch {
+      if (generation === this.storageGeneration) this.saveStatus = 'Not saved. Browser storage is unavailable or full.';
+    } finally {
+      if (generation === this.storageGeneration) {
+        this.storageBusy = false;
+        this.changeDetector.markForCheck();
+      }
+    }
   }
 
   arraySection(section: ProblemVisualSection): ProblemVisualArraySection | undefined {
@@ -358,6 +536,7 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
   }
 
   startSketch(event: PointerEvent): void {
+    if (this.tryItSaveKey && this.storageBusy) return;
     const canvas = event.currentTarget as HTMLCanvasElement;
     canvas.setPointerCapture(event.pointerId);
     const context = canvas.getContext('2d');
@@ -368,7 +547,7 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
     context.lineWidth = 5;
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    context.strokeStyle = '#202124';
+    context.strokeStyle = this.penPractice ? this.selectedPenColor : this.penColors[0].ink;
   }
 
   continueSketch(event: PointerEvent): void {
@@ -379,6 +558,7 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
     const point = this.sketchPoint(canvas, event);
     context.lineTo(point.x, point.y);
     context.stroke();
+    this.markedCanvases.add(canvas);
   }
 
   finishSketch(event: PointerEvent): void {
@@ -393,6 +573,7 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
       return;
     }
     canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+    this.markedCanvases.delete(canvas);
   }
 
   clearSketchFromControl(event: Event): void {
@@ -989,6 +1170,8 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
     return item.valueLabel ?? '____';
   }
 
+  mathRow(cell: number, columns: number): number { return Math.floor(cell / columns); }
+
   chartBarWidth(section: ProblemVisualDataChartSection, item: ProblemVisualDataChartSection['values'][number]): string {
     if (this.mode === 'blank' && !section.showBlankValues) {
       return '0%';
@@ -1034,7 +1217,9 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
   private playWorkspaceAnimation(): void {
     const host = this.elementRef.nativeElement;
     const sections = Array.from(host.querySelectorAll<HTMLElement>('.visual-section'));
-    const arrayCells = Array.from(host.querySelectorAll<HTMLElement>('.visual-array span'));
+    const arrayCells = Array.from(host.querySelectorAll<HTMLElement>('.visual-array span:not([data-teaching-round])'));
+    const teachingCells = Array.from(host.querySelectorAll<HTMLElement>('[data-teaching-round]'));
+    const graphIntervals = Array.from(host.querySelectorAll<HTMLElement>('[data-graph-interval]'));
     const tapeParts = Array.from(host.querySelectorAll<HTMLElement>('.visual-tape span, .visual-fraction-strip span'));
     const matchCards = Array.from(host.querySelectorAll<HTMLElement>('.visual-expression-match-row span, .visual-expression-match-key span'));
     const tableRows = Array.from(host.querySelectorAll<HTMLElement>('.visual-data-row:not(.is-head)'));
@@ -1053,6 +1238,8 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
     const allAnimatedItems = [
       ...sections,
       ...arrayCells,
+      ...teachingCells,
+      ...graphIntervals,
       ...tapeParts,
       ...matchCards,
       ...tableRows,
@@ -1094,6 +1281,23 @@ export class ProblemVisualWorkspaceComponent implements AfterViewChecked, OnChan
         delay: stagger(16, { from: 'first' }),
         ease: 'out(3)'
       });
+    }
+
+    const groupByStage = (elements: HTMLElement[], attribute: string) => {
+      const groups = new Map<number, HTMLElement[]>();
+      for (const element of elements) {
+        const stage = Number(element.getAttribute(attribute));
+        const group = groups.get(stage) ?? [];
+        group.push(element);
+        groups.set(stage, group);
+      }
+      return groups;
+    };
+    for (const [round, cells] of groupByStage(teachingCells, 'data-teaching-round')) {
+      animate(cells, { opacity: [0.16, 1], duration: 220, delay: 80 + round * 175, ease: 'out(2)' });
+    }
+    for (const [interval, segments] of groupByStage(graphIntervals, 'data-graph-interval')) {
+      animate(segments, { opacity: [0, 1], scaleX: [0, 1], duration: 170, delay: 90 + interval * 160, ease: 'out(2)' });
     }
 
     if (sourceModelItems.length) {

@@ -198,6 +198,7 @@ export class App {
       }))
     )
   );
+  subjectChrome = typeof location !== 'undefined' && this.hasSubjectChrome(location.pathname);
   drawerCollapsed = true;
   activeModuleId = 'm1';
   activeLessonId = '';
@@ -205,7 +206,7 @@ export class App {
   private readonly expandedModules = new Set<string>(['m1']);
 
   constructor(private readonly router: Router) {
-    this.syncActiveRoute(this.router.url);
+    this.syncActiveRoute(typeof location !== 'undefined' ? location.pathname + location.search : this.router.url);
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => this.syncActiveRoute(event.urlAfterRedirects));
@@ -352,8 +353,13 @@ export class App {
     ]);
   }
 
+  private hasSubjectChrome(path: string): boolean {
+    return /^\/ruchika\/grade3\/(?:social-studies|spelling|scratch)(?:\/|$)/.test(path);
+  }
+
   private syncActiveRoute(url: string): void {
     const path = url.split(/[?#]/)[0];
+    this.subjectChrome = this.hasSubjectChrome(path);
     const parsedUrl = this.router.parseUrl(url);
     const moduleMatch = url.match(/\/modules\/(m\d+)/);
     const lessonMatch = url.match(/\/modules\/(m\d+)\/lessons\/(\d+)/);

@@ -1,5 +1,5 @@
-<div class="app-shell" [class.drawer-is-collapsed]="drawerCollapsed">
-  <header class="topbar">
+<div class="app-shell" [class.drawer-is-collapsed]="drawerCollapsed" [class.subject-chrome]="subjectChrome">
+  <header *ngIf="!subjectChrome" class="topbar">
     <div class="topbar-left">
       <button
         class="drawer-toggle"
@@ -83,7 +83,7 @@
   </header>
 
   <div class="app-layout">
-    <aside class="curriculum-drawer" aria-label="Curriculum navigation">
+    <aside *ngIf="!subjectChrome" class="curriculum-drawer" aria-label="Curriculum navigation">
       <div class="drawer-header">
         <a class="drawer-home" routerLink="/ruchika-grade3" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
           <span class="brand-mark">3</span>
@@ -95,6 +95,7 @@
       </div>
 
       <nav class="drawer-nav" aria-label="Modules and lessons">
+        <a class="lesson-link" href="#backups" data-site-backups>Backups</a>
         <section
           class="module-nav-group"
           *ngFor="let module of modules"

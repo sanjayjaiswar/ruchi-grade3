@@ -1,0 +1,645 @@
+[
+  {
+    "lesson": 16,
+    "session": 1,
+    "title": "Two colors, one mosaic",
+    "cue": "Blue and orange tiles meet along one edge.",
+    "model": {
+      "kind": "shape",
+      "variant": "composite",
+      "values": [
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "teach": [
+      "Find the seam. Both rectangles are three tiles tall.",
+      "Cover three columns in blue and two in orange. The colors do not change the size of a tile.",
+      "Combine 9 and 6: the whole mosaic covers 15 square units. Check by counting three rows of five."
+    ],
+    "challenge": "Build the two parts. Show two ways to count the entire mosaic.",
+    "hint": "Each row contains both colors: 3 + 2 = 5 tiles."
+  },
+  {
+    "lesson": 16,
+    "session": 2,
+    "title": "Join two bulletin boards",
+    "cue": "One board has four rows of four tiles; the other has four rows of three.",
+    "model": {
+      "kind": "shape",
+      "variant": "composite",
+      "values": [
+        4,
+        4,
+        4,
+        3
+      ]
+    },
+    "teach": [
+      "Mark each rectangle before counting.",
+      "Fit 16 tiles on the first board and 12 on the second without overlapping the boards.",
+      "The boards cover 28 square units altogether."
+    ],
+    "challenge": "Build both boards and explain why the shared edge is not counted twice.",
+    "hint": "The boards touch, but no tile belongs to both."
+  },
+  {
+    "lesson": 16,
+    "session": 3,
+    "title": "Tile an L-shaped stage",
+    "cue": "The main platform is four tiles by four. Its extension is two tiles by two.",
+    "model": {
+      "kind": "shape",
+      "variant": "composite",
+      "values": [
+        4,
+        4,
+        2,
+        2
+      ]
+    },
+    "teach": [
+      "Split the stage at the edge where the extension joins the main platform.",
+      "Cover the main platform with 16 square tiles and the extension with 4. Leave the missing corner empty.",
+      "Add only the covered parts: 16 + 4 = 20 square units."
+    ],
+    "challenge": "Build the two rectangles without filling the missing corner.",
+    "hint": "The short extension has only two rows."
+  },
+  {
+    "lesson": 16,
+    "session": 4,
+    "title": "Double-check an L-shaped floor",
+    "cue": "A 4-by-5 makerspace floor has a 2-by-2 alcove.",
+    "model": {
+      "kind": "shape",
+      "variant": "composite",
+      "values": [
+        4,
+        5,
+        2,
+        2
+      ]
+    },
+    "teach": [
+      "Identify the larger rectangular floor and the little alcove.",
+      "Count 20 tiles in the main part and 4 in the alcove.",
+      "Check the total of 24: a full 4-by-7 rectangle would cover 28, but 4 tiles of that rectangle are missing."
+    ],
+    "challenge": "Build the parts. Explain why counting a complete 4-by-7 rectangle gives too much area.",
+    "hint": "The imaginary full rectangle includes four tiles outside the floor."
+  },
+  {
+    "lesson": 17,
+    "session": 1,
+    "title": "Share apples among baskets",
+    "cue": "Share 20 apples equally among four baskets.",
+    "model": {
+      "kind": "groups",
+      "variant": "share",
+      "values": [
+        4,
+        5
+      ]
+    },
+    "teach": [
+      "Begin with all 20 apples and four empty baskets.",
+      "Share equally: every basket must receive the same number of apples.",
+      "Each basket holds five. Check that four groups of five use all 20."
+    ],
+    "challenge": "Share every apple with no extras. Report how many are in one basket.",
+    "hint": "Four is the number of baskets, not the number in one basket."
+  },
+  {
+    "lesson": 17,
+    "session": 2,
+    "title": "Pack equal seed packets",
+    "cue": "There are 30 seeds. Every full packet holds six.",
+    "model": {
+      "kind": "groups",
+      "variant": "pack",
+      "values": [
+        5,
+        6
+      ]
+    },
+    "teach": [
+      "Identify six as the size of one packet.",
+      "Make only full groups of six from the original pile.",
+      "Five packets use all the seeds. 30 ÷ 6 = 5 packets."
+    ],
+    "challenge": "Build packets of six and count how many fill up.",
+    "hint": "Six counts seeds per packet, not packets."
+  },
+  {
+    "lesson": 17,
+    "session": 3,
+    "title": "Arrange a choir for a photo",
+    "cue": "Thirty-five singers need to stand five to a row.",
+    "model": {
+      "kind": "groups",
+      "variant": "missing",
+      "values": [
+        7,
+        5
+      ]
+    },
+    "teach": [
+      "Build one row of five and keep that row size fixed.",
+      "Add full rows until all 35 singers have a place.",
+      "Seven rows use all 35. Seven is the missing factor in ? × 5 = 35."
+    ],
+    "challenge": "Build the array without changing the length of a row. How many rows are needed?",
+    "hint": "Count by fives after each full row."
+  },
+  {
+    "lesson": 17,
+    "session": 4,
+    "title": "Find the garden’s missing side",
+    "cue": "A rectangular garden covers 42 one-square-foot tiles in six rows.",
+    "model": {
+      "kind": "groups",
+      "variant": "area",
+      "values": [
+        6,
+        7
+      ]
+    },
+    "teach": [
+      "Use six rows because that dimension is known.",
+      "Complete the rows evenly using all 42 tiles.",
+      "Seven tiles fit across a row. That side measures seven feet, while the area is 42 square feet."
+    ],
+    "challenge": "Use all 42 tiles in six equal rows and report the missing side length.",
+    "hint": "Area counts tiles; side length counts tile edges along a side."
+  },
+  {
+    "lesson": 17,
+    "session": 5,
+    "title": "Use multiplication to check division",
+    "cue": "Share 32 markers equally among four tables.",
+    "model": {
+      "kind": "groups",
+      "variant": "share",
+      "values": [
+        4,
+        8
+      ]
+    },
+    "teach": [
+      "Make four equal groups from all 32 markers.",
+      "Each table receives eight markers, so 32 ÷ 4 = 8.",
+      "Check by multiplying: four tables × eight markers per table = 32 markers."
+    ],
+    "challenge": "Build the equal shares and write the multiplication fact that checks the result.",
+    "hint": "Multiply the number of tables by the number in each share."
+  },
+  {
+    "lesson": 19,
+    "session": 1,
+    "title": "Turn park votes into pictures",
+    "cue": "The park survey uses one picture to show three votes.",
+    "model": {
+      "kind": "graph",
+      "variant": "picture",
+      "values": [
+        3,
+        12,
+        9,
+        6
+      ],
+      "labels": [
+        "Kites",
+        "Swings",
+        "Slides"
+      ]
+    },
+    "teach": [
+      "Read the key before looking at the rows.",
+      "Count the four pictures for Kites. Each picture contributes three votes.",
+      "Four marks stand for 12 votes, twice as many as the six votes for Slides."
+    ],
+    "challenge": "Show how four marks for Kites stand for twelve votes.",
+    "hint": "Count 3, 6, 9, 12 rather than 1, 2, 3, 4."
+  },
+  {
+    "lesson": 19,
+    "session": 2,
+    "title": "Compare wildlife sightings",
+    "cue": "Each picture on the nature center’s graph stands for four animals.",
+    "model": {
+      "kind": "graph",
+      "variant": "picture",
+      "values": [
+        4,
+        8,
+        12,
+        20
+      ],
+      "labels": [
+        "Herons",
+        "Turtles",
+        "Ducks"
+      ]
+    },
+    "teach": [
+      "Use four animals for every picture.",
+      "Ducks have five pictures. Turtles have three pictures.",
+      "The two-picture difference stands for 2 × 4 = 8 animals."
+    ],
+    "challenge": "Compare Ducks and Turtles in animals rather than pictures.",
+    "hint": "Subtract 20 − 12 or multiply the two-picture gap by four."
+  },
+  {
+    "lesson": 19,
+    "session": 3,
+    "title": "Read the bar ends",
+    "cue": "The library counts returned books. The graph axis goes up in tens.",
+    "model": {
+      "kind": "graph",
+      "variant": "bars",
+      "values": [
+        10,
+        30,
+        60,
+        40
+      ],
+      "labels": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    "teach": [
+      "Start at zero and read each interval as ten books.",
+      "Tuesday reaches 60 and Wednesday reaches 40. Read the ends, not the widths.",
+      "Those two days account for 100 returns."
+    ],
+    "challenge": "Read the Tuesday and Wednesday bars and add their values.",
+    "hint": "Six intervals of ten and four intervals of ten make ten intervals."
+  },
+  {
+    "lesson": 19,
+    "session": 4,
+    "title": "Build a bar to its tick",
+    "cue": "An aquarium counts fish in three tanks and uses a scale of five.",
+    "model": {
+      "kind": "graph",
+      "variant": "bars",
+      "values": [
+        5,
+        10,
+        25,
+        15
+      ],
+      "labels": [
+        "River",
+        "Reef",
+        "Lagoon"
+      ]
+    },
+    "teach": [
+      "Make each interval the same size: 0, 5, 10, 15, 20, 25.",
+      "Draw Reef’s bar to 25 by counting five intervals from zero.",
+      "On that same scale, Lagoon reaches 15 and River reaches 10."
+    ],
+    "challenge": "Build the Reef bar and explain why its length is five intervals.",
+    "hint": "Count the spaces between tick marks, not the six tick labels."
+  },
+  {
+    "lesson": 19,
+    "session": 5,
+    "title": "One data set, two graphs",
+    "cue": "Three teams record finished drills. One picture or interval stands for two.",
+    "model": {
+      "kind": "graph",
+      "variant": "both",
+      "values": [
+        2,
+        8,
+        14,
+        10
+      ],
+      "labels": [
+        "Bears",
+        "Owls",
+        "Foxes"
+      ]
+    },
+    "teach": [
+      "Use two drills per picture to read the three totals.",
+      "Match each picture to a two-drill interval on the bar graph.",
+      "Owls and Foxes together finished 14 + 10 = 24 drills."
+    ],
+    "challenge": "Compare both graph styles and check that Owls shows fourteen either way.",
+    "hint": "Seven pictures match seven intervals of two."
+  },
+  {
+    "lesson": 20,
+    "session": 1,
+    "title": "Make one sixth of a banner",
+    "cue": "A banner strip is one whole.",
+    "model": {
+      "kind": "fraction",
+      "variant": "strip",
+      "values": [
+        1,
+        6
+      ]
+    },
+    "teach": [
+      "Look at the full strip from end to end.",
+      "Partition that whole into six equal lengths and shade one.",
+      "One of six equal pieces is one sixth. A different single piece has the same share."
+    ],
+    "challenge": "Build six equal sections and show one sixth.",
+    "hint": "The six counts equal sections in the whole."
+  },
+  {
+    "lesson": 20,
+    "session": 2,
+    "title": "Shade three mural panels",
+    "cue": "A mural strip has eight equal panels.",
+    "model": {
+      "kind": "fraction",
+      "variant": "strip",
+      "values": [
+        3,
+        8
+      ]
+    },
+    "teach": [
+      "Count all eight panels before choosing what to shade.",
+      "Choose three of the eight same-size parts.",
+      "The numerator is three; the denominator is eight. Read three eighths."
+    ],
+    "challenge": "Shade three parts without changing the whole.",
+    "hint": "The unshaded parts still count toward the denominator."
+  },
+  {
+    "lesson": 20,
+    "session": 3,
+    "title": "Check for equal area",
+    "cue": "Can two parts of a strip stand for two fourths?",
+    "model": {
+      "kind": "fraction",
+      "variant": "strip",
+      "values": [
+        2,
+        4
+      ]
+    },
+    "teach": [
+      "Identify the whole. Look at the sizes of the four parts, not just the lines.",
+      "Verify that each part has equal area, then shade two.",
+      "Two equal parts in this four-part whole make two fourths. Two unequal pieces would not prove that fraction."
+    ],
+    "challenge": "Build two fourths, then explain why a cut that makes one piece larger would not work.",
+    "hint": "A denominator counts equal parts of the same whole."
+  },
+  {
+    "lesson": 21,
+    "session": 1,
+    "title": "Turn fourths into equal steps",
+    "cue": "A one-unit trail is divided into four equal sections.",
+    "model": {
+      "kind": "fraction",
+      "variant": "line",
+      "values": [
+        1,
+        4
+      ]
+    },
+    "teach": [
+      "The distance from 0 to 1 is the whole trail.",
+      "Match each fourth of the whole to one interval between marks.",
+      "After one interval from zero you reach one fourth."
+    ],
+    "challenge": "Place a marker exactly one fourth of the way from zero to one.",
+    "hint": "Your first jump ends at the first interior mark."
+  },
+  {
+    "lesson": 21,
+    "session": 2,
+    "title": "Walk three sixths",
+    "cue": "One lap from 0 to 1 has six equal intervals.",
+    "model": {
+      "kind": "fraction",
+      "variant": "line",
+      "values": [
+        3,
+        6
+      ]
+    },
+    "teach": [
+      "Count six spaces, not six tick marks.",
+      "Start at zero and walk three distances of one sixth.",
+      "The third endpoint is three sixths. It is also halfway along the whole."
+    ],
+    "challenge": "Find the end of the third interval and name it in sixths.",
+    "hint": "Zero is the start, not your first jump."
+  },
+  {
+    "lesson": 21,
+    "session": 3,
+    "title": "Prove five eighths",
+    "cue": "A trail has eight equal intervals from zero to one.",
+    "model": {
+      "kind": "fraction",
+      "variant": "line",
+      "values": [
+        5,
+        8
+      ]
+    },
+    "teach": [
+      "Locate 0 and 1 to make the whole clear.",
+      "Count eight equal spaces in the whole; move five of those spaces from 0.",
+      "The endpoint is five eighths, one interval right of halfway."
+    ],
+    "challenge": "Place five eighths and prove the location by counting from zero.",
+    "hint": "Locate four eighths, then jump one more space."
+  },
+  {
+    "lesson": 22,
+    "session": 1,
+    "title": "A half and four eighths",
+    "cue": "Two ribbon strips are the same length. One is split into halves and one into eighths.",
+    "model": {
+      "kind": "fraction",
+      "variant": "equivalent",
+      "values": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "teach": [
+      "Line up the two whole strips from the same start.",
+      "Shade one half above and four eighths below.",
+      "The shaded ends meet at the same point, so the fractions are equivalent."
+    ],
+    "challenge": "Cover the same length in two ways and identify the meeting point.",
+    "hint": "Compare shaded length, not the number of pieces."
+  },
+  {
+    "lesson": 22,
+    "session": 2,
+    "title": "Give one point two names",
+    "cue": "Compare one third and two sixths using the same whole.",
+    "model": {
+      "kind": "fraction",
+      "variant": "equivalent",
+      "values": [
+        1,
+        3,
+        2,
+        6
+      ]
+    },
+    "teach": [
+      "Mark one of three equal parts from the left end.",
+      "Split all thirds in half. The same point now lies two pieces from the start.",
+      "That point can be labeled one third or two sixths."
+    ],
+    "challenge": "Repartition thirds without extending the shaded amount. Name the result.",
+    "hint": "The whole now has six parts, with two shaded."
+  },
+  {
+    "lesson": 22,
+    "session": 3,
+    "title": "Test an almost-right claim",
+    "cue": "Does one half equal three eighths?",
+    "model": {
+      "kind": "fraction",
+      "variant": "compare",
+      "values": [
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    "teach": [
+      "Align same-length strips. Shade one half in the first.",
+      "Shade three eighths in the other and compare where the shading stops.",
+      "Three eighths falls one eighth short of the half. Four eighths would match."
+    ],
+    "challenge": "Reject or accept the claim, then name the fraction in eighths that matches the half.",
+    "hint": "Compare the endpoints from the same start."
+  },
+  {
+    "lesson": 23,
+    "session": 1,
+    "title": "Split every third in two",
+    "cue": "Two thirds of a window strip are colored.",
+    "model": {
+      "kind": "fraction",
+      "variant": "equivalent",
+      "values": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "teach": [
+      "Build a whole made of three equal pieces and shade two.",
+      "Split all three pieces in two, including the unshaded piece.",
+      "Four of six smaller pieces are colored. The amount did not change."
+    ],
+    "challenge": "Repartition into sixths while keeping the same amount colored.",
+    "hint": "Both the shaded-piece count and the whole-piece count double."
+  },
+  {
+    "lesson": 23,
+    "session": 2,
+    "title": "Find the same endpoint in eighths",
+    "cue": "Start with three fourths of a whole.",
+    "model": {
+      "kind": "fraction",
+      "variant": "equivalent",
+      "values": [
+        3,
+        4,
+        6,
+        8
+      ]
+    },
+    "teach": [
+      "Mark the endpoint after three of the four equal spaces.",
+      "Halve every fourth to make eighths. Keep the endpoint fixed.",
+      "The same endpoint is now six of eight equal spaces from zero."
+    ],
+    "challenge": "Show the unchanged endpoint in both fourths and eighths.",
+    "hint": "Each fourth becomes two eighths."
+  },
+  {
+    "lesson": 23,
+    "session": 3,
+    "title": "Count fifths across two wholes",
+    "cue": "Each of two equal trays has five same-size portions.",
+    "model": {
+      "kind": "fraction",
+      "variant": "beyond",
+      "values": [
+        10,
+        5
+      ]
+    },
+    "teach": [
+      "Build two equal whole trays. One whole contains five fifths.",
+      "Count five fifths in the first tray and five in the second.",
+      "Ten fifths is two wholes. The denominator still tells the count in one whole."
+    ],
+    "challenge": "Fill two whole trays and name the amount in fifths.",
+    "hint": "The denominator is five, not ten: five parts fill one tray."
+  },
+  {
+    "lesson": 23,
+    "session": 4,
+    "title": "Name two wholes with denominator one",
+    "cue": "Each full art board counts as one whole.",
+    "model": {
+      "kind": "fraction",
+      "variant": "beyond",
+      "values": [
+        2,
+        1
+      ]
+    },
+    "teach": [
+      "Treat one board as one part of size 1.",
+      "Use two complete boards without subdividing either.",
+      "Two parts of one whole each is 2/1, or 2."
+    ],
+    "challenge": "Build two whole units and write the fraction with denominator 1.",
+    "hint": "The denominator of 1 means one piece makes a whole."
+  },
+  {
+    "lesson": 23,
+    "session": 5,
+    "title": "Choose a name for one half",
+    "cue": "A friend says three sixths is another name for one half. Check.",
+    "model": {
+      "kind": "fraction",
+      "variant": "equivalent",
+      "values": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    "teach": [
+      "Align equal-size wholes and shade one of the two parts in the first.",
+      "Shade three of six equal parts in the second.",
+      "The shaded ends line up, proving one half equals three sixths."
+    ],
+    "challenge": "Show both fractions and point at the evidence for equivalence.",
+    "hint": "Use the common endpoint, not just the written numbers."
+  }
+]

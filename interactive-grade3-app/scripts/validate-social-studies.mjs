@@ -171,6 +171,9 @@ function loadBundle() {
     activities: load('social-studies.activities.ts').SOCIAL_STUDIES_ACTIVITIES,
     timelines: load('social-studies.activities.ts').SOCIAL_STUDIES_HISTORY_TIMELINES,
     plans: readiness.SOCIAL_STUDIES_READINESS,
+    stories: load('social-studies.stories.ts').SOCIAL_STUDIES_STORIES,
+    visualModels: load('social-studies-visuals.ts').SOCIAL_VISUAL_MODELS,
+    media: load('social-studies-visuals.ts').SOCIAL_LESSON_MEDIA,
     daily: readiness.SOCIAL_STUDIES_DAILY_PLAN
   };
 }
@@ -354,6 +357,45 @@ function validateBundle(bundle) {
     const expectedHref = `/ruchika/grade3/social-studies/chapters/${chapter}?standard=${item.code}`;
     if (item.href !== expectedHref) fail(`daily[${index}].href`, 'link must open the exact standard in its chapter');
   });
+  const storyAssets = new Set();
+  for (const code of expectedCodes) {
+    const topic = bundle.stories[code];
+    if (!topic) { fail('story.' + code, 'missing illustrated opening'); continue; }
+    for (const field of ['title','hook','question','answer']) text(topic[field], 'story.' + code + '.' + field);
+    array(topic.observations, 'story.' + code + '.observations', 2).forEach((point, index) => {
+      text(point.title, 'story.' + code + '.observation title ' + index, 3);
+      text(point.text, 'story.' + code + '.observation text ' + index);
+    });
+    const artwork = '/assets/social-studies/lesson-illustrations/' + code + '.svg';
+    if (topic.picture?.url !== artwork) fail('story.' + code, 'illustration does not match its active lesson');
+    if (!topic.picture?.source?.url?.startsWith('https://')) fail('story.' + code, 'missing a separate evidence URL');
+    const file = path.join(appRoot, 'public', artwork);
+    const svg = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    if (!svg.startsWith('<svg') || storyAssets.has(svg)) fail('story.' + code, 'must have a unique bundled SVG');
+    storyAssets.add(svg);
+  }
+  const visualModes = new Set(['river', 'build', 'timeline', 'compare', 'ruler', 'choice']);
+  for (const code of expectedCodes) {
+    const model = bundle.visualModels[code];
+    if (!visualModes.has(model?.mode)) fail('visual.' + code, 'missing a supported teaching model');
+    if (model?.bounds) {
+      if (model.bounds.length !== bundle.stories[code]?.observations.length) fail('visual.' + code, 'has a missing diagram region');
+      for (const region of model.bounds) {
+        const [x, y, w, h] = region.split(' ').map(Number);
+        if (![x,y,w,h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 864 || y + h > 302) fail('visual.' + code, 'diagram region is outside source artwork');
+      }
+    }
+  }
+  const mediaUrls = new Set();
+  for (const [code, entries] of Object.entries(bundle.media)) {
+    if (!expectedCodes.includes(code)) fail('media.' + code, 'points at an unknown lesson');
+    for (const entry of entries) {
+      text(entry.prompt, 'media.' + code + '.observation prompt');
+      text(entry.provider, 'media.' + code + '.publisher');
+      if (!/^https:\/\//.test(entry.url) || mediaUrls.has(entry.url)) fail('media.' + code, 'needs a unique linked publisher URL');
+      mediaUrls.add(entry.url);
+    }
+  }
   return failures;
 }
 
@@ -382,6 +424,10 @@ function validateDelivery() {
 
 function selfTest(bundle) {
   const fixtures = [
+    ['wrong visual region', copy => { copy.visualModels['3.4.5'].bounds[0] = '800 50 90 125'; }],
+    ['insecure media link', copy => { copy.media['3.1.2'][0].url = 'http://example.com'; }],
+    ['missing illustrated opening', copy => { delete copy.stories['3.2.3']; }],
+    ['wrong opening illustration', copy => { copy.stories['3.1.1'].picture.url = copy.stories['3.1.2'].picture.url; }],
     ['missing standard', copy => { delete copy.plans['3.2.3']; }],
     ['wrong standard', copy => { copy.plans['3.9.9'] = copy.plans['3.1.1']; }],
     ['invalid answer index', copy => { copy.plans['3.1.1'].checks[0].correctIndex = 99; }],
@@ -426,7 +472,7 @@ try {
     process.exitCode = 1;
   } else {
     const checks = Object.values(bundle.plans).reduce((count, plan) => count + plan.checks.length, 0);
-    console.log(`PASS: five chapters, 19 legacy lessons/explorations/activities, 19 complete teaching plans, ${checks} lesson checks, and seven exact daily links.`);
+    console.log(`PASS: five chapters, 19 legacy lessons/explorations/activities, 19 illustrated openings, 19 complete teaching plans, ${checks} lesson checks, and seven exact daily links.`);
     console.log('PASS: reviewed legacy answers, scope-preservation contracts, source types/HTTPS, visuals, teacher models, and no-PDF delivery structure.');
     if (process.argv.includes('--self-test')) console.log(`PASS: ${selfTest(bundle)} deliberately invalid fixtures rejected; valid candidate accepted first.`);
     console.log('LIMIT: this script does not replace independent curriculum/source review, an optimized Angular build, or live browser validation.');

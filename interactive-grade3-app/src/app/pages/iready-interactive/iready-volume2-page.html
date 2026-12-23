@@ -1,13 +1,23 @@
 <main class="v2-page" [class.focused-view]="lessonFocus || libraryFocus">
-  <header class="v2-header">
+  <header class="v2-header" [class.lesson-top-header]="lessonFocus">
     <a class="v2-brand" routerLink="/ruchika/grade3/iready-interactive/volumes/2">
       <span aria-hidden="true">iR+</span>
       <span><strong>i-Ready Interactive</strong><small>Grade 3 · Student Worktext Volume 2</small></span>
     </a>
+    <div *ngIf="lessonFocus" class="lesson-location" role="status" aria-label="Current book location">
+      <span class="location-book">Volume 2 · {{ currentEditionBook }}</span>
+      <div class="location-position">
+        <span class="location-lesson">Lesson {{ selectedLesson.number }}</span>
+        <span class="location-divider" aria-hidden="true">·</span>
+        <span class="location-session">Session {{ selectedSessionNumber }}</span>
+        <span *ngIf="currentEditionPageLabel as page" class="location-page">{{ page.replace('Reader p. ', 'Reader page ').replace('p. ', 'Page ') }}</span>
+      </div>
+    </div>
     <nav aria-label="i-Ready Interactive navigation">
-      <a routerLink="/ruchika/grade3/iready-interactive">Volume 1</a>
+      <a routerLink="/ruchika/grade3/iready-interactive">All lessons</a>
       <a class="active" routerLink="/ruchika/grade3/iready-interactive/volumes/2">Volume 2</a>
       <a class="home-link grade-home-link" routerLink="/ruchika/grade3" aria-label="Grade 3 home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" /></svg>Home</a>
+      <a href="#backups" data-site-backups>Backups</a>
     </nav>
   </header>
 
@@ -106,17 +116,29 @@
 
   <ng-container *ngIf="lessonFocus">
     <nav class="focus-nav compact-lesson-navigation" aria-label="Current Volume 2 lesson navigation">
-      <a [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/units', selectedUnit.number]">Unit {{ selectedUnit.number }}</a>
-      <div><strong>Volume 2 · Unit {{ selectedUnit.number }} · Lesson {{ selectedLesson.number }}</strong></div>
+      <a [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/units', selectedUnit.number]" class="lesson-unit-link">Unit {{ selectedUnit.number }} overview</a>
       <div class="session-tabs compact-session-tabs" role="group" [style.--session-count]="activeSessions.length" aria-label="Official sessions">
         <button *ngFor="let session of activeSessions" type="button" (click)="selectSession(session.session)" [class.active]="session.session === selectedSessionNumber" [attr.aria-pressed]="session.session === selectedSessionNumber">
-          <span>Session {{ session.session }}</span><strong>{{ session.phase }}</strong><small>pp. {{ session.printedPages }}</small>
+          <span class="session-card-line"><span *ngIf="session.session === selectedSessionNumber" class="selection-mark" aria-hidden="true">✓ </span><span class="session-label-wide">Session {{ session.session }}</span><span class="session-label-mini">S{{ session.session }}</span><strong>{{ session.phase }}</strong></span><small>pp. {{ session.printedPages }}</small>
         </button>
       </div>
-      <div><a *ngIf="previousLesson as lesson" [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/lessons', lesson.number]">Previous</a><a *ngIf="nextLesson as lesson" [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/lessons', lesson.number]">Next</a></div>
+      <div *ngIf="previousLesson || nextLesson" class="adjacent-lesson-links" role="group" aria-label="Previous and next lessons">
+        <a
+          *ngIf="previousLesson as lesson"
+          class="adjacent-lesson-link"
+          [routerLink]="[adjacentLessonRoute(lesson), lesson.number]"
+          [attr.aria-label]="'Previous lesson: Lesson ' + lesson.number + ', ' + lesson.title"
+          [title]="'Previous lesson: ' + lesson.title">←</a>
+        <a
+          *ngIf="nextLesson as lesson"
+          class="adjacent-lesson-link"
+          [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/lessons', lesson.number]"
+          [attr.aria-label]="'Next lesson: Lesson ' + lesson.number + ', ' + lesson.title"
+          [title]="'Next lesson: ' + lesson.title">→</a>
+      </div>
     </nav>
 
-    <section class="lesson-workspace">
+    <section class="lesson-workspace" [class.try-it-layout]="lessonView === 'try'" [class.try-activities-collapsed]="lessonView === 'try' && tryActivitiesCollapsed">
       <div class="compact-lesson-command has-visual-lab">
         <div class="compact-lesson-identity">
           <header class="lesson-title">
@@ -125,18 +147,18 @@
         </div>
 
         <nav class="v2-lesson-view-tabs compact-view-tabs with-area-lab with-math-story"  role="tablist" aria-label="Teaching and exact edition views">
-          <button type="button" role="tab" (click)="selectLessonView('teaching')" [class.active]="lessonView === 'teaching'" [attr.aria-selected]="lessonView === 'teaching'"><strong>Visual Teaching</strong><small>Solved model</small></button>
-          <button type="button" role="tab" (click)="selectLessonView('try')" [class.active]="lessonView === 'try'" [attr.aria-selected]="lessonView === 'try'"><strong>Try It</strong><small>Blank workspace</small></button>
-          <button type="button" role="tab" (click)="selectLessonView('student')" [class.active]="lessonView === 'student'" [attr.aria-selected]="lessonView === 'student'"><strong>Student Worktext</strong><small>Official p. {{ selectedActivity.printedPage }}</small></button>
-          <button type="button" role="tab" (click)="selectLessonView('teacher')" [class.active]="lessonView === 'teacher'" [attr.aria-selected]="lessonView === 'teacher'"><strong>Teacher Guide</strong><small>Viewer p. {{ selectedActivity.teacherViewerPage }}</small></button>
-          <button type="button" role="tab" (click)="selectLessonView('lab')" [class.active]="lessonView === 'lab'" [attr.aria-selected]="lessonView === 'lab'"><strong>Visual Lab</strong><small>Build and explain</small></button>
-          <button id="fraction-story-tab" type="button" role="tab" [attr.aria-controls]="selectedLessonNumber === 21 ? 'fraction-story-panel' : null" (click)="selectLessonView('story')" [class.active]="lessonView === 'story'" [attr.aria-selected]="lessonView === 'story'"><strong>Math Stories</strong><small>Watch and learn</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('teaching')" [class.active]="lessonView === 'teaching'" [attr.aria-selected]="lessonView === 'teaching'"><strong><span *ngIf="lessonView === 'teaching'" class="selection-mark" aria-hidden="true">✓ </span>Visual Teaching</strong><small>Solved model</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('try')" [class.active]="lessonView === 'try'" [attr.aria-selected]="lessonView === 'try'"><strong><span *ngIf="lessonView === 'try'" class="selection-mark" aria-hidden="true">✓ </span>Try It</strong><small>Blank workspace</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('student')" [class.active]="lessonView === 'student'" [attr.aria-selected]="lessonView === 'student'"><strong><span *ngIf="lessonView === 'student'" class="selection-mark" aria-hidden="true">✓ </span>Student Worktext</strong><small>Official p. {{ selectedActivity.printedPage }}</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('teacher')" [class.active]="lessonView === 'teacher'" [attr.aria-selected]="lessonView === 'teacher'"><strong><span *ngIf="lessonView === 'teacher'" class="selection-mark" aria-hidden="true">✓ </span>Teacher Guide</strong><small>Viewer p. {{ selectedActivity.teacherViewerPage }}</small></button>
+          <button type="button" role="tab" (click)="selectLessonView('lab')" [class.active]="lessonView === 'lab'" [attr.aria-selected]="lessonView === 'lab'"><strong><span *ngIf="lessonView === 'lab'" class="selection-mark" aria-hidden="true">✓ </span>Visual Lab</strong><small>Build and explain</small></button>
+          <button id="fraction-story-tab" type="button" role="tab" [attr.aria-controls]="selectedLessonNumber === 21 ? 'fraction-story-panel' : null" (click)="selectLessonView('story')" [class.active]="lessonView === 'story'" [attr.aria-selected]="lessonView === 'story'"><strong><span *ngIf="lessonView === 'story'" class="selection-mark" aria-hidden="true">✓ </span>Math Stories</strong><small>Watch and learn</small></button>
         </nav>
       </div>
 
       <section class="session-stage compact-session-content">
         <div class="session-learning-layout">
-          <aside class="activity-rail" aria-label="Session activities">
+          <aside class="activity-rail" id="try-it-volume2-activity-list" aria-label="Session activities" [hidden]="lessonView === 'try' && tryActivitiesCollapsed">
             <strong>Session activities</strong>
             <button *ngFor="let activity of activeActivities; let activityIndex = index" type="button" (click)="selectActivity(activityIndex)" [class.active]="activityIndex === selectedActivityIndex" [attr.aria-pressed]="activityIndex === selectedActivityIndex">
               <span>Student Worktext</span>
@@ -148,11 +170,15 @@
           <div class="activity-stage">
             <header class="activity-heading" *ngIf="lessonView !== 'lab' && lessonView !== 'story'">
               <div><span>Exact official activity · Student Worktext p. {{ selectedActivity.printedPage }}</span><h3>{{ selectedActivity.title }}</h3></div>
+              <button type="button" class="try-activity-toggle" *ngIf="lessonView === 'try'"
+                          aria-controls="try-it-volume2-activity-list" [attr.aria-expanded]="!tryActivitiesCollapsed"
+                          (click)="tryActivitiesCollapsed = !tryActivitiesCollapsed">{{ tryActivitiesCollapsed ? 'Show activities' : 'Hide activities' }}</button>
             </header>
 
             <app-iready-fraction-story *ngIf="lessonView === 'story' && selectedLessonNumber === 21"></app-iready-fraction-story>
 
             <app-iready-storybook *ngIf="lessonView === 'story' && selectedLessonNumber !== 21" [lesson]="selectedLessonNumber"></app-iready-storybook>
+            <app-iready-course-visual *ngIf="lessonView === 'lab' && selectedLessonNumber === 21" [lesson]="selectedLessonNumber" [session]="selectedSessionNumber" mode="lab"></app-iready-course-visual>
             <app-iready-fraction-lab *ngIf="lessonView === 'lab' && selectedLessonNumber === 21" [session]="selectedSessionNumber" [page]="selectedActivity.printedPage"></app-iready-fraction-lab>
 
             <app-iready-visual-lab *ngIf="lessonView === 'lab' && selectedLessonNumber !== 21" [lesson]="selectedLessonNumber" [session]="selectedSessionNumber"
@@ -161,10 +187,33 @@
 
             <div *ngIf="lessonView === 'try'" class="interactive-teaching">
               <section>
-                <span>{{ hasExactActivityVisual ? 'Page-specific visual workspace · Blank state' : 'Page-specific visual pending source review' }}</span>
-                <app-problem-visual-workspace [spec]="selectedActivityVisual" mode="blank" stageLabel="Try the verified model" [showValidation]="showLessonValidation"></app-problem-visual-workspace>
+                <button *ngIf="hasWritableWorktext" type="button" class="try-activity-toggle"
+                  (click)="toggleTypedWorksheetPractice()">{{ useTypedWorksheetPractice ? 'Write on worksheet' : 'Type instead' }}</button>
+                @if (hasWritableWorktext && !useTypedWorksheetPractice) {
+                  <app-iready-worksheet-ink [lesson]="selectedLessonNumber" [session]="selectedSessionNumber"
+                    [page]="selectedActivity.printedPage" [image]="studentImage(selectedActivity.printedPage)" [volume]="2"></app-iready-worksheet-ink>
+                } @else {
+                <span>{{ hasExactActivityVisual ? 'Page-specific visual workspace · Blank state' : 'Student Worktext · read the exercise and show your work' }}</span>
+                <div [class.try-it-worktext-and-pen]="!hasExactActivityVisual">
+                  <figure *ngIf="!hasExactActivityVisual" class="try-it-worktext">
+                    <a [href]="studentImage(selectedActivity.printedPage)" target="_blank" rel="noopener"
+                       [attr.aria-label]="'Open Student Worktext page ' + selectedActivity.printedPage + ' at full size'">
+                      <img [src]="studentImage(selectedActivity.printedPage)"
+                           [alt]="'Student Worktext page ' + selectedActivity.printedPage">
+                    </a>
+                    <figcaption>Student Worktext · p. {{ selectedActivity.printedPage }} · tap to enlarge</figcaption>
+                  </figure>
+                  <app-problem-visual-workspace [spec]="selectedActivityVisual" mode="blank"
+                    stageLabel="Try the verified model" [showValidation]="showLessonValidation"
+                    [penLesson]="selectedLessonNumber"
+                    [tryItSaveKey]="'v2:' + selectedLessonNumber + ':' + selectedSessionNumber + ':' + selectedActivity.key + ':' + selectedActivity.printedPage"
+                    [penNotesOnly]="!hasExactActivityVisual"></app-problem-visual-workspace>
+                </div>
+                }
               </section>
             </div>
+
+            <app-iready-course-visual *ngIf="lessonView === 'teaching'" [lesson]="selectedLessonNumber" [session]="selectedSessionNumber" mode="teaching"></app-iready-course-visual>
 
             <section *ngIf="lessonView === 'teaching'" class="teacher-solution-view">
               <header>
@@ -178,6 +227,8 @@
               </header>
               <app-problem-visual-workspace [spec]="selectedActivityVisual" mode="solved" stageLabel="Selected activity teaching" [revealStage]="solutionRevealCount"></app-problem-visual-workspace>
             </section>
+
+            <app-classroom-practice *ngIf="lessonView === 'teaching' && selectedLessonNumber === 32" topic="math"></app-classroom-practice>
 
             <section *ngIf="lessonView === 'student'" class="v2-edition-panel" role="tabpanel" aria-label="Official Student Worktext page">
               <header>
@@ -218,7 +269,7 @@
               <p *ngIf="selectedTeacherSpread as spread">Mapped to Student Worktext pp. {{ spread.studentPages }} · Teacher Guide PDF spread {{ spread.teacherPdfPage }}.</p>
             </section>
 
-            <p class="lesson-feedback" aria-live="polite">{{ lessonFeedback }}</p>
+            <p *ngIf="!hasWritableWorktext || useTypedWorksheetPractice" class="lesson-feedback" aria-live="polite">{{ lessonFeedback }}</p>
 
             <footer class="iready-source-boundary source-info-footer">
               <details class="lesson-source-info"><summary aria-label="How this lesson is sourced">About this lesson</summary>

@@ -144,3 +144,144 @@ a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
 
 .subject-action-label { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .subject-action:hover .subject-action-label { text-decoration-thickness: 2px; }
+
+.portal-header [data-site-backups]{display:inline-flex;align-items:center;padding:.45rem .7rem;font-weight:650;font-size:15px;color:inherit;text-underline-offset:.18em}
+
+.scratch-card { --accent: #7c48b5; --accent-end: #512c8b; --soft: #eee4ff; }
+
+/* Keep the established home design, with only duplicate actions removed.
+   Spacious two-column cards remain readable at wide desktop sizes. */
+.portal-page .portal-header {
+  min-height: 62px;
+  padding: 7px 16px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.portal-page .portal-brand { min-width: 0; }
+.portal-page .portal-brand-mark { width: 42px; height: 42px; flex: 0 0 auto; }
+.portal-page .portal-brand strong { line-height: 1.25; }
+.portal-page .portal-header nav { flex-shrink: 0; }
+.portal-page .portal-content {
+  width: calc(100% - 32px);
+  padding-top: 14px;
+}
+.portal-page .subject-grid { gap: 14px; }
+.portal-page .primary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portal-page .subject-card {
+  padding: 16px 18px;
+  border-top-width: 5px;
+  border-radius: 12px;
+}
+.portal-page .subject-card-topline {
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.portal-page .primary-grid .subject-card-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 2px;
+}
+.portal-page .subject-kicker {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  background: transparent;
+  color: #47546b;
+}
+.portal-page .subject-card h2 {
+  font-size: 28px;
+  line-height: 1.18;
+}
+.portal-page .subject-card p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+.portal-page .subject-details {
+  margin: 9px 0 0;
+  font-size: 15px;
+  gap: 10px 14px;
+  line-height: 1.4;
+}
+.portal-page .scratch-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 8px 24px;
+  padding-block: 16px;
+}
+.portal-page .scratch-card .subject-card-topline { margin: 0; align-items: center; }
+.portal-page .scratch-card .subject-card-heading { align-items: baseline; }
+.portal-page .reference-section { margin-top: 16px; padding-top: 13px; }
+.portal-page .reference-grid .subject-card { padding: 16px; }
+.portal-page .reference-grid .subject-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.portal-page .reference-grid h3 { font-size: 21px; line-height: 1.22; }
+.portal-page .reference-grid .subject-card-topline { align-items: flex-start; }
+@media (max-width: 1050px) {
+  .portal-page .reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .portal-page .portal-header { padding: 7px 10px; gap: 8px; }
+  .portal-page .portal-brand strong { font-size: 16px; }
+  .portal-page .portal-content { width: calc(100% - 24px); padding-top: 12px; }
+  .portal-page .primary-grid, .portal-page .reference-grid { grid-template-columns: minmax(0, 1fr); }
+  .portal-page .scratch-card { grid-column: auto; display: flex; gap: 0; align-items: stretch; }
+  .portal-page .scratch-card .subject-card-topline { margin-bottom: 8px; align-items: flex-start; }
+  .portal-page .subject-card, .portal-page .reference-grid .subject-card { padding: 14px 16px; }
+}
+/* Match the original saturated subject accents; keep navigation uniformly blue. */
+.portal-page .subject-card .subject-kicker{color:var(--accent-end);font-weight:700}
+.portal-page .subject-card .subject-title-link,.portal-page .subject-details a{color:#0759c7;text-decoration:underline;text-underline-offset:4px}
+.portal-page .portal-header [data-site-backups]{color:#0759c7;text-decoration:underline;text-underline-offset:3px}
+/* Keep the original rich subject colors in the meaningful category label,
+   replacing the duplicate full-width action bar rather than washing out the card. */
+.portal-page .subject-card .subject-kicker{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:5px;
+  color:#fff;
+  background:var(--accent-end);
+  font-weight:700;
+  line-height:1.25;
+  font-size:15px;
+}
+
+/* Readability pass: white cards, subtle accent marks; category text is not a button. */
+:host{background:#fafbfc}
+.portal-page .subject-card{
+ background:#fff;border:1px solid #d4dce7;border-top:3px solid var(--accent);box-shadow:none;
+}
+.portal-page .subject-card .subject-kicker{
+ color:#4f5d70;background:transparent;border:0;border-radius:0;padding:0;
+ font-weight:550;font-size:15px;line-height:1.35;
+}
+.portal-page .subject-icon{background:var(--soft);color:var(--accent-end)}
+.portal-page .primary-grid .subject-card-heading{gap:3px 12px;align-items:baseline}
+.portal-page .subject-card-topline{margin-bottom:8px}
+.portal-page .reference-grid .subject-card-heading{gap:3px}
+
+/* iReady Lesson 4 palette: light canvas, clearly bounded surfaces and
+   colored information labels. Use gentle solid fills, not heavy gradients. */
+:host{background:#fff}
+.portal-page .subject-card{
+ background:color-mix(in srgb,var(--soft) 32%,#fff);
+ border:1px solid #aebed2;border-top:3px solid var(--accent);
+ box-shadow:0 2px 5px rgba(35,54,88,.06);
+}
+.portal-page .subject-card .subject-kicker{
+ display:inline-flex;align-self:flex-start;align-items:center;max-width:100%;
+ color:var(--accent-end);background:color-mix(in srgb,var(--soft) 82%,#fff);
+ border:1px solid color-mix(in srgb,var(--accent) 34%,#fff);
+ border-radius:5px;padding:2px 7px;font-weight:650;font-size:15px;line-height:1.3;
+}
+.portal-page .subject-icon{background:var(--soft);color:var(--accent-end)}
+.portal-page .subject-card p{color:#354359}

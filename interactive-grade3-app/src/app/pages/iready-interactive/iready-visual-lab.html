@@ -1,9 +1,20 @@
 @if (lab) {
   <section class="area-lab has-area-motion" role="tabpanel" aria-label="Visual Lab">
     @if (lesson === 16) {
+      <app-iready-course-visual [lesson]="lesson" [session]="session" mode="lab"></app-iready-course-visual>
       <app-iready-area-motion [activity]="activity" [page]="page"></app-iready-area-motion>
+    } @else if (lesson === 18) {
+      <app-iready-lesson18-lab [session]="session"></app-iready-lesson18-lab>
+      <details class="card">
+        <summary>Open the earlier demonstration</summary>
+        <app-iready-motion-player [lesson]="lesson" [session]="session" [page]="page" [activity]="activity"></app-iready-motion-player>
+      </details>
     } @else {
-      <app-iready-motion-player [lesson]="lesson" [session]="session" [page]="page" [activity]="activity"></app-iready-motion-player>
+      <app-iready-course-visual [lesson]="lesson" [session]="session" mode="lab"></app-iready-course-visual>
+      <details class="card">
+        <summary>Open the earlier demonstration</summary>
+        <app-iready-motion-player [lesson]="lesson" [session]="session" [page]="page" [activity]="activity"></app-iready-motion-player>
+      </details>
     }
     @if (sourceVisual) {
       <details class="card">

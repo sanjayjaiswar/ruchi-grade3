@@ -1,12 +1,22 @@
-import { NgFor, NgIf } from '@angular/common';
+import { ClassroomPractice } from '../classroom-practice/classroom-practice';
+import { IReadyCourseVisual } from './iready-course-visual';
+import { PAGE_WORKSHOPS } from './iready-page-workshop.data';
+import { LessonLocation, matchesLessonLocation, readLessonView, resolveLessonPosition } from './iready-lesson-location';
+import { NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy } from '@angular/core';
 import { editionPages, pairedTeacherPages } from './iready-edition-page-pairs';
+import { IReadyWorksheetInk } from './iready-worksheet-ink';
+import { IReadyPaintCans } from './iready-paint-cans';
+import { IReadyLesson18Enrichment } from './iready-lesson18-enrichment';
+import { LESSON_18_VISUALS } from './iready-lesson18-enrichment.data';
+import { worksheetInkFor } from './iready-worksheet-ink.data';
+import { IReadyPageWorkshop } from './iready-page-workshop';
 import { IReadyStorybook } from './iready-storybook';
 import { IReadyVisualLab } from './iready-visual-lab';
 import { IReadyAreaLab } from './iready-area-lab';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { animate, stagger } from 'animejs';
 import { combineLatest, Subscription } from 'rxjs';
 import { conceptsForLesson, conceptsForUnit, foundationsForLesson } from './iready-foundations';
@@ -30,6 +40,7 @@ import {
   verifiedInteraction,
   verifiedInteractionsForLesson
 } from './iready-interactive.evidence';
+import { weeklyTeachingFor } from './iready-weekly-teaching';
 import { IReadySourceProblem, IReadyTeacherGuideProvenance, lessonHasCompleteSourceProblemCoverage, sourceProblemsForSession, teacherGuideProvenanceForProblem } from './iready-volume1-problems';
 import {
   IREADY_VOLUME_ONE_SUPPORT,
@@ -50,13 +61,28 @@ import {
 
 @Component({
   selector: 'app-iready-interactive-page',
-  imports: [IReadyVisualLab, IReadyStorybook, IReadyAreaLab, FormsModule, NgFor, NgIf, RouterLink, ProblemVisualWorkspaceComponent, IReadyFamilyRoundingComponent, FoundationPlayerComponent, IReadyMathTeachingStudioComponent],
+  imports: [ClassroomPractice, IReadyCourseVisual, IReadyWorksheetInk, IReadyPaintCans, IReadyLesson18Enrichment, IReadyPageWorkshop, IReadyVisualLab, IReadyStorybook, IReadyAreaLab, FormsModule, NgFor, NgIf, NgTemplateOutlet, RouterLink, ProblemVisualWorkspaceComponent, IReadyFamilyRoundingComponent, FoundationPlayerComponent, IReadyMathTeachingStudioComponent],
   templateUrl: './iready-interactive.html',
   styleUrls: ['./iready-interactive.css', './iready-consistent-presentation.css']
 })
 export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   readonly volumeOneUnits = GRADE3_CMC_UNITS.filter((unit) => unit.volume === 1);
   readonly volumeOneLessons = this.volumeOneUnits.flatMap((unit) => unit.lessons);
+  readonly lessonDirectory = ([1, 2] as const).map((volume) => {
+    const units = GRADE3_CMC_UNITS.filter((unit) => unit.volume === volume);
+    const route = '/ruchika/grade3/iready-interactive' + (volume === 2 ? '/volumes/2' : '');
+    return {
+      volume,
+      route,
+      lessonCount: units.reduce((count, unit) => count + unit.lessons.length, 0),
+      units: units.map((unit) => ({
+        ...unit,
+        route: [route, 'units', unit.number],
+        lessons: unit.lessons.map((lesson) => ({ ...lesson, route: [route, 'lessons', lesson.number] })),
+      })),
+    };
+  });
+  readonly directoryLessonCount = this.lessonDirectory.reduce((count, volume) => count + volume.lessonCount, 0);
   readonly dailyMathPrep = DAILY_MATH_TEACHING_PREP;
   get selectedDailyMathPrep() {
     return this.dailyMathPrep.find((prep) => prep.lesson === this.selectedLessonNumber && prep.session === this.selectedSessionNumber);
@@ -94,6 +120,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   openConceptReview(): void {
     this.clearSourceRevealTimers();
     this.conceptReviewOpen = true;
+    this.syncLessonUrl();
   }
   get reviewFoundations() {
     const ids = new Set(conceptsForLesson(this.selectedLessonNumber, this.selectedSessionNumber).flatMap(c => c.examples.map(e => e.sequenceId)));
@@ -108,6 +135,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   selectedLessonNumber = 1;
   selectedSessionNumber = 1;
   selectedSourceProblemIndex = 0;
+  workshopExerciseIndex = 0;
   selectedEditionPageIndex = 0;
   selectedUnitNumber = 1;
   unitFocus = false;
@@ -132,9 +160,18 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   hundredsHigh = '';
   sessionOneFeedback = '';
   activityMode: 'try' | 'solution' = 'solution';
+  tryActivitiesCollapsed = false;
+  useTypedWorksheetPractice = false;
+
+  get hasWritableWorktext(): boolean {
+    return this.lessonFocus && this.lessonWorkspaceView === 'try'
+      && worksheetInkFor(this.selectedLessonNumber, this.selectedStudentEditionPage ?? 0) !== undefined;
+  }
   lessonWorkspaceView: 'teaching' | 'try' | 'student' | 'teacher' | 'area-lab' | 'story' = 'teaching';
   guidedStage: 'try' | 'check' | 'model' | 'solution' = 'solution';
   solutionRevealCount = 0;
+  sourceReplayRevision = 0;
+  private weeklyTeachingCache?: { problem: IReadySourceProblem; visual: ReturnType<typeof weeklyTeachingFor> };
   lessonStageAnnouncement = 'Source-backed visual teaching is open.';
   solutionAnimationRun = false;
   roundChoice?: number;
@@ -146,10 +183,13 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   conceptFeedback = '';
   conceptCorrect = false;
   private readonly subscriptions = new Subscription();
+  private restoringLessonUrl = false;
+  private lessonUrlQueued = false;
   private sourceRevealTimers: Array<ReturnType<typeof setTimeout>> = [];
 
   constructor(
     private readonly route: ActivatedRoute,
+    private readonly router: Router,
     private readonly title: Title,
     private readonly elementRef: ElementRef<HTMLElement>,
     private readonly changeDetector: ChangeDetectorRef
@@ -157,6 +197,9 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.subscriptions.add(
       combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(([params, query]) => {
         const requestedLesson = Number(params.get('lessonNumber'));
+        if (params.has('lessonNumber') && this.lessonFocus && requestedLesson === this.selectedLessonNumber
+            && matchesLessonLocation(query, this.lessonLocation())) return;
+        this.restoringLessonUrl = true;
         const requestedUnit = Number(params.get('unitNumber'));
         const requestedResource = params.get('resourceKey');
         this.lessonFocus = params.has('lessonNumber');
@@ -178,20 +221,78 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
           this.selectedLessonNumber = 1;
         }
         this.selectedSessionNumber = 1;
-        const requestedSession = Number(query.get('session'));
-        if (this.lessonFocus && sourceProblemsForSession(this.selectedLessonNumber, requestedSession).length) this.selectedSessionNumber = requestedSession;
         this.prepStudentResponse = '';
         this.prepFeedback = '';
         this.prepShowAnswer = false;
         this.divisionModel = 'sharing';
-        const requestedActivity = this.sourceProblems.findIndex(p => p.key === query.get('activity'));
-        this.selectedSourceProblemIndex = requestedActivity >= 0 ? requestedActivity : 0;
         this.resourceMode = this.resourceFocus && this.selectedResourceKey === 'v1-u1-self-check' ? 'work' : 'student';
+        this.selectedSourceProblemIndex = 0;
+        this.selectedEditionPageIndex = 0;
+        this.workshopExerciseIndex = 0;
+        if (this.lessonFocus) {
+          const lesson = this.selectedLessonNumber;
+          const sessions = Array.from({ length: this.selectedLesson.sessions }, (_, i) => i + 1);
+          const position = resolveLessonPosition(query, sessions, session =>
+            sourceProblemsForSession(lesson, session).map(problem => ({ key: problem.key, pages: editionPages(problem.printedPages) })));
+          this.selectedSessionNumber = position.session;
+          this.selectedSourceProblemIndex = position.index;
+          this.selectedEditionPageIndex = position.pageIndex;
+        }
+        this.useTypedWorksheetPractice = worksheetInkFor(this.selectedLessonNumber, this.selectedStudentEditionPage ?? 0) !== undefined
+          && query.get('practice') === 'typed';
+        if (this.isPageWorkshop) {
+          const i = Number(query.get('exercise')) - 1;
+          if (Number.isInteger(i) && i >= 0 && i < (PAGE_WORKSHOPS[this.selectedStudentEditionPage ?? 0]?.exercises.length ?? 0)) {
+            this.workshopExerciseIndex = i;
+          }
+        }
         this.resetActivity();
-        this.openVisualTeaching();
+        const view = this.lessonFocus ? readLessonView(query) : 'teaching';
+        switch (view) {
+          case 'try-it': this.returnToTry(); break;
+          case 'student': this.selectSourceEdition('student'); break;
+          case 'teacher': this.selectSourceEdition('teacher'); break;
+          case 'visual-lab': this.openAreaLab(); break;
+          case 'math-stories': this.openMathStory(); break;
+          case 'understand':
+            this.openVisualTeaching();
+            if (this.reviewFoundation) this.openConceptReview();
+            break;
+          default: this.openVisualTeaching();
+        }
+        this.restoringLessonUrl = false;
         this.updateTitle();
+        this.changeDetector.markForCheck();
       })
     );
+  }
+
+  private lessonLocation(): LessonLocation {
+    const views = { teaching: 'teaching', try: 'try-it', student: 'student', teacher: 'teacher',
+      'area-lab': 'visual-lab', story: 'math-stories' } as const;
+    return {
+      view: this.conceptReviewOpen ? 'understand' : views[this.lessonWorkspaceView],
+      session: this.selectedSessionNumber,
+      activity: this.selectedSourceProblem?.key ?? null,
+      page: this.selectedStudentEditionPage ?? null,
+      practice: this.hasWritableWorktext && this.useTypedWorksheetPractice ? 'typed' : null,
+      exercise: this.isPageWorkshop && (this.lessonWorkspaceView === 'area-lab' || this.lessonWorkspaceView === 'story')
+        ? this.workshopExerciseIndex + 1 : null,
+    };
+  }
+
+  private syncLessonUrl(): void {
+    if (!this.lessonFocus || this.restoringLessonUrl || this.lessonUrlQueued) return;
+    this.lessonUrlQueued = true;
+    queueMicrotask(() => {
+      this.lessonUrlQueued = false;
+      if (this.subscriptions.closed || !this.lessonFocus) return;
+      const state = this.lessonLocation();
+      if (!matchesLessonLocation(this.route.snapshot.queryParamMap, state)) {
+        void this.router.navigate([], { relativeTo: this.route, queryParams: state,
+          queryParamsHandling: 'merge', preserveFragment: true });
+      }
+    });
   }
 
   ngAfterViewInit(): void {
@@ -304,6 +405,32 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     return page === undefined ? this.selectedSourceProblemUrl : `https://online.flippingbook.com/view/336581625/${this.studentPdfViewerPage(page)}/`;
   }
 
+  get currentEditionBook(): string {
+    if (!this.conceptReviewOpen && this.lessonWorkspaceView === 'teacher') return 'Teacher Guide';
+    return 'Student Worktext';
+  }
+
+  get currentEditionPageLabel(): string {
+    if (this.conceptReviewOpen || !this.selectedProblemHasInlineSourceImages) return '';
+    if ((this.lessonWorkspaceView === 'student' || this.lessonWorkspaceView === 'try') && this.selectedStudentEditionPage !== undefined) {
+      return `p. ${this.selectedStudentEditionPage}`;
+    }
+    if (this.lessonWorkspaceView === 'teacher' && this.selectedTeacherEditionPage !== undefined) {
+      return `Reader p. ${this.selectedTeacherEditionPage}`;
+    }
+    // The lesson workshop and visual lab show a specific page only when their own page selector is present.
+    const labPageIsSelected = this.lessonWorkspaceView === 'area-lab'
+      && (this.isPageWorkshop || this.selectedProblemStudentPages.length > 1);
+    const workshopStoryPageIsSelected = this.lessonWorkspaceView === 'story' && this.isPageWorkshop;
+    return (labPageIsSelected || workshopStoryPageIsSelected) && this.selectedStudentEditionPage !== undefined
+      ? `p. ${this.selectedStudentEditionPage}` : '';
+  }
+
+  get hasSupplementalStudio(): boolean {
+    return this.selectedLessonNumber >= 11 && this.selectedLessonNumber <= 14
+      && this.selectedSessionNumber === 1 && this.selectedSourceProblemIndex === 0;
+  }
+
   get selectedStudentEditionPage(): number | undefined {
     return this.selectedProblemStudentPages[this.selectedEditionPageIndex] ?? this.selectedProblemStudentPages[0];
   }
@@ -335,6 +462,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.lessonStageAnnouncement = view === 'student'
       ? `Official Student Worktext page ${this.selectedStudentEditionPage ?? ''} is open.`
       : `Official Teacher Guide reader page ${this.selectedTeacherEditionPage ?? ''} is open.`;
+    this.syncLessonUrl();
   }
 
   get selectedProblemHasInlineSourceImages(): boolean {
@@ -348,10 +476,55 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
       && teacherPages.every((page) => page >= 102 && page <= 677);
   }
 
+  get isPageWorkshop(): boolean {
+    return this.selectedLessonNumber === 16 && this.selectedSessionNumber === 3;
+  }
+
+  toggleTypedWorksheetPractice(): void {
+    this.useTypedWorksheetPractice = !this.useTypedWorksheetPractice;
+    this.syncLessonUrl();
+  }
+
+  selectWorkshopExercise(index: number): void {
+    this.workshopExerciseIndex = index;
+    this.syncLessonUrl();
+  }
+
+  selectWorkshopPage(page: number): void {
+    if (!this.isPageWorkshop || !Number.isInteger(page) || page < 359 || page > 364) return;
+    const problemIndex = this.sourceProblems.findIndex(problem => editionPages(problem.printedPages).includes(page));
+    if (problemIndex < 0) return;
+    this.selectSourceProblem(problemIndex);
+    this.selectEditionPage(this.selectedProblemStudentPages.indexOf(page));
+  }
+
   selectEditionPage(index: number): void {
     const pageCount = this.selectedProblemStudentPages.length;
     if (index < 0 || index >= pageCount) return;
+    if (this.selectedEditionPageIndex !== index) this.workshopExerciseIndex = 0;
     this.selectedEditionPageIndex = index;
+    this.syncLessonUrl();
+  }
+
+  get showLesson18Help(): boolean {
+    const page = this.selectedStudentEditionPage ?? 0;
+    return this.lessonWorkspaceView === 'teaching' && !this.conceptReviewOpen
+      && this.selectedLessonNumber === 18 && page >= 399 && page <= 424;
+  }
+
+  get lesson18HelpTitle(): string {
+    const page = this.selectedStudentEditionPage ?? 0;
+    return page === 403 ? 'Watch the paint cans form rows of five' : LESSON_18_VISUALS[page]?.title ?? '';
+  }
+
+  openLesson18Help(event: MouseEvent): void {
+    const target = document.getElementById('lesson18-visual-help');
+    const panel = target?.querySelector('details');
+    if (!target || !panel) return;
+    event.preventDefault();
+    panel.open = true;
+    panel.querySelector('summary')?.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
   }
 
   get neighborActivity(): NeighborIntervalsActivity | undefined {
@@ -389,7 +562,14 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
 
   get nextLesson(): Grade3CmcLesson | undefined {
     const index = this.volumeOneLessons.findIndex((lesson) => lesson.number === this.selectedLessonNumber);
-    return index >= 0 && index < this.volumeOneLessons.length - 1 ? this.volumeOneLessons[index + 1] : undefined;
+    if (index < 0) return undefined;
+    return this.volumeOneLessons[index + 1] ?? GRADE3_CMC_UNITS.find((unit) => unit.volume === 2)?.lessons[0];
+  }
+
+  adjacentLessonRoute(lesson: Grade3CmcLesson): string {
+    return this.volumeOneLessons.includes(lesson)
+      ? '/ruchika/grade3/iready-interactive/lessons'
+      : '/ruchika/grade3/iready-interactive/volumes/2/lessons';
   }
 
   get sessionSourceUrl(): string {
@@ -475,6 +655,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
 
   selectSession(sessionNumber: number): void {
     this.selectedSessionNumber = sessionNumber;
+    this.workshopExerciseIndex = 0;
     this.selectedSourceProblemIndex = 0;
     this.selectedEditionPageIndex = 0;
     this.prepStudentResponse = '';
@@ -488,11 +669,13 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   selectSourceProblem(index: number): void {
     if (this.conceptReviewOpen && index === this.selectedSourceProblemIndex) {
       this.conceptReviewOpen = false;
+      this.keepReadingView();
       return;
     }
     if (index < 0 || index >= this.sourceProblems.length) return;
     if (index === this.selectedSourceProblemIndex) return;
     this.selectedSourceProblemIndex = index;
+    this.workshopExerciseIndex = 0;
     this.selectedEditionPageIndex = 0;
     this.resetActivity();
     this.keepReadingView();
@@ -500,7 +683,8 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
 
   private keepReadingView(): void {
     const view = this.lessonWorkspaceView;
-    if (view === 'area-lab') this.openAreaLab();
+    if (view === 'try') this.returnToTry();
+    else if (view === 'area-lab') this.openAreaLab();
     else if (view === 'story') this.openMathStory();
     else if (view === 'student' || view === 'teacher') this.selectSourceEdition(view);
     else this.openVisualTeaching();
@@ -512,9 +696,40 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.lessonStageAnnouncement = 'Check your entries. Correct entries are highlighted; revise any entry that needs another try.';
   }
 
+  get weeklySourceTeaching() {
+    if (this.lessonWorkspaceView !== 'teaching') return undefined;
+    const problem = this.selectedSourceProblem;
+    if (!problem) return undefined;
+    if (this.weeklyTeachingCache?.problem === problem) return this.weeklyTeachingCache.visual;
+    const visual = weeklyTeachingFor(problem.key, problem.solvedVisual);
+    this.weeklyTeachingCache = { problem, visual };
+    return visual;
+  }
+
+  get weeklyModelComparison(): boolean {
+    if (!this.weeklySourceTeaching) return false;
+    const key = this.selectedSourceProblem?.key;
+    return key === 'v1-u3-l15-s1-prepare-practice'
+      || key === 'v1-u3-l15-s3-compare-paintings'
+      || key === 'v1-u3-l15-s3-connect-apply'
+      || key === 'v1-u3-l17-s3-connect-apply'
+      || key === 'v1-u3-l19-s1-try-connect'
+      || key === 'v1-u3-l19-s2-practice';
+  }
+
+  get weeklySourceMotion(): boolean {
+    return this.weeklySourceTeaching?.sections.some(section =>
+      section.kind === 'array' && Boolean(section.teachingBuild) ||
+      section.kind === 'data-chart' && Boolean(section.segmentByUnit)
+    ) ?? false;
+  }
+
   replayVerifiedVisual(): void {
     if (this.selectedSourceProblem) {
-      this.beginSourceProblemSolution();
+      const sections = (this.weeklySourceTeaching ?? this.selectedSourceProblem.solvedVisual).sections;
+      const replaysScale = sections.some(section => section.kind === 'data-chart' && section.segmentByUnit);
+      if (replaysScale || sections.some(section => section.kind === 'array' && section.teachingBuild)) this.sourceReplayRevision++;
+      this.beginSourceProblemSolution(replaysScale);
       return;
     }
     if (this.activityMode === 'solution') {
@@ -525,7 +740,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   }
 
   get sourceTeachingStepCount(): number {
-    return this.selectedSourceProblem?.solvedVisual.sections.length ?? 0;
+    return (this.weeklySourceTeaching ?? this.selectedSourceProblem?.solvedVisual)?.sections.length ?? 0;
   }
 
   previousSourceTeachingStep(): void {
@@ -584,6 +799,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.conceptReviewOpen = false;
     this.lessonWorkspaceView = 'story';
     this.lessonStageAnnouncement = 'Math Stories is open.';
+    this.syncLessonUrl();
   }
 
   openAreaLab(): void {
@@ -591,19 +807,25 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.conceptReviewOpen = false;
     this.lessonWorkspaceView = 'area-lab';
     this.lessonStageAnnouncement = 'Supplemental visual lab is open for the selected activity.';
+    this.syncLessonUrl();
   }
 
   openVisualTeaching(): void {
     this.conceptReviewOpen = false;
     this.lessonWorkspaceView = 'teaching';
     this.showVerifiedSolution();
+    this.syncLessonUrl();
   }
 
   returnToTry(): void {
     this.clearSourceRevealTimers();
     this.lessonWorkspaceView = 'try';
     this.resetActivity();
+    if (this.hasWritableWorktext && !this.useTypedWorksheetPractice) {
+      this.lessonStageAnnouncement = 'Write directly in the marked answer spaces of the Student Worktext.';
+    }
     this.scheduleVerifiedVisual();
+    this.syncLessonUrl();
   }
 
   checkSessionOne(): void {
@@ -665,25 +887,34 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
     this.sessionOneFeedback = '';
   }
 
-  private beginSourceProblemSolution(): void {
+  private beginSourceProblemSolution(replaysScale = false): void {
     const problem = this.selectedSourceProblem;
     const evidence = this.verifiedEvidence;
     if (!problem || !evidence?.supportsSolvedTeaching || !this.selectedTeacherGuideProvenance) return;
 
     this.clearSourceRevealTimers();
     this.activityMode = 'solution';
+    const visual = this.weeklySourceTeaching ?? problem.solvedVisual;
+    const sectionCount = visual.sections.length;
+    // Replay restarts motion in the visible models without hiding the explanation.
+    if (this.weeklySourceTeaching) {
+      this.guidedStage = 'solution';
+      this.solutionRevealCount = sectionCount;
+      this.lessonStageAnnouncement = '';
+      return;
+    }
     this.guidedStage = 'model';
-    this.solutionRevealCount = Math.min(1, problem.solvedVisual.sections.length);
-    this.lessonStageAnnouncement = `Worked model step 1 of ${problem.solvedVisual.sections.length}.`;
+    this.solutionRevealCount = Math.min(1, sectionCount);
+    this.lessonStageAnnouncement = `Worked model step 1 of ${sectionCount}.`;
     const foundation = foundationsForLesson(this.selectedLessonNumber).find(f => f.source.activityKey === problem.key);
-    const sectionCount = problem.solvedVisual.sections.length;
     if (sectionCount <= 1) {
       this.guidedStage = 'solution';
       this.lessonStageAnnouncement = 'Worked solution displayed.';
       return;
     }
 
-    if (foundation) return;
+    if (foundation && !replaysScale) return;
+    const stepInterval = replaysScale ? 1500 : 850;
     this.sourceRevealTimers = Array.from({ length: sectionCount - 1 }, (_, index) => setTimeout(() => {
       this.solutionRevealCount = index + 2;
       this.guidedStage = this.solutionRevealCount === sectionCount ? 'solution' : 'model';
@@ -691,7 +922,7 @@ export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
         ? 'Worked solution complete.'
         : `Worked model step ${this.solutionRevealCount} of ${sectionCount}.`;
       this.changeDetector.detectChanges();
-    }, (index + 1) * 850));
+    }, (index + 1) * stepInterval));
   }
 
   private clearSourceRevealTimers(): void {
