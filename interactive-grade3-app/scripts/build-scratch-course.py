@@ -192,7 +192,12 @@ for lesson in lessons:
     def clean(b):return {'category':b['category'],'label':b['label'],'body':[clean(x) for x in b['body']]}
     for script in lesson['scripts']:
         script['stacks']=[[clean(b) for b in stack] for stack in script['stacks']]
-(ROOT/'src/app/pages/scratch/scratch-lessons.json').write_text(json.dumps(lessons,indent=2,ensure_ascii=False)+'\n')
+enrichment=json.loads((ROOT/'scripts/scratch-enrichment.json').read_text())
+for item in lessons:
+    item['deeper']=enrichment[item['id']]
+curriculum=json.dumps(lessons,indent=2,ensure_ascii=False)+'\n'
+(ROOT/'src/app/pages/scratch/scratch-lessons.json').write_text(curriculum)
+(ROOT/'public/scratch-tour/lessons.json').write_text(curriculum)
 for name in COSTUMES:
     (OUT/(name.lower()+'.svg')).write_bytes(ASSETS[COSTUMES[name][0]['md5ext']])
 print(f'Generated {len(lessons)} lessons and {len(lessons)*2} Scratch 3 project files')

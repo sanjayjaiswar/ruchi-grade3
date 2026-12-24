@@ -5,7 +5,8 @@ import curriculum from './scratch-lessons.json';
 
 type Block={category:string,label:string,body:Block[]};
 type Step={zone:string,action:string,check:string,script?:number,stack?:number,block?:number,focus?:string,child?:number};
-type Lesson={id:string,group:string,title:string,concept:string,why:string,goal:string,sprites:string[],scripts:{sprite:string,stacks:Block[][]}[],steps:Step[],predict:string,choices:string[],correct:number,explain:string,challenge:string};
+type Deeper={why:string,analogy:string,experiments:{predict:string,change:string,test:string,expected:string}[],debug:{symptom:string,fix:string}[],stretch:{task:string,hint:string,success:string}};
+type Lesson={id:string,group:string,title:string,concept:string,why:string,goal:string,sprites:string[],scripts:{sprite:string,stacks:Block[][]}[],steps:Step[],predict:string,choices:string[],correct:number,explain:string,challenge:string,deeper:Deeper};
 const LESSONS=curriculum as Lesson[];
 const categories=['Motion','Looks','Sound','Events','Control','Sensing','Operators','Variables','My Blocks'];
 const storageKey='grade3-scratch-progress-v1';

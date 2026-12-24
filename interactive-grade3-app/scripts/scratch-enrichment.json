@@ -1,0 +1,299 @@
+{
+  "hello": {
+    "why": "Programs need a starting signal and a clear order. Scratch follows the connected blocks one after another. The green flag starts the script; it does not automatically reset the cat’s location.",
+    "analogy": "Imagine a recipe: the cook says “start,” then you mix the batter, then you pour it. Switching the steps changes what happens.",
+    "experiments": [
+      {
+        "predict": "Will the cat move farther or less far?",
+        "change": "Click the 10 in move and replace it with 40.",
+        "test": "Click the green flag once; compare the distance with the original 10 steps.",
+        "expected": "The cat moves four times as far in its current direction, as long as it is not against the stage edge."
+      },
+      {
+        "predict": "Will we see the cat talk before or after it moves?",
+        "change": "Swap the order of the purple say block and blue move block. Keep both attached to the yellow hat.",
+        "test": "Click the flag and watch for two seconds.",
+        "expected": "The cat says Hello! for 2 seconds before moving."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "The green flag does nothing.",
+        "fix": "Make sure Cat is selected; snap both blocks directly underneath the yellow green-flag hat."
+      },
+      {
+        "symptom": "The cat moves farther each time I restart.",
+        "fix": "The flag starts code, but does not reset position. Drag the cat away from the edge before comparing distances."
+      }
+    ],
+    "stretch": {
+      "task": "Make a short welcome show: the cat talks, moves, then says Goodbye!",
+      "hint": "Use a second Looks say-for-seconds block after the move; add a Motion go-to-x-y block at the top to reset to the center.",
+      "success": "Click the flag twice. Both runs start at the center and play the three actions in the same order."
+    }
+  },
+  "coordinates": {
+    "why": "Coordinates are two numbers that describe one point. Changing x changes horizontal position; changing y changes vertical position. Scratch stage coordinates are centered at zero; a go-to block sets a location, while change-by blocks add to the current location.",
+    "analogy": "Think of a map of a playground. From the center, count steps east or west for x, then north or south for y.",
+    "experiments": [
+      {
+        "predict": "Starting at (-100, -60), where will the cat end?",
+        "change": "Keep change x = 120 and change y = 80.",
+        "test": "Click the flag and read the x/y boxes below the stage after the motion.",
+        "expected": "The end is (20, 20): -100 + 120 and -60 + 80."
+      },
+      {
+        "predict": "Will the cat end left, right, above or below the center?",
+        "change": "Change x by to 50 and change y by to 100.",
+        "test": "Write your prediction first, click flag, then check x/y.",
+        "expected": "The end is (-50, 40), left and above the center."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "The sprite moved sideways when I wanted up.",
+        "fix": "Use change y by for up/down and change x by for left/right."
+      },
+      {
+        "symptom": "It starts in a different place each run.",
+        "fix": "Ensure go to x: -100 y: -60 is the first motion block, not after the change blocks."
+      }
+    ],
+    "stretch": {
+      "task": "Make the cat visit the upper-right then lower-left part of the stage.",
+      "hint": "Add go to x: 100 y: 80, wait 1 seconds, then go to x: -100 y: -80.",
+      "success": "The two pauses and movements occur in that order, and the cat ends below and left of center."
+    }
+  },
+  "spin": {
+    "why": "A loop repeats instructions without copying them. Its body is the blocks inside the C-shaped repeat. The wait inside each turn makes the motion visible. Four 90-degree turns are a full 360-degree rotation.",
+    "analogy": "Imagine a dance teacher saying “turn right, pause, and do that four times.” One instruction describes the entire routine.",
+    "experiments": [
+      {
+        "predict": "Will the cat finish facing the direction it started?",
+        "change": "Set repeat to 8 and clockwise turn to 45 degrees.",
+        "test": "Run and count each turn.",
+        "expected": "Eight 45-degree turns total 360 degrees, so the direction returns to its starting direction."
+      },
+      {
+        "predict": "Will the dance become slower, or just turn farther?",
+        "change": "Restore repeat 4 and turn 90, then change wait to 1 seconds.",
+        "test": "Run and watch the whole loop.",
+        "expected": "The same four turns are made, but pauses make the sequence about four seconds long before the greeting."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "I only see one big jump.",
+        "fix": "Check the orange wait block is inside repeat below turn, and that rotation style is all around so turning is visible."
+      },
+      {
+        "symptom": "Ta-da! appears after each turn.",
+        "fix": "Move the purple say outside the C-shaped repeat, directly below its bottom."
+      }
+    ],
+    "stretch": {
+      "task": "Make a half-turn dance with three smaller turns and a spoken finish.",
+      "hint": "Try repeat 3 and turn 60 degrees. Keep the wait inside the loop.",
+      "success": "The total turn is 180 degrees and the message appears only once after all three turns."
+    }
+  },
+  "costumes": {
+    "why": "A costume is a drawing for the same sprite; the sprite keeps its code and position when its costume changes. Next costume goes to the following costume and cycles to the first after the last. Timing lets the eye see the frames.",
+    "analogy": "A flipbook looks like motion because each page shows a slightly different picture. The character is still the same character.",
+    "experiments": [
+      {
+        "predict": "Which version will look faster?",
+        "change": "Change wait 0.3 to wait 1 and keep repeat 6.",
+        "test": "Run both versions and watch how quickly the costume changes.",
+        "expected": "A one-second pause makes each frame last longer, so the animation looks slower."
+      },
+      {
+        "predict": "Does the cat move across the stage when its costume changes?",
+        "change": "Restore wait 0.3, and add move 10 steps inside repeat after next costume.",
+        "test": "Run with the sprite away from the stage edge.",
+        "expected": "The sprite changes costume and moves on each loop. Without the Motion block, the costume changes alone do not move its position."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "No animation is visible.",
+        "fix": "Confirm Cat has two costumes, click Code, and place both next costume and wait inside repeat."
+      },
+      {
+        "symptom": "The costume changes only once.",
+        "fix": "Move next costume into the C-shaped opening of repeat, not under its bottom."
+      }
+    ],
+    "stretch": {
+      "task": "Create a walking animation that stops after six changes.",
+      "hint": "Keep next costume and wait inside repeat and add a small move block. Start with go to x: -100 y: 0 before repeat.",
+      "success": "The cat walks across part of the stage with visible alternating costumes and says Showtime! once."
+    }
+  },
+  "keyboard": {
+    "why": "Each key event has an independent script. A small x or y change makes the character respond to one direction. A separate green-flag script resets the starting position. Holding a key may repeat its movement; tap once for an exact test.",
+    "analogy": "Think of four remote-control buttons: pressing up should not also press right. Each button has its own job.",
+    "experiments": [
+      {
+        "predict": "What position should the cat reach if you press right twice and up once?",
+        "change": "Use original 20-step arrow controls and click the flag.",
+        "test": "Tap right twice and up once, releasing each key before the next.",
+        "expected": "The cat reaches (40, 20) from (0, 0)."
+      },
+      {
+        "predict": "What changes when only the right movement is doubled?",
+        "change": "Set the right-arrow script change x by 40. Leave left as -20.",
+        "test": "Reset; tap right once and left once.",
+        "expected": "The cat ends at (20, 0), because +40 - 20 = +20."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "The arrows do not move the cat.",
+        "fix": "Click the stage to give the editor focus; use a physical keyboard. Check the arrow selected on each yellow hat."
+      },
+      {
+        "symptom": "One arrow sends the cat in the wrong direction.",
+        "fix": "Match right +x, left -x, up +y, down -y, and keep each event as its own stack."
+      }
+    ],
+    "stretch": {
+      "task": "Create a secret movement key that takes the cat back home.",
+      "hint": "Add a separate when space key pressed hat with go to x: 0 y: 0 below it.",
+      "success": "Move using arrows, then press Space. The cat returns to the center without restarting the whole project."
+    }
+  },
+  "click-art": {
+    "why": "Events are not only keys and the green flag. A click on a particular sprite triggers that sprite’s script. A graphic effect changes how it is drawn without changing its coordinates or costume file. The color effect shifts its visible colors.",
+    "analogy": "Think of a light-up toy: tapping it sends a signal, and its color changes each time you press it.",
+    "experiments": [
+      {
+        "predict": "Will the star change when you click empty space?",
+        "change": "Use the original script unchanged.",
+        "test": "Click an empty corner of the stage, then click directly on the star.",
+        "expected": "The empty corner does nothing; the star’s colors shift when clicked."
+      },
+      {
+        "predict": "Can the same event change two things?",
+        "change": "Snap change [brightness] effect by [10] underneath the original color block; use the dropdown to select brightness.",
+        "test": "Click the star three times.",
+        "expected": "Both effect settings change on each tap; the brightness increases toward its limit."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "The cat changes but the star does not.",
+        "fix": "Select the Star thumbnail before adding the code. Each sprite owns its own scripts."
+      },
+      {
+        "symptom": "I cannot see the original colors.",
+        "fix": "Try Looks → clear graphic effects; it restores the normal appearance. You can add it below a separate green-flag hat for an explicit reset."
+      }
+    ],
+    "stretch": {
+      "task": "Make a color-and-size star toy.",
+      "hint": "Add change size by 5 below the color effect block. Add a separate green-flag stack that sets size to 100% and clears effects.",
+      "success": "Tap the star to make it bigger and change color. Click the flag and see its original appearance restored."
+    }
+  },
+  "score": {
+    "why": "A variable remembers a value during play. Set replaces its current value; change adds to it. By setting Score to zero at the start and adding one when the star is clicked, we can count every successful tap. A random position makes the next target less predictable.",
+    "analogy": "Think of a scoreboard at a game stall. The worker erases the total before a new round and adds one mark for every hit.",
+    "experiments": [
+      {
+        "predict": "What should happen to Score after three taps and another click on the flag?",
+        "change": "Keep the original code.",
+        "test": "Click flag, tap star three times, then click flag again.",
+        "expected": "Score goes 0, 1, 2, 3, then resets to 0; star returns to (0, 0)."
+      },
+      {
+        "predict": "What is four taps worth if each gives 2 points?",
+        "change": "Set change Score by to 2.",
+        "test": "Reset, tap star four times, then read the variable display.",
+        "expected": "Score is 8. The star chooses a random location after each successful tap."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "Score never increases.",
+        "fix": "Check that change Score by 1 is connected to the Star clicked hat, not just on its own."
+      },
+      {
+        "symptom": "Score goes back to one each click.",
+        "fix": "Check that set Score to 0 appears only in the reset stack, rather than before change Score inside the click stack."
+      }
+    ],
+    "stretch": {
+      "task": "Make the game easier to follow by adding feedback after every tap.",
+      "hint": "Add a short start sound block before go to random position, choose a sound available to the sprite, and keep the update to Score first.",
+      "success": "Each tap adds one point, plays feedback and moves the star; flag starts a new round at zero."
+    }
+  },
+  "story": {
+    "why": "Sprites can communicate by sending a named broadcast. A matching receive hat starts another script when that message arrives. The name must match. The ordinary broadcast block sends a message and does not wait for all receivers to finish; in this project Cat’s two-second say finishes before the broadcast.",
+    "analogy": "Think of a school play: one actor speaks, then calls a cue. Another actor hears the matching cue and says their own line.",
+    "experiments": [
+      {
+        "predict": "Which character talks first and why?",
+        "change": "Keep the scripts unchanged.",
+        "test": "Click the flag; wait for Cat’s greeting to finish.",
+        "expected": "Cat speaks for two seconds; only then does the message start Robot’s reply."
+      },
+      {
+        "predict": "Will Robot reply if Cat sends a different message?",
+        "change": "On Cat’s broadcast dropdown create a new message called different; leave Robot listening for hello.",
+        "test": "Click the flag. Then restore hello and try again.",
+        "expected": "Robot does not start its reply for different. It responds when the original hello message is restored."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "Both words are on Cat, not on Robot.",
+        "fix": "Click Robot’s thumbnail before making the receive and reply blocks. Each sprite has its own workspace."
+      },
+      {
+        "symptom": "Robot is silent.",
+        "fix": "Check that Cat’s broadcast message and Robot’s receive message both read hello, and both scripts have the correct connected blocks."
+      }
+    ],
+    "stretch": {
+      "task": "Add a third line after Robot answers.",
+      "hint": "After the Robot say block, broadcast a new message called reply. On Cat, build a separate when I receive reply hat and say Nice to meet you! for 2 seconds.",
+      "success": "Cat speaks, Robot replies, then Cat says the third line in order."
+    }
+  },
+  "quiz": {
+    "why": "The ask-and-wait block pauses the script until the player answers. The answer reporter holds the latest response. The green comparison block produces true or false; if true, Scratch runs the blocks inside the if. With this original script, a wrong answer has no feedback.",
+    "analogy": "Imagine a quiz teacher: ask a question, wait for an answer, then compare it to the answer key before deciding what to say.",
+    "experiments": [
+      {
+        "predict": "Will Correct! appear for the right answer and disappear for the wrong one?",
+        "change": "Keep the original script and run it two separate times.",
+        "test": "Enter 12 on the first run, then click the flag again and enter 10.",
+        "expected": "The first response triggers Correct! for two seconds. The second response makes the condition false, so there is no message."
+      },
+      {
+        "predict": "Will a new correct answer work if you change only the question?",
+        "change": "Change the question to What is 5 x 4? but leave equals 12.",
+        "test": "Run and enter 20. Then change equals to 20 and test again.",
+        "expected": "Initially 20 is rejected because the old answer key remains. After the update, 20 passes the condition."
+      }
+    ],
+    "debug": [
+      {
+        "symptom": "The cat says Correct! no matter what I type.",
+        "fix": "Place the say block inside the C-shaped if body, not underneath it; ensure the equals test compares answer with 12."
+      },
+      {
+        "symptom": "The quiz does not respond.",
+        "fix": "Click the flag, type into the answer box, then press Enter or the checkmark. The ask-and-wait block will not continue until you submit."
+      }
+    ],
+    "stretch": {
+      "task": "Give helpful feedback for both correct and incorrect answers.",
+      "hint": "Use Control’s if-then-else block instead of the original if. Move the equality test and Correct! into the first branch; put say Try again! for 2 seconds in the else branch.",
+      "success": "Run twice. With 12, see Correct!; with 10, see Try again! instead."
+    }
+  }
+}

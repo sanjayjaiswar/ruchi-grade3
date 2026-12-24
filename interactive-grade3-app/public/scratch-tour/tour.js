@@ -78,6 +78,13 @@ function updateHeader(){
  const sc=scene();setText($('lessonCount'),'LESSON '+(sc.li+1)+' / '+lessons.length);setText($('title'),sc.l.title);setText($('concept'),sc.l.concept);setText($('mission'),sc.l.goal);
  setText($('stepNo'),(sc.si+1)+' / '+sc.l.steps.length);setText($('instruction'),sc.headline);setText($('expected'),sc.s.check);
  $('read').href=$('readMore').href=$('practice').href='/ruchika/grade3/scratch?lesson='+sc.l.id;
+ $('learnWhy').href=$('deepFinish').href='./guide.html?lesson='+sc.l.id;
+ const codeScreens=['code','code','event-placed','motion-placed','looks-placed','running'];
+ const referenceMap={'file':'file','sprite':'sprite-library','stage':'running','Events':'events','Motion':'code','Looks':'looks','Sound':'sound-blocks','Control':'control','Sensing':'sensing','Operators':'operators','Variables':'variables','My Blocks':'my-blocks'};
+ let imageName=sc.l.id==='hello'?codeScreens[sc.si]:sc.s.zone==='sprite'&&sc.l.id==='costumes'?'costumes':(referenceMap[sc.s.zone]||'code');
+ if(sc.s.zone==='stage'&&sc.l.id!=='hello')imageName='code';
+ $('realReferenceImage').src='./editor-reference/'+imageName+'.jpg';$('realReferenceLink').href=$('realReferenceImage').src;
+ $('realReferenceText').textContent=sc.l.id==='hello'?'Actual editor capture from building the first three-block program. The default sprite name in the capture is Sprite1.':'Actual Scratch editor reference for locating '+sc.s.zone+'. The animated demonstration above is a separate teaching illustration of your chosen project, not a screenshot of its exact code.';
  $('example').href='/scratch-projects/'+sc.l.id+'-example.sb3';$('starter').href='/scratch-projects/'+sc.l.id+'-starter.sb3';
  $('scope').textContent=scope==='all'?'Full course':'This lesson';$('scope').setAttribute('aria-pressed',String(scope==='all'));
  renderRoadmap();updateLocation();lastKey='';lastStage='';activeScene=sc;
