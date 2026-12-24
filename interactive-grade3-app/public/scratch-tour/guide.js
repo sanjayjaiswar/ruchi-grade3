@@ -43,29 +43,48 @@ const maps={
 };
 const teach=(l,i)=>{
  const m=maps[l.id],d=l.deeper,source=m.shot,box=source==='costumes'?'visual':source==='code'?'props':'palette';
- const C=(title,text,prompt,answer,phase,variant,shot=source,focus=box,tip='')=>({title,text,prompt,answer,phase,variant,shot,box:focus,where:'Find the matching controls in the real Scratch screenshot; use the project walkthrough to assemble the exact blocks.',kind:m.kind,tip,duration:Math.max(18,Math.ceil((text.length+prompt.length+answer.length)/13)+5)});
+ const C=(title,text,prompt,answer,phase,variant,shot=source,focus=box,tip='')=>({title,text,prompt,answer,phase,variant,shot,box:focus,where:'Find the matching controls in the real Scratch screenshot; the next steps show how to assemble the exact blocks.',kind:m.kind,tip,duration:Math.max(18,Math.ceil((text.length+prompt.length+answer.length)/13)+5)});
  return [
   C(m.hook,l.why+' '+d.why,'Imagine this: '+d.analogy,l.goal,'WHY IT WORKS',0,source,box),
-  C('Plan your mission',l.goal+' Break it into a start signal, instructions and a test.',l.predict,l.choices[l.correct]+'. '+l.explain,'PREDICT',0,'events','palette','You will build it in a blank project. Use the Build button below.'),
+  C('Plan your mission',l.goal+' Break it into a start signal, instructions and a test.',l.predict,l.choices[l.correct]+'. '+l.explain,'PREDICT',0,'events','palette','Next, we will build this project from a blank Scratch workspace.'),
   ...d.experiments.map((e,j)=>C(m.short[j],e.change+' '+e.test,e.predict,e.expected,'TRY IT',j+1,source,box,'Tap Show me after you predict. Then try this change in the real editor.')),
   ...d.debug.map((e,j)=>C('Detective time: '+(j===0?'Find the bug':'Fix one thing'),e.symptom,'Where would you look first?',e.fix,'DEBUG',j+1,source,box,'Find only one change and test again.')),
   C('Make it yours!',d.stretch.task,'Need a clue?',d.stretch.hint+' '+d.stretch.success,'CREATIVE CHALLENGE',0,source,box,'A working small project is a win. Try your own idea, then show someone!'),
  ];
 };
-const chapters=[{id:'orientation',title:'0 · Meet Scratch',mission:'Explore the real workspace and celebrate your first working program.',badge:'Explorer',scenes:orientation},...lessons.map((l,i)=>({id:l.id,title:(i+1)+' · '+l.title,mission:l.goal,badge:maps[l.id].badge,scenes:teach(l,i),lesson:l}))];
+const shotMap={file:'file',sprite:'sprite-library',stage:'code',Events:'events',Motion:'code',Looks:'looks',Sound:'sound-blocks',Control:'control',Sensing:'sensing',Operators:'operators',Variables:'variables','My Blocks':'my-blocks'};
+const helloScreens=['code','code','event-placed','motion-placed','looks-placed','running'];
+function buildScenes(l){return l.steps.map((step,i)=>({title:step.zone==='file'?'Start with a blank project':step.zone==='sprite'?'Choose the character':step.zone==='stage'?'Run your project!':step.focus?'Find '+step.focus:step.zone==='Variables'&&step.block===undefined?'Create a variable':'Build with '+step.zone,shot:l.id==='hello'?helloScreens[i]:(step.zone==='sprite'&&l.id==='costumes'?'costumes':shotMap[step.zone]||'code'),box:step.zone==='file'?'top':step.zone==='sprite'?'library':step.zone==='stage'?'stage':l.id==='hello'&&i>=2?'stack':'palette',where:'Animated construction shows the exact block sequence. The real screenshot is a reference for the editor controls.',text:step.action,prompt:'What you should see',answer:step.check,kind:'build',phase:step.zone==='stage'?'RUN & TEST':'BUILD YOUR PROJECT',duration:Math.max(step.zone==='stage'?18:9,Math.ceil((step.action.length+step.check.length)/14)+4),buildStep:i,tip:'Follow the highlighted action in Scratch, one small step at a time.'}))}
+const chapters=[{id:'orientation',title:'1 · Meet Scratch',mission:'Explore the real workspace and celebrate your first working program.',badge:'Explorer',scenes:orientation},...lessons.map((l,i)=>{const t=teach(l,i);return {id:l.id,title:(i+2)+' · '+l.title,mission:l.goal,badge:maps[l.id].badge,scenes:[...t.slice(0,2),...buildScenes(l),...t.slice(2)],lesson:l}})];
 const plan=chapters.flatMap((c,ci)=>c.scenes.map((s,si)=>({...s,ci,si,c}))),starts=[];let total=0;for(const s of plan){starts.push(total);total+=s.duration}const ranges=chapters.map((c,i)=>({first:plan.findIndex(s=>s.ci===i),last:plan.findLastIndex(s=>s.ci===i)}));
-const qs=new URLSearchParams(location.search);let index=ranges[Math.max(0,chapters.findIndex(c=>c.id===qs.get('lesson')))].first,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,auto=true,speed=1,scope=qs.get('scope')==='all'?'all':'chapter',last=0,replay=false,full=false,zoom=true,revealed=false,revealOverride=false,lastScene=-1,manual=0,keyX=0,keyY=0,keyChanged=false,answerKey=12,completed=[];
-try{completed=JSON.parse(localStorage.getItem('scratch-explorer-discoveries-v1')||'[]');if(!Array.isArray(completed))completed=[];}catch{}
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),sc=()=>plan[index],range=()=>scope==='all'?{first:0,last:plan.length-1}:ranges[sc().ci],el=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e};
+const qs=new URLSearchParams(location.search);let index=ranges[Math.max(0,chapters.findIndex(c=>c.id===qs.get('lesson')))].first,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,auto=true,speed=1,scope='all',last=0,replay=false,full=false,zoom=true,revealed=false,revealOverride=false,lastScene=-1,manual=0,keyX=0,keyY=0,keyChanged=false,answerKey=12,completed=[],seen=new Set(),embedReady=false,showActual=false,lastFrameKey='';
+try{const previous=JSON.parse(localStorage.getItem('scratch-unified-seen-v1')||'[]');if(Array.isArray(previous))seen=new Set(previous);}catch{}
+const sceneKey=s=>s.c.id+':'+s.si;
+const shortLessons=['Meet Scratch','Hello Scratch','Move on a map','Spin dance','Costumes','Arrow keys','Color star','Star collector','Two friends','Math quiz'];
+completed=chapters.filter(c=>c.scenes.every((_,i)=>seen.has(c.id+':'+i))).map(c=>c.id);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),sc=()=>plan[index],range=()=>({first:0,last:plan.length-1}),el=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-function drawTabs(){
- $('chapters').replaceChildren(...chapters.map((c,i)=>{const b=el('button',(completed.includes(c.id)?'✓ ':'')+c.title);b.style.setProperty('--accent',colors[i%colors.length]);b.setAttribute('aria-current',String(i===sc().ci));b.onclick=()=>jump(ranges[i].first);return b}));
- $('steps').replaceChildren(...sc().c.scenes.map((s,i)=>{const b=el('button',(i+1)+' · '+(sc().ci===0?s.title.replace('Your first superpower: ',''):s.phase.toLowerCase().replace(/^./,x=>x.toUpperCase())));b.style.setProperty('--accent',colors[sc().ci%colors.length]);b.setAttribute('aria-current',String(i===sc().si));b.title=s.title;b.onclick=()=>jump(ranges[sc().ci].first+i);return b}));
- for (const id of ['chapters','steps']){const root=$(id),b=root.querySelector('[aria-current=true]');if(b)root.scrollLeft=clamp(b.offsetLeft-root.offsetLeft-root.clientWidth/2+b.clientWidth/2,0,root.scrollWidth)}
+function progress(){
+ const c=sc().c,n=c.scenes.filter((_,i)=>seen.has(c.id+':'+i)).length;
+ $('badge').textContent=(completed.includes(c.id)?'✓ Earned: ':'✦ Earn: ')+c.badge;
+ $('chapterProgress').textContent=completed.length+' / '+chapters.length+' badges earned';
+ $('lessonProgress').textContent='Lesson '+(sc().ci+1)+' of '+chapters.length+' · '+n+' / '+c.scenes.length+' steps complete';
 }
+function drawTabs(){
+ $('chapters').replaceChildren(...chapters.map((c,i)=>{const b=el('button',(completed.includes(c.id)?'✓ ':'')+(i+1)+' · '+shortLessons[i]);b.title='Lesson '+c.title;b.setAttribute('aria-label','Lesson '+c.title);b.style.setProperty('--accent',colors[i%colors.length]);b.setAttribute('aria-current',String(i===sc().ci));b.onclick=()=>jump(ranges[i].first,0,true);return b}));
+ $('steps').replaceChildren(...sc().c.scenes.map((s,i)=>{const o=el('option',(i+1)+' · '+s.title);o.value=String(i);return o}));$('steps').value=String(sc().si);
+ const root=$('chapters'),b=root.querySelector('[aria-current=true]');if(b)root.scrollLeft=clamp(b.offsetLeft-root.offsetLeft-root.clientWidth/2+b.clientWidth/2,0,root.scrollWidth);
+ progress();
+}
+$('steps').onchange=()=>jump(ranges[sc().ci].first+Number($('steps').value),0,true);
 function place(x,y,w,h){if(zoom&&innerWidth<850&&w<.62&&h>.62){h=.46;}const focus=$('focus'),pointer=$('pointer');Object.assign(focus.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});Object.assign(pointer.style,{left:(x+w*.65)*100+'%',top:(y+h*.38)*100+'%'});focus.hidden=w>.9;pointer.hidden=w>.9;const k=zoom&&w<.85?clamp(Math.min(.91/w,.90/h),1,2.7):1;const tx=clamp(.5-(x+w/2)*k,1-k,0),ty=clamp(.5-(y+h/2)*k,1-k,0);$('photoCanvas').style.transform='translate('+tx*100+'%,'+ty*100+'%) scale('+k+')';$('zoom').setAttribute('aria-pressed',String(zoom));$('zoom').title=zoom?'Show complete editor':'Zoom to highlighted control'}
-function saveDiscovery(){if(sc().si!==sc().c.scenes.length-1||completed.includes(sc().c.id))return;completed.push(sc().c.id);try{localStorage.setItem('scratch-explorer-discoveries-v1',JSON.stringify(completed))}catch{}$('chapterProgress').textContent=completed.length+' / '+chapters.length+' chapters complete';drawTabs()}
-let referenceToken=0;
+function saveDiscovery(){
+ const key=sceneKey(sc());if(seen.has(key))return;seen.add(key);
+ const c=sc().c;if(!completed.includes(c.id)&&c.scenes.every((_,i)=>seen.has(c.id+':'+i)))completed.push(c.id);
+ try{localStorage.setItem('scratch-unified-seen-v1',JSON.stringify([...seen]))}catch{}
+ progress();if(completed.includes(c.id))drawTabs();
+}
+let referenceToken=0,embedStart=performance.now(),embedError=false;
 function showReference(s){
  const token=++referenceToken,photo=$('photo'),image=$('screen'),src='./editor-reference/'+s.shot+'.jpg';
  photo.dataset.ready='false';photo.setAttribute('aria-busy','true');photo.classList.add('changing');
@@ -77,9 +96,28 @@ function showReference(s){
 }
 const references=[...new Set(plan.map(s=>s.shot))];
 for(const name of references){const image=new Image();image.src='./editor-reference/'+name+'.jpg';image.decode().catch(()=>{});}
+function frameVisual(){
+ const s=sc(),build=s.kind==='build',actual=!build||showActual;
+ $('photo').hidden=!actual;$('buildVisual').hidden=actual;$('referenceToggle').hidden=!build;$('zoom').hidden=!actual;
+ $('stageLabel').textContent=actual?'REAL SCRATCH EDITOR':'ANIMATED SCRATCH EDITOR';
+ $('referenceToggle').textContent=actual?'Animated build':'Real screenshot';
+ $('buildLoading').hidden=embedReady;
+ if(actual){$('where').textContent=s.where;showReference(s)}else{$('referenceLabel').textContent='Step-by-step project';$('where').textContent='Watch the blocks snap together and the project run. Open Scratch to follow along.'}
+ document.body.classList.toggle('build-scene',build&&!actual);
+}
+function sendFrame(){
+ const s=sc();if(s.kind!=='build'||!embedReady)return;
+ const p=Math.max(0,Math.min(1,time/s.duration)),key=[s.c.id,s.buildStep,(Math.round(p*s.duration*24)/24).toFixed(3),document.documentElement.dataset.theme].join(':');
+ if(lastFrameKey===key)return;lastFrameKey=key;
+ $('buildFrame').contentWindow.postMessage({type:'scratch-unified-frame',lesson:s.c.id,step:s.buildStep,progress:p,theme:document.documentElement.dataset.theme},location.origin);
+}
+window.addEventListener('message',e=>{if(e.source!==$('buildFrame').contentWindow||e.origin!==location.origin)return;if(e.data?.type==='scratch-unified-height'&&Number.isFinite(e.data.height)&&e.data.height>100){const next=Math.max(200,Math.min(750,Math.ceil(e.data.height)));if(Math.abs($('buildFrame').clientHeight-next)>2)$('buildFrame').style.height=next+'px';return}if(e.data?.type!=='scratch-unified-ready')return;embedReady=true;lastFrameKey='';$('buildLoading').hidden=true;sendFrame()});
+$('buildFrame').src=$('buildFrame').dataset.src;
+$('referenceToggle').onclick=()=>{showActual=!showActual;frameVisual();lastFrameKey='';sendFrame()};
 function sceneChange(){
- const s=sc(),c=s.c;$('eyebrow').textContent=s.ci?'LEVEL '+(s.ci<=4?'1 · FOUNDATION':s.ci<=6?'2 · INTERACTION':'3 · GAME & STORY'):'START HERE · EXPLORE THE REAL EDITOR';$('title').textContent=c.title;$('mission').textContent=c.mission;$('badge').textContent='✦ '+c.badge;$('chapterProgress').textContent=completed.length+' / '+chapters.length+' chapters complete';$('phaseLabel').textContent=s.phase;$('sceneTitle').textContent=s.title;$('sceneNumber').textContent=(s.si+1)+' / '+c.scenes.length;$('sceneText').textContent=s.text;$('where').textContent=s.where;$('prompt').textContent=s.prompt;$('answer').textContent=s.answer;$('answer').hidden=true;$('reveal').textContent='Show me';$('tip').textContent=s.tip||'Watch the visual, guess what happens and then try in Scratch!';showReference(s);$('read').href=c.lesson?'/ruchika/grade3/scratch?lesson='+c.id:'/ruchika/grade3/scratch';$('read').textContent=c.lesson?'Read lesson':'All lessons';$('build').href='./index.html?lesson='+(c.lesson?c.id:'hello');$('build').textContent=c.lesson?'Build this project':'Build first project';$('nextMessage').textContent=s.ci===0?'Try a tiny win before starting the first project.':'Understand it, build it, test it, then make it your own.';revealed=false;revealOverride=false;manual=0;keyX=0;keyY=0;keyChanged=false;answerKey=12;
- drawTabs();setActions(s);let u=new URL(location.href);if(c.id==='orientation')u.searchParams.delete('lesson');else u.searchParams.set('lesson',c.id);u.searchParams.set('scope',scope);history.replaceState(null,'',u);
+ const s=sc(),c=s.c,build=s.kind==='build';$('eyebrow').textContent=s.ci?'LEVEL '+(s.ci<=4?'1 · FOUNDATION':s.ci<=6?'2 · INTERACTION':'3 · GAME & STORY'):'START HERE · MEET THE EDITOR';$('title').textContent='Lesson '+c.title;$('mission').textContent=c.mission;$('phaseLabel').textContent=s.phase;$('sceneTitle').textContent=s.title;$('sceneNumber').textContent=(s.si+1)+' / '+c.scenes.length;$('sceneText').textContent=s.text;$('where').textContent=s.where;$('prompt').textContent=s.prompt;$('answer').textContent=s.answer;$('answer').hidden=!build;$('reveal').hidden=build;$('reveal').textContent='Show me';$('demo').hidden=build;$('testActions').hidden=build;$('tip').textContent=s.tip||'Watch the visual, guess what happens and then try in Scratch!';$('read').hidden=!c.lesson;$('read').href=c.lesson?'/ruchika/grade3/scratch?lesson='+c.id:'#';$('read').textContent='Lesson notes';$('nextMessage').textContent='The course continues automatically through every lesson. You can pause or choose a lesson at any time.';showActual=false;frameVisual();
+ revealed=build;revealOverride=false;manual=0;keyX=0;keyY=0;keyChanged=false;answerKey=12;lastFrameKey='';
+ drawTabs();setActions(s);let u=new URL(location.href);if(c.id==='orientation')u.searchParams.delete('lesson');else u.searchParams.set('lesson',c.id);u.searchParams.set('scope','all');history.replaceState(null,'',u);
 }
 function setActions(s){let labels={keyboard:['←','↑','↓','→','Reset'],color:['Tap the star','Reset'],score:['Catch a star','Reset'],logic:s.c.id==='quiz'&&s.variant===2?['Answer 20','Update answer key to 20','Reset']:['Answer 12','Answer 10','Reset'],story:['Send message','Reset'],coords:['Try the route','Reset'],motion:['Go!','Reset'],loop:['Dance!','Reset'],costume:['Switch costume','Reset']};$('testActions').replaceChildren(...(labels[s.kind]||[]).map((v,i)=>{let b=el('button',v);b.onclick=()=>{playing=false;if(v==='Reset'){manual=0;time=0;keyChanged=false;keyX=0;keyY=0;answerKey=12;}else if(s.kind==='keyboard'){keyChanged=true;keyX=clamp(keyX+(v==='←'?-20:v==='→'?(s.variant===2?40:20):0),-220,220);keyY=clamp(keyY+(v==='↑'?20:v==='↓'?-20:0),-160,160);}else if(s.kind==='logic'){if(v.startsWith('Update')){answerKey=20;manual=20}else manual=Number(v.split(' ')[1]);}else{manual++;}render();};return b}));}
 const sprite=(name,x,y,w=60,rotation=0,filter='')=>'<image href="./sprites/'+name+'.svg" x="'+(-w/2)+'" y="'+(-w/2)+'" width="'+w+'" height="'+w+'" transform="translate('+x+' '+y+') rotate('+rotation+')" '+(filter?'style="filter:'+filter+'"':'')+' />';
@@ -109,20 +147,20 @@ function visual(s,t){
  return tiles([['Imagine','I have an idea'],['Build','One small win'],['Test','Show someone!']],Math.floor(t/1.5)%3);
 }
 function render(){
- const s=sc();if(lastScene!==index){lastScene=index;sceneChange()}if(!revealOverride&&!revealed&&time>=s.duration*.76){revealed=true;$('answer').hidden=false;$('reveal').textContent='Hide answer'}
- const content=visual(s,Math.floor(time*20)/20);if($('demo').innerHTML!==content)$('demo').innerHTML=content;
+ const s=sc();if(lastScene!==index){lastScene=index;sceneChange()}if(s.kind!=='build'&&!revealOverride&&!revealed&&time>=s.duration*.76){revealed=true;$('answer').hidden=false;$('reveal').textContent='Hide answer'}
+ if(s.kind==='build'){sendFrame()}else{const content=visual(s,Math.floor(time*20)/20);if($('demo').innerHTML!==content)$('demo').innerHTML=content;}
  const r=range(),start=starts[r.first],end=starts[r.last]+plan[r.last].duration;let now=starts[index]+time-start;
- $('seek').value=Math.round(now/(end-start)*1000);$('clock').textContent=fmt(now)+' / '+fmt(end-start);$('play').textContent=playing?'Ⅱ':'▶';$('play').setAttribute('aria-label',playing?'Pause':'Play');$('prev').disabled=index===r.first;$('next').disabled=index===r.last;$('speed').textContent=speed+'×';$('auto').setAttribute('aria-pressed',String(auto));$('scope').textContent=scope==='all'?'All':'Chapter';
+ $('seek').value=Math.round(now/(end-start)*1000);$('clock').textContent=fmt(now)+' / '+fmt(end-start);$('play').textContent=playing?'Ⅱ':'▶';$('play').setAttribute('aria-label',playing?'Pause':'Play');$('prev').disabled=index===r.first;$('next').disabled=index===r.last;$('speed').textContent=speed+'×';$('auto').setAttribute('aria-pressed',String(auto));$('scope').textContent='All';
 }
 function jump(i,offset=0,start=false){index=clamp(i,0,plan.length-1);time=clamp(offset,0,sc().duration);lastScene=-1;playing=start;last=0;replay=false;render()}
-function tick(ts){let dt=last?Math.min((ts-last)/1000,.25):0;last=ts;if(playing){time+=dt*speed;if(time>=sc().duration){saveDiscovery();if(replay||!auto||index===range().last){time=sc().duration;playing=false;replay=false}else{jump(index+1,0,true)}}}render();requestAnimationFrame(tick)}
+function tick(ts){let dt=last?Math.min((ts-last)/1000,.25):0;last=ts;if(playing){if(sc().kind==='build'&&!embedReady){if(performance.now()-embedStart>12000&&!embedError){embedError=true;const b=el('button','Retry animation');b.onclick=()=>{embedStart=performance.now();embedError=false;$('buildLoading').textContent='Preparing the Scratch workspace…';$('buildFrame').src=$('buildFrame').dataset.src};$('buildLoading').replaceChildren(el('span','The example is still loading.'),b)}render();requestAnimationFrame(tick);return}time+=dt*speed;if(time>=sc().duration){saveDiscovery();if(replay||!auto||index===range().last){time=sc().duration;playing=false;replay=false}else{jump(index+1,0,true)}}}render();requestAnimationFrame(tick)}
 const hitStar=()=>{playing=false;manual++;render()};$('demo').addEventListener('click',e=>{if(['color','score'].includes(sc().kind)&&e.target.closest('.star-hit'))hitStar()});$('demo').addEventListener('keydown',e=>{if(e.target.closest('.star-hit')&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();hitStar()}});
 $('reveal').onclick=()=>{revealOverride=true;revealed=!revealed;$('answer').hidden=!revealed;$('reveal').textContent=revealed?'Hide answer':'Show me';playing=false};
 $('zoom').onclick=()=>{zoom=!zoom;place(...boxes[sc().box])};
-$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);$('play').onclick=()=>{if(time>=sc().duration){if(index<range().last)jump(index+1,0,true);else jump(range().first,0,true)}else{playing=!playing;last=0;render()}};
-$('replay').onclick=()=>{jump(index,0,true);replay=true};$('auto').onclick=()=>{auto=!auto;render()};$('scope').onclick=()=>{scope=scope==='all'?'chapter':'all';lastScene=-1;render()};$('speed').onclick=()=>{let opts=[1,1.5,2,3,4,.75];speed=opts[(opts.indexOf(speed)+1)%opts.length];render()};$('seek').oninput=e=>{const r=range(),a=starts[r.first],b=starts[r.last]+plan[r.last].duration,target=a+(+e.target.value/1000)*(b-a);let i=r.first;while(i<r.last&&starts[i]+plan[i].duration<target)i++;jump(i,target-starts[i])};
+$('prev').onclick=()=>jump(index-1,0,playing);$('next').onclick=()=>{if(index<plan.length-1){saveDiscovery();jump(index+1,0,playing)}};$('play').onclick=()=>{if(time>=sc().duration){if(index<range().last)jump(index+1,0,true);else jump(range().first,0,true)}else{playing=!playing;last=0;render()}};
+$('replay').onclick=()=>{jump(index,0,true);replay=true};$('auto').onclick=()=>{auto=!auto;render()};$('scope').onclick=()=>{jump(0,0,true)};$('speed').onclick=()=>{let opts=[1,1.5,2,3,4,.75];speed=opts[(opts.indexOf(speed)+1)%opts.length];render()};$('seek').oninput=e=>{const r=range(),a=starts[r.first],b=starts[r.last]+plan[r.last].duration,target=a+(+e.target.value/1000)*(b-a);let i=r.first;while(i<r.last&&starts[i]+plan[i].duration<target)i++;jump(i,target-starts[i])};
 function theme(v){document.documentElement.dataset.theme=v;$('theme').textContent=v==='dark'?'☀':'☾';try{localStorage.setItem('scratch-voyage-theme',v)}catch{}}
 let pref='light';try{pref=localStorage.getItem('scratch-voyage-theme')||'light'}catch{}theme(pref==='dark'?'dark':'light');$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 function maximize(v){full=v;document.body.classList.toggle('maximized',v);$('full').textContent=v?'⤡':'⛶';$('full').setAttribute('aria-label',v?'Exit full screen':'Full screen');}
-$('full').onclick=async()=>{if(full){maximize(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{})}else{maximize(true);if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen().catch(()=>{})}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)maximize(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&full)maximize(false);if(['BUTTON','INPUT','A'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});document.addEventListener('visibilitychange',()=>{last=0});window.addEventListener('resize',()=>place(...boxes[sc().box]));
+$('full').onclick=async()=>{if(full){maximize(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{})}else{maximize(true);if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen().catch(()=>{})}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)maximize(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&full)maximize(false);if(['BUTTON','INPUT','SELECT','A'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});document.addEventListener('visibilitychange',()=>{last=0});window.addEventListener('resize',()=>place(...boxes[sc().box]));
 render();requestAnimationFrame(tick);

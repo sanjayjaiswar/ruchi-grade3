@@ -166,7 +166,8 @@ function stageState(sc,t){
  let def=$('sprite-default');if(def)def.hidden=!initial&&prepFrac>=.76;
  let st=$('sprite-0');if(st&&starLesson&&sc.si<=1)st.hidden=initial||prepFrac<.48;
  let ro=$('sprite-1');if(ro&&sc.l.id==='story'&&sc.si<=1)ro.hidden=initial||prepFrac<.48;
- if(initial)$('spriteName').textContent='Sprite1';else if(prepping)$('spriteName').textContent=starLesson?(prepFrac<.48?'Sprite1':'Star'):'Cat';
+ if(initial)$('spriteName').textContent='Sprite1';else if(prepping)$('spriteName').textContent=starLesson?(prepFrac<.48?'Sprite1':'Star'):(prepFrac<.78?'Sprite1':'Cat');
+ let spriteLabel=$('sprite-0')?.querySelector('span');if(spriteLabel&&!starLesson)spriteLabel.textContent=(initial||(prepping&&prepFrac<.78))?'Sprite1':'Cat';
  if(prepping&&sc.l.id==='costumes'&&prepFrac>.35&&prepFrac<.78)stageActor('Cat',0,0,0,0,Math.floor(prepFrac*8)%2);
  const b=$('bubble');b.hidden=!bubble;if(bubble){setText(b,bubble);b.style.left=(50+(who==='Robot'?110:x)/480*100)+'%';b.style.top=(50-(who==='Robot'?0:y)/360*100-5)+'%';}
  const sd=$('scoreDisplay');if(sc.l.id==='score'&&(run||sc.si>=2)){sd.hidden=false;setText(sd.querySelector('b'),score)}
@@ -269,4 +270,19 @@ if(query.get('expand')==='1')setMaximized(true);
 document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','A'].includes(document.activeElement?.tagName))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
 document.addEventListener('visibilitychange',()=>{prevFrame=null});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)playing=false;
-jump(index,0,playing);requestAnimationFrame(frame);
+const embedded=query.get('embed')==='1'&&window.parent!==window;
+if(embedded){
+  playing=false;jump(index,0,false);
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='scratch-unified-frame')return;
+    const data=e.data,li=lessons.findIndex(l=>l.id===data.lesson),si=Number(data.step);
+    if(li<0||!Number.isInteger(si)||si<0||si>=lessons[li].steps.length||!Number.isFinite(data.progress))return;
+    const wanted=ranges[li].first+si,at=plan[wanted].duration*Math.max(0,Math.min(1,data.progress));
+    if(data.theme&&document.documentElement.dataset.theme!==data.theme)theme(data.theme==='dark'?'dark':'light');
+    if(wanted!==index){jump(wanted,at,false)}else{elapsed=at;playing=false;drawFrame()}
+    document.body.dataset.lesson=lessons[li].id;document.body.dataset.step=String(si);document.body.dataset.progress=String(data.progress);
+  });
+  const sendSize=()=>{const height=Math.ceil($('demo').getBoundingClientRect().height);if(height>100)window.parent.postMessage({type:'scratch-unified-height',height},location.origin)};
+  new ResizeObserver(sendSize).observe($('demo'));sendSize();
+  window.parent.postMessage({type:'scratch-unified-ready'},location.origin);
+}else{jump(index,0,playing);requestAnimationFrame(frame);}

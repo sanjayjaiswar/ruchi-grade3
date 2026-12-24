@@ -26,6 +26,7 @@ export class ScratchPage {
     try {const d=JSON.parse(localStorage.getItem(storageKey)||'[]');this.done=Array.isArray(d)?d.filter((s:unknown)=>typeof s==='string'&&LESSONS.some(l=>l.id===s)):[];}catch{}
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(q=>{
       const l=LESSONS.find(x=>x.id===q.get('lesson'));
+      if(!l){window.location.replace('/scratch-tour/guide.html?scope=all');return;}
       if(l?.id!==this.lesson?.id){this.lesson=l;this.stepIndex=0;this.selectedAnswer=null;window.scrollTo({top:0});}
     });
   }
@@ -40,7 +41,7 @@ export class ScratchPage {
   get nextLesson(){let i=LESSONS.findIndex(l=>l.id===this.lesson?.id);return LESSONS[i+1]}
   get completed(){return this.lesson?this.done.includes(this.lesson.id):false}
   get progress(){return this.lesson?Math.round(((this.stepIndex+1)/this.lesson.steps.length)*100):0}
-  label(l:Lesson){return 'Lesson '+(LESSONS.indexOf(l)+1)}
+  label(l:Lesson){return 'Lesson '+(LESSONS.indexOf(l)+2)}
   selectStep(i:number){if(this.lesson)this.stepIndex=Math.min(this.lesson.steps.length-1,Math.max(0,i))}
   selectAnswer(i:number){this.selectedAnswer=i}
   markDone(){if(!this.lesson||this.done.includes(this.lesson.id))return;this.done=[...this.done,this.lesson.id];try{localStorage.setItem(storageKey,JSON.stringify(this.done))}catch{}}

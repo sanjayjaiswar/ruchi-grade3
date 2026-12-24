@@ -327,3 +327,32 @@ body.is-maximized{overflow:hidden}
 :root:not([data-theme=dark]) body{background:#fff}
 
 .real-reference{border-top:1px solid var(--line);padding:8px 12px;background:var(--panel);color:var(--ink)}.real-reference summary{cursor:pointer;color:var(--blue);font-weight:800;padding:4px}.real-reference p{margin:8px 0;font-size:15px;line-height:1.4}.real-reference img{display:block;width:100%;max-width:1000px;border:1px solid var(--line);border-radius:8px;margin:8px auto}.is-maximized .real-reference{display:none}@media(max-width:600px){.top-actions .link:first-child{display:none}}
+
+/* Internal rendering surface: the unified course is the only transport. */
+body.scratch-embed{margin:0;background:var(--panel);overflow:hidden}
+.scratch-embed .top,.scratch-embed .roadmap,.scratch-embed .lesson-header,.scratch-embed .transport,.scratch-embed .steps,.scratch-embed .caption,.scratch-embed .result,.scratch-embed .foot,.scratch-embed .finish,.scratch-embed .real-reference{display:none!important}
+.scratch-embed .player{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
+.scratch-embed .demo{border:none!important;border-radius:0!important;box-shadow:none!important}
+.scratch-embed .editor-grid{min-height:350px}
+.scratch-embed .editor-bar{padding:7px 9px}
+.scratch-embed .editor-grid{grid-template-columns:minmax(105px,.62fr) minmax(155px,1.18fr) minmax(130px,1fr)}
+.scratch-embed .categories{grid-template-columns:1fr}
+.scratch-embed .category{font-size:12px}
+.scratch-embed .stage-panel{grid-column:auto;display:block}
+.scratch-embed .stage{max-height:225px;min-height:90px;width:100%}
+.scratch-embed .stage-controls #stageCue{display:none}
+.scratch-embed .palette,.scratch-embed .workspace,.scratch-embed .stage-panel{padding:5px;min-width:0}
+.scratch-embed .block{font-size:13px;padding:6px 7px}
+.scratch-embed .stacks{grid-template-columns:1fr;gap:5px}
+@media(max-width:550px){.scratch-embed .editor-grid{grid-template-columns:minmax(105px,.72fr) minmax(0,1.28fr);min-height:0}.scratch-embed .stage-panel{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr}.scratch-embed .stage{max-height:175px}.scratch-embed .palette,.scratch-embed .workspace{min-height:205px}.scratch-embed .categories{grid-template-columns:1fr 1fr}.scratch-embed .category{font-size:10px}.scratch-embed .block{font-size:12px}.scratch-embed .editor-bar{font-size:12px}}
+
+.scratch-embed .editor{pointer-events:none}
+@media(max-height:300px) and (min-width:551px){.scratch-embed .editor-grid{min-height:220px}.scratch-embed .stage{max-height:155px}.scratch-embed .block{font-size:11px;padding:4px}.scratch-embed .category{font-size:10px;padding:2px}.scratch-embed .sprite-card img{width:24px;height:24px}}
+/* Embedded workspace uses its own container-width rules, not the old page's scroll rail. */
+.scratch-embed .palette,.scratch-embed .workspace{grid-column:auto;min-width:0}
+.scratch-embed .categories{display:grid;grid-template-columns:1fr;gap:2px;overflow:visible;max-width:100%}
+.scratch-embed .category{display:flex;white-space:normal;word-break:normal;min-width:0;padding:2px 3px}
+.scratch-embed .sample{display:block;min-width:0;max-width:100%;padding:5px 0 0;min-height:0}
+.scratch-embed .sample .label{font-size:11px;line-height:1.2;margin:0 0 5px;white-space:normal}
+.scratch-embed .sample .block{display:inline-block;white-space:normal;word-break:normal;overflow-wrap:normal;max-width:100%;font-size:12px}
+@media(max-width:550px){.scratch-embed .editor-grid{grid-template-columns:minmax(115px,.76fr) minmax(0,1.24fr)}.scratch-embed .categories{grid-template-columns:1fr 1fr;gap:3px}.scratch-embed .category{font-size:10px;padding:1px 2px;gap:2px}.scratch-embed .category i{width:8px;height:8px}.scratch-embed .palette{min-height:0}.scratch-embed .workspace{min-height:195px}.scratch-embed .sample .block{font-size:11px;line-height:1.2;padding:4px 5px}.scratch-embed .stage-panel{display:grid;grid-column:1/-1}.scratch-embed .stage{max-height:165px}}
