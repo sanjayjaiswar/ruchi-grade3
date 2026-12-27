@@ -68,21 +68,6 @@ import {
 export class IReadyInteractivePage implements AfterViewInit, OnDestroy {
   readonly volumeOneUnits = GRADE3_CMC_UNITS.filter((unit) => unit.volume === 1);
   readonly volumeOneLessons = this.volumeOneUnits.flatMap((unit) => unit.lessons);
-  readonly lessonDirectory = ([1, 2] as const).map((volume) => {
-    const units = GRADE3_CMC_UNITS.filter((unit) => unit.volume === volume);
-    const route = '/ruchika/grade3/iready-interactive' + (volume === 2 ? '/volumes/2' : '');
-    return {
-      volume,
-      route,
-      lessonCount: units.reduce((count, unit) => count + unit.lessons.length, 0),
-      units: units.map((unit) => ({
-        ...unit,
-        route: [route, 'units', unit.number],
-        lessons: unit.lessons.map((lesson) => ({ ...lesson, route: [route, 'lessons', lesson.number] })),
-      })),
-    };
-  });
-  readonly directoryLessonCount = this.lessonDirectory.reduce((count, volume) => count + volume.lessonCount, 0);
   readonly dailyMathPrep = DAILY_MATH_TEACHING_PREP;
   get selectedDailyMathPrep() {
     return this.dailyMathPrep.find((prep) => prep.lesson === this.selectedLessonNumber && prep.session === this.selectedSessionNumber);

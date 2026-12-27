@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1634" />
+    <title>Math in Orbit | Grade 3 Animated Tour</title>
+    <link rel="stylesheet" href="/math-tour/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='orange'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="stars" aria-hidden="true"></div>
+    <div id="app">
+      <header>
+        <a
+          class="brand"
+          href="/ruchika/grade3/iready-interactive"
+          title="Back to i-Ready Interactive"
+          aria-label="Back to Grade 3 i-Ready Math"
+          ><span id="logo"></span><span>Grade 3 Math<small>Animated tour</small></span></a
+        >
+        <nav>
+          <button id="map" data-icon="map">Map</button>
+          <button id="list" data-icon="list">Lessons</button>
+          <button id="books" data-icon="book">Books</button>
+        </nav>
+        <div class="extras">
+          <button id="theme" data-icon="sun" aria-label="Light mode"></button>
+          <a
+            href="/ruchika/grade3/iready-interactive"
+            data-icon="home"
+            aria-label="All i-Ready lessons"
+            title="All i-Ready lessons"
+          ></a>
+        </div>
+      </header>
+      <main>
+        <div id="headline">
+          <div id="overline"></div>
+          <h1 id="title">Your math universe</h1>
+        </div>
+        <section id="view" aria-label="Math animation"></section>
+        <div id="voiceLine"><div id="caption" aria-live="polite"></div></div>
+        <div id="actions"></div>
+      </main>
+      <footer>
+        <div class="scrubber">
+          <span id="spot"></span
+          ><input
+            type="range"
+            min="0"
+            max="140"
+            step="1"
+            value="0"
+            aria-label="Tour step"
+            id="seek"
+          /><span id="total"></span>
+        </div>
+        <div class="controls">
+          <div class="set">
+            <button id="voice" data-icon="volume" aria-label="Narration">Voice</button>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="90"
+              id="volume"
+              aria-label="Narration volume"
+            />
+            <button id="speed" aria-label="Playback speed">1×</button>
+          </div>
+          <div class="set transport">
+            <button id="prev" data-icon="prev" aria-label="Previous step"></button>
+            <button id="play" data-icon="play" aria-label="Play"></button>
+            <button id="next" data-icon="next" aria-label="Next step"></button>
+          </div>
+          <div class="set right">
+            <button id="again" data-icon="replay" aria-label="Replay this step"></button>
+            <button id="cc" aria-label="Captions" aria-pressed="true">CC</button>
+            <button id="screen" data-icon="full" aria-label="Full screen"></button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="top">
+        <h2 id="panelTitle"></h2>
+        <button id="close" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/math-tour/player.js"></script>
+  </body>
+</html>

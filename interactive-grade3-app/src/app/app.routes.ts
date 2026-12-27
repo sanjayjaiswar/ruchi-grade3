@@ -10,6 +10,7 @@ import { ReadingHomePage } from './pages/reading-home/reading-home';
 import { SearchPage } from './pages/search/search';
 import { SyllabusBooksPage } from './pages/syllabus-books/syllabus-books';
 import { IReadyFoundationPage } from './pages/iready-interactive/iready-foundation-page';
+import { IReadyDirectory } from './pages/iready-interactive/iready-directory';
 import { IReadyInteractivePage } from './pages/iready-interactive/iready-interactive';
 import { IReadyVolume2Page } from './pages/iready-interactive/iready-volume2-page';
 
@@ -49,13 +50,14 @@ export const routes: Routes = [
   { path: 'ruchika/grade3/iready/assessment', component: CurrentMathHomePage },
   { path: 'ruchika/grade3/iready/access', component: CurrentMathHomePage },
   { path: 'ruchika/grade3/iready/sources', component: CurrentMathHomePage },
-  { path: 'ruchika/grade3/iready-interactive', component: IReadyInteractivePage },
+  { path: 'ruchika/grade3/iready-interactive', component: IReadyDirectory, data: { volume: 0 }, title: 'Grade 3 i-Ready Math' },
+  { path: 'ruchika/grade3/iready-interactive/volumes/1', component: IReadyDirectory, data: { volume: 1 }, title: 'Volume 1 | Grade 3 i-Ready Math' },
   { path: 'ruchika/grade3/iready-interactive/foundations', component: IReadyFoundationPage },
   { path: 'ruchika/grade3/iready-interactive/foundations/:conceptId', component: IReadyFoundationPage },
   { path: 'ruchika/grade3/iready-interactive/units/:unitNumber', component: IReadyInteractivePage },
   { path: 'ruchika/grade3/iready-interactive/resources/:resourceKey', component: IReadyInteractivePage },
   { path: 'ruchika/grade3/iready-interactive/lessons/:lessonNumber', component: IReadyInteractivePage },
-  { path: 'ruchika/grade3/iready-interactive/volumes/2', component: IReadyVolume2Page },
+  { path: 'ruchika/grade3/iready-interactive/volumes/2', component: IReadyDirectory, data: { volume: 2 }, title: 'Volume 2 | Grade 3 i-Ready Math' },
   { path: 'ruchika/grade3/iready-interactive/volumes/2/units/:unitNumber', component: IReadyVolume2Page },
   { path: 'ruchika/grade3/iready-interactive/volumes/2/lessons/:lessonNumber', component: IReadyVolume2Page },
   { path: 'ruchika/grade3/iready-interactive/volumes/2/library/:groupKey', component: IReadyVolume2Page },

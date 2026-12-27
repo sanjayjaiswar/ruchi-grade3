@@ -19,7 +19,7 @@ button, a { font: inherit; }
 .v2-header nav { display: flex; align-items: center; gap: 8px; }
 .v2-header nav a { padding: 10px 14px; border: 1px solid #b9cff2; border-radius: 9px; text-decoration: none; font-size: .88rem; }
 .v2-header nav a.active { color: #fff; background: #2f69ec; border-color: #2f69ec; }
-.v2-header nav .home-link { width: 40px; padding-inline: 0; text-align: center; }
+.v2-header nav .home-link { width: auto; padding-inline: 14px; text-align: center; }
 
 .v2-overview, .v2-unit-overview { padding: 18px 22px 32px; }
 .v2-volume-heading, .unit-heading, .v2-unit-section, .v2-library-section, .unit-ideas, .unit-resources, .unit-lessons, .lesson-workspace, .library-workspace { background: #fff; border: 1px solid #cbd9ee; border-radius: 16px; box-shadow: 0 10px 25px #254b8510; }

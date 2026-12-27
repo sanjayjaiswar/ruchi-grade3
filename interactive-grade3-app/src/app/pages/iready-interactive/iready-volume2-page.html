@@ -1,6 +1,6 @@
 <main class="v2-page" [class.focused-view]="lessonFocus || libraryFocus">
   <header class="v2-header" [class.lesson-top-header]="lessonFocus">
-    <a class="v2-brand" routerLink="/ruchika/grade3/iready-interactive/volumes/2">
+    <a class="v2-brand" routerLink="/ruchika/grade3/iready-interactive">
       <span aria-hidden="true">iR+</span>
       <span><strong>i-Ready Interactive</strong><small>Grade 3 · Student Worktext Volume 2</small></span>
     </a>
@@ -15,61 +15,12 @@
     </div>
     <nav aria-label="i-Ready Interactive navigation">
       <a routerLink="/ruchika/grade3/iready-interactive">All lessons</a>
+      <a routerLink="/ruchika/grade3/iready-interactive/volumes/1">Volume 1</a>
       <a class="active" routerLink="/ruchika/grade3/iready-interactive/volumes/2">Volume 2</a>
       <a class="home-link grade-home-link" routerLink="/ruchika/grade3" aria-label="Grade 3 home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" /></svg>Home</a>
       <a href="#backups" data-site-backups>Backups</a>
     </nav>
   </header>
-
-  <section *ngIf="!unitFocus && !lessonFocus && !libraryFocus" class="v2-overview">
-    <header class="v2-volume-heading">
-      <div>
-        <span>Official Grade 3 Student Worktext</span>
-        <h1>Volume 2</h1>
-        <p>Units 4–6 · Lessons 20–33 · every official book page available</p>
-      </div>
-      <dl>
-        <div><dt>3</dt><dd>Units</dd></div>
-        <div><dt>14</dt><dd>Lessons</dd></div>
-        <div><dt>52</dt><dd>Sessions</dd></div>
-        <div><dt>396</dt><dd>Book pages inventoried</dd></div>
-      </dl>
-      <a href="https://online.flippingbook.com/view/336471940/" target="_blank" rel="noopener">Open official Volume 2 ↗</a>
-    </header>
-
-    <aside class="source-lock">
-      <strong>Official-source lock</strong>
-      <span>Student Worktext Volume 2 controls learner content and order. Teacher Guide Volume 2 controls guidance and solved teaching. The page registries fail closed if either source identity or page map drifts.</span>
-    </aside>
-
-    <section class="v2-unit-section">
-      <header><div><span>Official contents</span><h2>Choose a unit</h2></div><p>Open the unit map before entering its lessons.</p></header>
-      <div class="v2-unit-grid">
-        <article *ngFor="let unit of units">
-          <div class="unit-top"><b>Unit {{ unit.number }}</b><a [href]="unit.sourceUrl" target="_blank" rel="noopener">Official ↗</a></div>
-          <h3>{{ unit.title }}</h3>
-          <p>{{ unit.subtitle }}</p>
-          <dl>
-            <div><dt>{{ unit.lessons.length }}</dt><dd>Lessons</dd></div>
-            <div><dt>{{ totalSessions(unit) }}</dt><dd>Sessions</dd></div>
-            <div><dt>{{ unit.printPages }}</dt><dd>Printed pages</dd></div>
-          </dl>
-          <a class="primary-link" [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/units', unit.number]">Explore Unit {{ unit.number }} →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="v2-library-section">
-      <header><div><span>Complete official book</span><h2>Volume 2 page library</h2></div><p>Front matter, unit resources, Data Talks, review, glossary, correlations, and index are included.</p></header>
-      <div class="library-card-grid">
-        <a *ngFor="let group of libraryGroups" [routerLink]="['/ruchika/grade3/iready-interactive/volumes/2/library', group.key]">
-          <span>Book pp. {{ group.viewerStart }}–{{ group.viewerEnd }}</span>
-          <strong>{{ group.title }}</strong>
-          <small>{{ group.detail }}</small>
-        </a>
-      </div>
-    </section>
-  </section>
 
   <section *ngIf="unitFocus" class="v2-unit-overview" [attr.data-unit]="selectedUnit.number">
     <nav class="crumb"><a routerLink="/ruchika/grade3/iready-interactive/volumes/2">Volume 2</a><span>/</span><strong>Unit {{ selectedUnit.number }}</strong></nav>

@@ -1,0 +1,137 @@
+<main class="interactive-page">
+  <header class="top">
+    <div class="frame">
+      <a class="brand" [routerLink]="root"><b>iR+</b>Grade 3 i-Ready Math</a>
+      <a class="home" routerLink="/ruchika/grade3" aria-label="Grade 3 home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg>Home</a>
+    </div>
+  </header>
+  <div class="frame content">
+    <section class="intro">
+      <h1>{{ volume ? 'Choose a lesson' : 'Choose a volume' }}</h1>
+      <div class="actions">
+        <select aria-label="Jump to a lesson" #jumpMenu (change)="jump(jumpMenu)">
+          <option value="">Jump to lesson</option>
+          @for (item of books; track item.number) {
+            <optgroup [label]="'Volume ' + item.number">
+              @for (lesson of item.lessons; track lesson.number) {
+                <option [value]="lesson.number">{{ lesson.number }}. {{ lesson.title }}</option>
+              }
+            </optgroup>
+          }
+        </select>
+        <a href="/math-tour/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#2256dc;color:white;border-color:#1949c5;box-shadow:0 3px 6px #143da629">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="white"/><path d="M9 6.5 18 12 9 17.5Z" fill="#2256dc"/></svg>Animated Tour
+        </a>
+      </div>
+    </section>
+    @if (!volume) {
+      <div class="pair">
+        @for (item of books; track item.number) {
+          <section class="cover" [class.purple]="item.number === 2">
+            <a class="cover-head" [routerLink]="item.path">
+              <div><h2>Volume {{ item.number }}</h2><span>Lessons {{ item.lessons[0].number }} - {{ item.lessons.at(-1)?.number }}</span></div>
+              <svg viewBox="0 0 165 96" aria-hidden="true">
+                @if (item.number === 1) {
+                  <g transform="translate(9 10) rotate(-7 35 35)">
+                    <rect width="75" height="75" rx="5" fill="#2973dc"/>
+                    <path stroke="#b5dbff" stroke-width="2" d="M15 0V75M30 0V75M45 0V75M60 0V75M0 15H75M0 30H75M0 45H75M0 60H75"/>
+                  </g>
+                  <g transform="translate(96 12) rotate(8 18 35)">
+                    <rect width="14" height="72" rx="3" fill="#11947e"/><rect x="18" width="14" height="72" rx="3" fill="#11947e"/>
+                    <path d="M0 14H32M0 28H32M0 42H32M0 56H32" stroke="#d6fff4" stroke-width="2"/>
+                  </g>
+                  <g fill="#ffad22"><rect x="140" y="37" width="14" height="14" rx="3"/><rect x="140" y="56" width="14" height="14" rx="3"/></g>
+                } @else {
+                  <g stroke="#f6f2ff" stroke-width="3" stroke-linejoin="round">
+                    <circle cx="51" cy="48" r="42" fill="#7951d6"/>
+                    <path fill="#ffc350" d="M56 43V1A42 42 0 0 1 98 43Z"/>
+                    <path d="M51 6V90M9 48H93"/>
+                    <path fill="#16a58f" d="m84 84 32-57 35 57Z"/>
+                    <rect x="122" y="11" width="29" height="29" rx="4" fill="#4188e9" transform="rotate(13 136 25)"/>
+                  </g>
+                }
+              </svg>
+              <i aria-hidden="true">›</i>
+            </a>
+            @for (unit of item.units; track unit.number) {
+              <a class="chapter" [routerLink]="item.path" [queryParams]="{unit:unit.number}">
+                <b>Unit {{ unit.number }}</b><span>{{ topics[unit.number] }}</span><i aria-hidden="true">›</i>
+              </a>
+            }
+          </section>
+        }
+      </div>
+    } @else {
+      <section [class.purple]="volume === 2">
+        <nav class="switch" aria-label="Choose a volume">
+          @for (item of books; track item.number) {
+            <a [routerLink]="item.path" [class.purple]="item.number === 2" [attr.aria-current]="item.number === volume ? 'page' : null">
+              Volume {{ item.number }} <span>Lessons {{ item.lessons[0].number }} - {{ item.lessons.at(-1)?.number }}</span>
+            </a>
+          }
+        </nav>
+        <div class="layout">
+          <nav class="units" aria-label="Choose a unit">
+            @for (unit of book.units; track unit.number) {
+              <a [routerLink]="book.path" [queryParams]="{unit:unit.number}" [attr.aria-current]="unit.number === selected.number ? 'true' : null">
+                <b>Unit {{ unit.number }}</b><strong>{{ topics[unit.number] }}</strong>
+                <span>Lessons {{ unit.lessons[0].number }} - {{ unit.lessons.at(-1)?.number }}</span>
+              </a>
+            }
+          </nav>
+          <section class="list" aria-live="polite">
+            <h2>{{ topics[selected.number] }}</h2>
+            @for (lesson of selected.lessons; track lesson.number) {
+              <a class="chapter" [routerLink]="[book.base,'lessons',lesson.number]" [attr.data-lesson-number]="lesson.number">
+                <b>Lesson {{ lesson.number }}</b><span>{{ lesson.title }}</span><i aria-hidden="true">›</i>
+              </a>
+            }
+            <a class="resources" [routerLink]="[book.base, 'units', selected.number]">Unit {{ selected.number }} resources →</a>
+          </section>
+        </div>
+      </section>
+    }
+    <footer>
+      @if (volume) {<a [routerLink]="root">‹ All units</a>}
+      <a [routerLink]="[root, 'foundations']">Math foundations</a>
+      <details>
+        <summary>Books and teaching tools</summary>
+        <div class="tools">
+          @for (item of books; track item.number) {
+            <a [href]="item.official" target="_blank" rel="noopener">Official Volume {{ item.number }} ↗</a>
+          }
+          <details><summary>Volume 2 page library</summary>
+            @for (group of libraryGroups; track group.key) {
+              <a class="library" [routerLink]="[root, 'volumes', 2, 'library', group.key]">{{ group.title }} · pp. {{ group.viewerStart }} - {{ group.viewerEnd }}</a>
+            }
+          </details>
+          <details><summary>Teaching plans for Lessons 6 - 11</summary>
+          @for (prep of dailyMathPrep; track prep.lesson) {<article>
+            <div class="unit-card-topline"><span>{{ prep.role }} - Lesson {{ prep.lesson }}</span><a [href]="prep.studentSourceUrl" target="_blank" rel="noopener">Official student pp. {{ prep.studentPages }} ↗</a></div>
+            <h3>{{ prep.title }}</h3>
+            <p>{{ prep.goal }}</p>
+            <p><strong>Official session task (paraphrased):</strong> {{ prep.sourceAnchor }}</p>
+            <a class="open-unit" [routerLink]="[prep.lessonUrl]" [queryParams]="{ session: prep.session }">Open interactive Session {{ prep.session }} →</a>
+            <details class="overview-details volume-details">
+              <summary>Show teaching plan, practice and answer key</summary>
+              <p><strong>5-minute warm-up:</strong> {{ prep.warmup }}</p>
+              <p><strong>Visual demonstration:</strong> {{ prep.visual }}</p>
+              <p><strong>Explain:</strong> {{ prep.explain }}</p>
+              <p><strong>Alternate method:</strong> {{ prep.alternate }}</p>
+              <p><strong>Guided question:</strong> {{ prep.guided }}</p>
+              <p><strong>Guided answer:</strong> {{ prep.guidedAnswer }}</p>
+              <p><strong>Independent practice:</strong> {{ prep.practice }}</p>
+              <p><strong>Practice answer:</strong> {{ prep.practiceAnswer }}</p>
+              <p><strong>Misconception check:</strong> {{ prep.misconception }}</p>
+              <p><strong>Quick mastery check:</strong> {{ prep.mastery }}</p>
+              <p><strong>Mastery answer:</strong> {{ prep.masteryAnswer }}</p>
+              <p>Source cross-check: <a [href]="prep.studentSourceUrl" target="_blank" rel="noopener">Student Worktext pp. {{ prep.studentPages }}</a> and <a [href]="prep.teacherSourceUrl" target="_blank" rel="noopener">Teacher Guide reader pp. {{ prep.teacherPages }}</a>. All teaching prompts in this card are original supplemental examples, not official textbook exercises.</p>
+            </details>
+          </article>}
+          </details>
+          <a href="#backups" data-site-backups>Backups</a>
+        </div>
+      </details>
+    </footer>
+  </div>
+</main>
