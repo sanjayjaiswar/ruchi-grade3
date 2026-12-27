@@ -54,757 +54,977 @@ function notice(msg) {
   clearTimeout(toastTO);
   toastTO = setTimeout(() => ($('toast').hidden = true), 3800);
 }
-import { mountMap } from './map.js';
 import { tracks } from './tracks.js';
+import { sessions } from './sessions.js';
+import { renderModel, blank, escape } from './models.js';
+import { fox, flight, scenery } from './pip.js';
+const units = [
+  [1, 3, 'Big numbers', '384'],
+  [4, 13, 'Equal groups', '×'],
+  [14, 19, 'Area & stories', '▦'],
+  [20, 26, 'Fractions & data', '½'],
+  [27, 29, 'Measurement', '◷'],
+  [30, 33, 'Shapes', '△'],
+];
+const pad = (n) => String(n).padStart(2, '0'),
+  fmt = (x) => {
+    x = Math.floor(x);
+    return (
+      (x >= 3600 ? Math.floor(x / 3600) + ':' + pad(Math.floor(x / 60) % 60) : Math.floor(x / 60)) +
+      ':' +
+      pad(x % 60)
+    );
+  };
 const frames = [],
-  starts = [],
-  topics = [];
+  first = [],
+  sessionsAt = {},
+  bookOf = (n) => (n < 20 ? 1 : 2);
 let duration = 0;
-function add(file, index, slug, w, c, k) {
-  const cue = tracks[file][index];
-  frames.push({ ...cue, at: duration, file, slug, w, c, k });
-  duration += cue.dur;
-}
-add('overview', 0, 'voyage', -1);
-for (const c of chapters) {
-  if (worlds[c.world][1] === c.n) {
-    topics.push(frames.length);
-    add('overview', c.world + 1, 'map-' + (c.world + 1), c.world);
+function add(file, i, n, slug, title, section, extra = {}) {
+  const row = { ...tracks[file][i] };
+  if (file === 'overview') {
+    file = 'intro-' + i;
+    row.start = 0;
   }
-  starts[c.n] = frames.length;
+  frames.push({ ...row, n, slug, title, section, file, at: duration, ...extra });
+  duration += row.dur;
+}
+add('overview', 0, 0, 'voyage', 'Follow the math trail', 'Welcome');
+for (const c of chapters) {
+  const { n, world: w } = c;
+  if (worlds[w][1] === n)
+    add('overview', w + 1, n, 'map-' + (w + 1), worlds[w][0], 'On our way', { w });
+  first[n] = frames.length;
   for (let k = 0; k < 5; k++)
     add(
-      'lesson-' + String(c.n).padStart(2, '0'),
+      'lesson-' + pad(n),
       k,
-      'lesson-' + c.n + '-' + (k + 1),
-      c.world,
-      c,
-      k,
+      n,
+      'lesson-' + n + '-' + (k + 1),
+      k === 4 ? labs[n - 1][1] : c.title,
+      k === 4 ? 'Worked example' : 'Math story',
+      { c, k },
     );
+  for (const a of sessions.filter((x) => x.lesson === n)) {
+    const sid = n + '-' + a.session,
+      name = 's' + pad(n) + '-' + pad(a.session),
+      source = curriculum[n - 1].sessions[a.session - 1];
+    sessionsAt[sid] = frames.length;
+    add(name, 0, n, 'book-' + sid, source[3], 'Worktext', { a, book: true, sid, source });
+    add(name, 1, n, 'try-' + sid, a.title, 'Try it with Pip', { a, sid, source });
+  }
 }
-starts[34] = frames.length;
-add('closing', 0, 'finish', -1);
-const last = frames.length - 1,
-  first = (n) => starts[n];
-function fromHash() {
-  const slug = location.hash.slice(1).replace(/^(lesson-\d+)$/, '$1-1');
-  return Math.max(
-    0,
-    frames.findIndex((f) => f.slug === slug),
-  );
-}
-// Some examples use a practice spread later in the same session.
-function sourcePage(n, example) {
-  if (!example) return books[n - 1].opening;
-  return { 14: 317, 19: 435 }[n] ?? curriculum[n - 1].sessions[labs[n - 1][0] - 1][0];
-}
-const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-let pos = 0,
+first[34] = frames.length;
+add('closing', 0, 34, 'finish', 'Look how far you’ve come!', 'Finish');
+const last = frames.length - 1;
+const scopes = ['All', 'Book 1', 'Book 2'],
+  bounds = [
+    [0, frames.length],
+    [1, first[20] - 1],
+    [first[20] - 1, last],
+  ];
+const audio = new Audio(),
+  preload = new Audio(),
+  reduced = matchMedia('(prefers-reduced-motion: reduce)');
+audio.preload = 'auto';
+preload.preload = 'auto';
+audio.src = 'audio/intro-0.mp3';
+audio.preservesPitch = true;
+let scope = 0,
+  pos = -1,
   elapsed = 0,
-  speed = 1,
-  mode = '',
-  wasPlaying = false,
-  running = false,
-  toastTO,
-  voice = false,
-  volume = 1;
-let resume = Math.min(33, Math.max(1, +get('lastLesson', 1) || 1)),
-  done = new Set(get('done', []));
-const map = mountMap(
-  $('atlas'),
-  () => jump(0),
-  (i) => jump(topics[i]),
-  (n) => jump(first(n)),
-);
-const fmt = (sec) => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
-$('seek').max = duration;
-$('sectorLine').innerHTML = worlds
-  .map(
-    ([name, , col], i) =>
-      '<button style="--sc:' + col + '" data-world="' + i + '"><i></i>' + name + '</button>',
-  )
-  .join('');
-let lastMap = -1,
-  animations = [],
   part = -1,
-  value = -1;
-function progress(force = false, redraw = true) {
-  const f = frames[pos],
-    { c, k, parts } = f;
-  const i = parts.findLastIndex((p) => elapsed >= p[0]);
-  if (i !== part) {
+  value,
+  playing = false,
+  raf,
+  toastTO,
+  linkTimer,
+  token = 0,
+  animations = [],
+  activeFile = 'intro-0',
+  preloaded = '',
+  finished = false,
+  modalResume = false,
+  mode = '',
+  attempted = false,
+  wasPlaying = false;
+let guided = get('guided', true),
+  cc = get('cc', true),
+  stars = new Set(get('starsV2', []));
+const frame = () => frames[pos],
+  begin = () => bounds[scope][0],
+  end = () => bounds[scope][1],
+  offset = (i) => frames[i]?.at ?? duration,
+  total = () => offset(end()) - offset(begin());
+const scopeName = () => scopes[scope],
+  done = () => stars.size;
+$('mascot').innerHTML = fox;
+$('balloon').innerHTML = flight;
+document.querySelectorAll('.sky').forEach((e) => (e.innerHTML = scenery));
+function welcome(s = 0) {
+  control('zoom', 'full', 'Enlarge drawing');
+  stop();
+  clearPractice();
+  scope = s;
+  pos = -1;
+  $('welcome').hidden = false;
+  $('player').hidden = true;
+  document.body.classList.remove('zoom');
+  history.replaceState(null, '', location.pathname + location.search);
+  $('scopes').innerHTML = scopes
+    .map((title, i) => `<button data-scope="${i}" aria-pressed="${scope === i}">${title}</button>`)
+    .join('');
+  const items = sessions.filter((a) => !scope || bookOf(a.lesson) === scope);
+  $('stats').innerHTML =
+    `<strong>${new Set(items.map((a) => a.lesson)).size} lessons</strong> · ${items.length} sessions &nbsp; <span>${fmt(total())} narration + your practice time</span>`;
+  $('units').innerHTML = units
+    .map(([a, b, title, badge], i) =>
+      scope && bookOf(a) !== scope
+        ? ''
+        : `<button class="unit u${i}" data-unit="${i}"><b>${badge}</b><span><small>Book ${bookOf(a)} · Lessons ${a}-${b}</small>${title}</span></button>`,
+    )
+    .join('');
+  const r = get('journey', null);
+  $('resume').hidden = !r || !frames[r.pos] || r.pos < begin() || r.pos >= end();
+  if (!$('resume').hidden)
+    $('resume').textContent =
+      'Continue' +
+      (frames[r.pos].n > 0 && frames[r.pos].n < 34 ? ' lesson ' + frames[r.pos].n : '');
+  window.scrollTo(0, 0);
+}
+$('home').onclick = () => welcome();
+$('start').onclick = () => go(begin(), 0, true);
+$('resume').onclick = () => {
+  const r = get('journey', null);
+  if (r) go(r.pos, r.elapsed, true);
+};
+$('scopes').onclick = (e) => {
+  const b = e.target.closest('[data-scope]');
+  if (b) welcome(+b.dataset.scope);
+};
+$('units').onclick = (e) => {
+  const b = e.target.closest('[data-unit]');
+  if (b) contents(+b.dataset.unit);
+};
+$('scope').onclick = () => welcome(scope);
+$('current').onclick = () => contents(null, frame().n);
+const svg = (pic, box = '0 0 640 310') =>
+  `<svg class="diagram live" viewBox="${box}" aria-hidden="true">${pic}</svg>`;
+function scene() {
+  const f = frame(),
+    { n, a, c, k, section, title } = f,
+    lesson = n > 0 && n < 34;
+  if ($('player').hidden) window.scrollTo(0, 0);
+  $('player').hidden = false;
+  $('paper').classList.toggle('illustration', !a);
+
+  $('welcome').hidden = true;
+  $('scope').innerHTML = icon('map') + scopeName();
+  $('current').textContent = lesson
+    ? 'Lesson ' + n + ' · ' + curriculum[n - 1].title
+    : '33 lessons';
+  $('pages').hidden = !lesson;
+  $('part').textContent =
+    (a
+      ? 'Book ' +
+        bookOf(n) +
+        ' · Session ' +
+        a.session +
+        ' of ' +
+        curriculum[n - 1].sessions.length +
+        ' · '
+      : c
+        ? 'Book ' + bookOf(n) + ' · Lesson ' + n + ' · '
+        : '') + section;
+  $('title').textContent = title;
+  $('try').hidden = !c && !a;
+  $('try').innerHTML =
+    a && f.book ? 'Try the model' : a ? 'Your turn' : k === 4 ? 'Move the pieces' : 'Quick puzzle';
+  $('steps').innerHTML =
+    f.parts
+      .map(
+        (p, i) =>
+          `<button data-part="${i}" aria-label="Play step ${i + 1}" title="${escape(p[1]).replaceAll('"', '&quot;')}">${i + 1}</button>`,
+      )
+      .join('') +
+    `<span>${f.book ? 'Book problem' : a ? 'Practice' : k === 4 ? 'Example' : 'Listen & watch'}</span>`;
+  $('board').innerHTML = c && k < 4 ? draw(n, k) : '';
+  $('equation').textContent = c && k < 4 ? c.labels[k] : '';
+  part = -1;
+  value = null;
+  animations = [];
+  attempted = false;
+  finished = false;
+  if (c && k < 4) freeze();
+  $('scrub').max = total();
+  $('prev').disabled = pos === begin();
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(() => {
+    if (pos >= 0) history.replaceState(null, '', '#' + frame().slug);
+  }, 140);
+  if (!$('script').hidden) transcript();
+}
+function showModel(res) {
+  $('board').innerHTML = svg(res.pic, res.view || '0 0 640 310');
+}
+function freeze() {
+  animations = $('board').getAnimations({ subtree: true });
+  for (const anim of animations) {
+    anim.pause();
+    anim.currentTime = reduced.matches ? 100000 : 0;
+  }
+}
+const clamp = (x) => Math.min(1, Math.max(0, x));
+function update(force = false) {
+  if (pos < 0 || mode) return;
+  const f = frame(),
+    { parts, a, n, c, k } = f;
+  const i = Math.max(
+      0,
+      parts.findLastIndex(([at]) => at <= elapsed),
+    ),
+    diff = elapsed - parts[i][0],
+    span = (parts[i + 1]?.[0] ?? f.dur) - parts[i][0];
+  const change = i !== part || force;
+  if (!c && !a && f.n === 0) {
+    const ix = diff < 2.9 && i === 0 ? 0 : diff < 4.16 && i === 0 ? 1 : i === 0 ? 2 : 3;
+    if (value !== ix || change) {
+      value = ix;
+      const art = [
+        [4, 0],
+        [14, 3],
+        [19, 1],
+        [4, 3],
+      ][ix];
+      $('board').innerHTML = draw(...art);
+      $('equation').textContent = [
+        'Count the kites',
+        'Cover the rug',
+        'Read a graph',
+        'Our math adventure',
+      ][ix];
+      freeze();
+    }
+  }
+  if (change) {
     part = i;
     $('oneLine').textContent = parts[i][1];
-    SJCaptionSettings.refresh();
+    $('board').setAttribute('aria-label', parts[i][1]);
+    for (let b of $('steps').querySelectorAll('button'))
+      b.setAttribute('aria-current', +b.dataset.part === i);
+    for (let b of $('script').querySelectorAll('button'))
+      b.setAttribute('aria-current', +b.dataset.part === i);
+    if (!c && !a && n !== 0) {
+      const seq = [
+        [
+          [1, 0],
+          [1, 0],
+          [1, 2],
+        ],
+        [
+          [4, 1],
+          [4, 3],
+          [10, 1],
+        ],
+        [
+          [14, 0],
+          [14, 1],
+          [14, 3],
+        ],
+        [
+          [19, 0],
+          [19, 1],
+        ],
+        [
+          [4, 3],
+          [20, 0],
+          [20, 2],
+        ],
+        [
+          [21, 2],
+          [26, 0],
+        ],
+        [
+          [32, 1],
+          [32, 3],
+        ],
+      ];
+      const art =
+        n === 0
+          ? [
+              [4, 0],
+              [14, 2],
+            ][i]
+          : n === 34
+            ? [
+                [4, 0],
+                [19, 2],
+                [33, 3],
+              ][i]
+            : seq[f.w][Math.min(i, seq[f.w].length - 1)];
+      $('board').innerHTML = draw(...art);
+      $('equation').textContent = chapters[art[0] - 1].labels[art[1]];
+      freeze();
+    }
+  }
+  const chunks = parts[i][3];
+  if (chunks) {
+    const line = chunks.findLast(([when]) => when <= diff)?.[1] ?? chunks[0][1];
+    if ($('oneLine').textContent !== line) $('oneLine').textContent = line;
   }
   if (k === 4) {
-    const next = parts[i][2],
-      prev = i ? parts[i - 1][2] : next;
-    const span = Math.min(1.8, ((parts[i + 1]?.[0] ?? f.dur) - parts[i][0]) * 0.62);
+    const to = parts[i][2],
+      from = i ? parts[i - 1][2] : to;
     const v = reduced.matches
-      ? next
-      : Math.round(prev + (next - prev) * Math.min(1, (elapsed - parts[i][0]) / span));
-    if (value !== v) {
+      ? to
+      : Math.round(from + (to - from) * clamp(diff / Math.min(2, span * 0.65)));
+    if (value !== v || change) {
       value = v;
-      const result = model(c.n, v);
-      const graphic = $('board').querySelector('svg');
-      graphic.innerHTML = result.pic;
-      if ([4, 6, 7, 9, 10, 11, 12, 14, 15, 17].includes(c.n)) {
-        const b = graphic.getBBox();
-        graphic.setAttribute('viewBox', [b.x - 14, b.y - 9, b.width + 28, b.height + 18].join(' '));
-      }
-      if (c.n === 14 && v === 0 && i < 2) {
-        // Two tiles share a strip until the child sees them separated.
-        graphic.innerHTML +=
-          '<rect x="151" y="62" width="46" height="46" rx="3" fill="#2283da"/><rect x="178" y="62" width="46" height="46" rx="3" fill="#ffb544" opacity=".85"/><rect x="178" y="62" width="19" height="46" fill="#ed3145"/>';
-        result.eq = 'Overlap counts the red strip twice';
-        result.why = 'Slide the tiles apart so each part is covered once.';
-      }
-      $('board').querySelector('.equation').textContent = result.eq;
-      $('board').setAttribute('aria-label', result.eq + '. ' + result.why);
+      labArt(n, v, i);
+    }
+  } else if (a) {
+    const levels = f.book
+      ? [0, 0.32, 1.12, 2]
+      : a.model.variant === 'round'
+        ? [0, 0.15, 0.55, 1, 2]
+        : a.model.variant === 'estimate'
+          ? [0, 0.15, 1, 1.7, 2]
+          : [0, 0.14, 0.85, 1.48, 2];
+    let t = reduced.matches ? 1 : clamp(diff / (span * 0.77));
+    t = t * t * (3 - 2 * t);
+    const p = Math.round((levels[i] + (levels[i + 1] - levels[i]) * t) * 100) / 100;
+    if (p !== value || change) {
+      value = p;
+      const result = renderModel(a, f.book, p);
+      showModel(result);
+      $('equation').textContent = i === parts.length - 1 && p > 1.85 ? result.result : '';
     }
   }
-  const now = f.at + elapsed;
-  if (force || (redraw && performance.now() - lastMap > (c ? 110 : 55))) {
-    if (!reduced.matches || force)
-      map(c ? -1 : f.w, c ? now + 3 : elapsed, reduced.matches, c ? f.w : -1);
-    lastMap = performance.now();
-  }
-  for (const a of animations)
-    if (a.currentTime < a.effect.getComputedTiming().endTime || elapsed * 1000 < a.currentTime)
-      a.currentTime = elapsed * 1000;
-  $('seek').value = now;
-  $('seek').style.setProperty('--percent', (100 * now) / duration + '%');
-  const time = fmt(now) + ' / ' + fmt(duration);
-  if ($('vTime').textContent !== time) {
-    $('vTime').textContent = time;
-    $('seek').setAttribute('aria-valuetext', time);
+  for (const anim of animations)
+    if (!reduced.matches) anim.currentTime = (a || c ? elapsed : diff) * 1000;
+  const now = f.at - offset(begin()) + elapsed;
+  $('scrub').value = now;
+  $('scrub').style.setProperty('--pos', (100 * now) / total() + '%');
+  const time = fmt(now) + ' / ' + fmt(total());
+  if ($('clock').textContent !== time) {
+    $('clock').textContent = time;
+    $('scrub').setAttribute('aria-valuetext', time);
   }
 }
-function paint() {
-  const { w, c, k, slug } = frames[pos],
-    example = k === 4;
-  part = value = -1;
-  const end = pos === last;
-  $('view').classList.toggle('lesson', !!c);
-  $('overline').textContent = c
-    ? 'Lesson ' + c.n + ' of 33  ·  ' + worlds[w][0] + (example ? '  ·  Worked example' : '')
-    : w < 0
-      ? 'Grade 3  ·  33 lessons'
-      : 'Topic ' + (w + 1) + ' of 7';
-  $('title').textContent = c
-    ? example
-      ? labs[c.n - 1][1]
-      : c.title
-    : end
-      ? 'How the ideas connect'
-      : w < 0
-        ? 'Grade 3 Math'
-        : worlds[w][0];
-  $('view').style.setProperty('--topic', worlds[w]?.[2] || 'var(--water)');
-  $('board').hidden = !c;
-  $('sourceRow').hidden = !c;
-  if (c) {
-    const [student, teacher] = books[c.n - 1].pages.find(([s]) => s === sourcePage(c.n, example));
-    $('source').textContent = 'Student ' + student + ' · Teacher ' + teacher;
+function labArt(n, v, i = 99) {
+  let { pic, eq, why } = model(n, v);
+  if (n === 14 && v === 0 && i < 2) {
+    pic +=
+      '<rect x="151" y="62" width="46" height="46" rx="3" fill="#2283da"/><rect x="178" y="62" width="46" height="46" rx="3" fill="#ffb544" opacity=".85"/><rect x="178" y="62" width="19" height="46" fill="#ed3145"/>';
+    eq = 'Overlap counts the red strip twice';
   }
-  if (!c) zoom(false);
-  $('actions').innerHTML = '';
-  $('board').replaceChildren();
-  const act = c ? (example ? 'examples' : 'lessons') : 'overview';
-  for (const el of document.querySelectorAll('.movieActs button')) {
-    el.classList.toggle('on', el.id === act);
-    el.setAttribute('aria-pressed', el.id === act);
-  }
-  for (const [i, btn] of [...$('sectorLine').children].entries()) {
-    btn.classList.toggle('on', i === w);
-    btn.setAttribute('aria-pressed', i === w);
-    if (i === w) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-  if (c) {
-    resume = c.n;
-    save('lastLesson', resume);
-    $('board').innerHTML =
-      (example ? '<svg viewBox="0 0 540 222" class="diagram example"></svg>' : draw(c.n, k)) +
-      '<div class="equation"></div>';
-    if (!example) {
-      $('board').querySelector('.equation').textContent = c.labels[k];
-      $('board').setAttribute('aria-label', c.labels[k] + '. ' + c.lines[k]);
-    }
-    $('actions').innerHTML =
-      '<div class="steps" role="group" aria-label="Lesson steps">' +
-      [1, 2, 3, 4, 5]
-        .map(
-          (v, i) =>
-            '<button aria-label="' +
-            (i === 4 ? 'Worked example' : 'Step ' + v) +
-            '" data-pos="' +
-            (first(c.n) + i) +
-            '" aria-pressed="' +
-            (k === i) +
-            '">' +
-            v +
-            '</button>',
-        )
-        .join('') +
-      '</div><button class="secondary" data-act="explore">Explore</button><button class="secondary" data-act="quiz">' +
-      (done.has(c.n) ? icon('check') : '') +
-      'Try it</button>';
-  } else {
-    $('actions').innerHTML = end
-      ? '<button data-pos="0" class="secondary">Replay tour</button>'
-      : w < 0
-        ? '<button class="secondary" data-pos="' +
-          first(resume) +
-          '">' +
-          (resume > 1 ? 'Resume lesson ' + resume : 'Start lesson 1') +
-          '</button>'
-        : '<button class="secondary" data-pos="' +
-          first(worlds[w][1]) +
-          '">Start lesson ' +
-          worlds[w][1] +
-          '</button>';
-  }
-  if (!reduced.matches && c) {
-    const targets = $('board').querySelectorAll('.pop,.rise,.grow,.share,.trace,.rotateArray');
-    const beat = frames[pos].parts;
-    const delay = (el, time) => {
-      el.style.animationDelay = time + 's';
-    };
-    if (c.n === 14 && k === 1)
-      targets.forEach((el, i) => delay(el, i ? beat[1][0] + (i - 1) * 0.45 : 0));
-    if (c.n === 14 && k === 2) targets.forEach((el, i) => delay(el, i < 3 ? -0.6 : (i - 3) * 0.35));
-    if (c.n === 19 && k === 1) {
-      targets.forEach((el) => delay(el, -0.6));
-      const scores = [...$('board').querySelectorAll('text')].filter((t) =>
-        /^\d+$/.test(t.textContent),
-      );
-      scores.forEach((el, i) => {
-        el.classList.add('pop');
-        delay(el, beat[2][0] + i * 0.43);
-      });
-    }
-  }
-  animations = $('board').getAnimations({ subtree: true });
-  for (const a of animations) a.pause();
-  $('prev').disabled = !pos;
-  $('next').disabled = end;
-  if (location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug);
-  progress(true);
+  $('board').innerHTML = svg(pic, '0 0 540 222');
+  const g = $('board').firstElementChild,
+    b = g.getBBox();
+  if (
+    b.width > 0 &&
+    b.height > 0 &&
+    (b.x < 0 ||
+      b.y < 0 ||
+      b.x + b.width > 540 ||
+      b.y + b.height > 222 ||
+      [4, 6, 7, 9, 10, 11, 12, 14, 15, 17].includes(n))
+  )
+    g.setAttribute('viewBox', [b.x - 14, b.y - 9, b.width + 28, b.height + 18].join(' '));
+  $('equation').textContent = eq;
+  return why;
 }
-// A single clock drives the graph, model, captions and timeline, including after seeking.
-const cache = new Map();
-let context,
-  gain,
-  source,
-  epoch = 0,
-  base = 0,
-  stamp = 0,
-  raf,
-  backup,
-  waiting = false;
-function enableAudio() {
-  if (!context) {
-    context = new AudioContext();
-    gain = context.createGain();
-    gain.gain.value = volume;
-    gain.connect(context.destination);
-  }
-  return context.resume();
+function controls() {
+  control('play', playing ? 'pause' : 'play', playing ? 'Pause' : finished ? 'Play again' : 'Play');
+  $('play').disabled = !!mode;
+  $('mode').textContent = guided ? 'Guided' : 'Watch';
+  $('mode').title = guided
+    ? 'Pause for puzzles. Switch to continuous playback.'
+    : 'Play continuously. Switch to guided practice.';
+  $('cc').setAttribute('aria-pressed', cc);
+  $('oneLine').hidden = !cc;
+  $('stars').textContent = '★ ' + done();
 }
-function recording(file) {
-  return fetch('audio/' + file + '.mp3').then((r) => {
-    if (!r.ok) throw Error(r.status);
-    return r.arrayBuffer();
-  });
-}
-// Warm the opening recording before the first gesture. Decoding and playback
-// still use the audio context activated by the listener.
-const openingFile = frames[fromHash()].file;
-let openingBytes = recording(openingFile).catch(() => null);
-function bufferFor(file) {
-  if (!cache.has(file)) {
-    if (cache.size >= 3) cache.delete(cache.keys().next().value);
-    const pending =
-      file === openingFile && openingBytes
-        ? openingBytes.then((b) => b || recording(file))
-        : recording(file);
-    if (file === openingFile) openingBytes = null;
-    const req = pending.then((bytes) => context.decodeAudioData(bytes));
-    cache.set(file, req);
-    req.catch(() => cache.delete(file));
-  }
-  return cache.get(file);
-}
-function playerUI() {
-  control('play', running ? 'pause' : 'play', running ? 'Pause' : 'Play');
-  control(
-    'voice',
-    voice && volume ? 'volume' : 'mute',
-    voice && volume ? 'Turn narration off' : 'Listen to narration',
-    voice && volume ? (waiting ? 'Loading' : 'Voice on') : 'Listen',
-  );
-  $('voice').setAttribute('aria-pressed', !!(voice && volume));
-  $('play').setAttribute('aria-busy', waiting);
-  $('speed').textContent = speed + '×';
-}
-function clock() {
-  return source ? context.currentTime : performance.now() / 1000;
-}
-function updateTime() {
-  if (running && !waiting)
-    elapsed = Math.min(frames[pos].dur, base + Math.max(0, clock() - stamp) * speed);
+function saveTime() {
+  if (pos >= 0 && !finished) save('journey', { pos, elapsed });
 }
 function stop() {
-  updateTime();
-  running = waiting = false;
-  epoch++;
+  token++;
+  $('play').removeAttribute('aria-busy');
+  audio.pause();
   cancelAnimationFrame(raf);
-  clearTimeout(backup);
-  if (source) {
-    source.stop();
-    source.disconnect();
-    source = null;
+  playing = false;
+  saveTime();
+  controls();
+}
+function speed() {
+  audio.playbackRate = Number($('speed').value);
+  audio.defaultPlaybackRate = audio.playbackRate;
+  audio.preservesPitch = true;
+}
+function start() {
+  if (mode || pos < 0) return;
+  if (finished) return go(begin(), 0, true);
+  const id = ++token,
+    f = frame();
+  playing = true;
+  controls();
+  if (activeFile !== f.file) {
+    activeFile = f.file;
+    audio.src = 'audio/' + activeFile + '.mp3';
+    audio.load();
   }
-  playerUI();
-}
-// Keep the cue aligned to audio even when a device throttles animation frames.
-function syncAudio() {
-  if (!running || !source || waiting) return;
-  updateTime();
-  if (elapsed >= frames[pos].dur - 0.001) {
-    cancelAnimationFrame(raf);
-    tick();
-    return;
-  }
-  progress(false, false);
-  backup = setTimeout(syncAudio, 55);
-}
-function tick() {
-  if (!running) return;
-  updateTime();
-  progress();
-  if (elapsed >= frames[pos].dur - 0.001) {
-    if (pos < last) go(pos + 1, true);
-    else stop();
-  } else raf = requestAnimationFrame(tick);
-}
-async function play() {
-  if (running) return;
-  if (elapsed >= frames[pos].dur - 0.01) return go(pos === last ? 0 : pos + 1, true);
-  const id = ++epoch,
-    f = frames[pos];
-  running = true;
-  waiting = true;
-  playerUI();
-  if (voice) {
-    try {
-      const [, b] = await Promise.all([enableAudio(), bufferFor(f.file)]);
-      if (id !== epoch) return;
-      const length = f.dur - elapsed;
-      const node = context.createBufferSource();
-      node.buffer =
-        speed === 1 ? b : ClearSpeechTempo.render(context, b, f.start + elapsed, length, speed);
-      node.connect(gain);
-      source = node;
-      stamp = context.currentTime;
-      if (speed === 1) node.start(stamp, f.start + elapsed, length);
-      else node.start(stamp);
-      if (frames[pos + 1]?.file && frames[pos + 1].file !== f.file)
-        bufferFor(frames[pos + 1].file).catch(() => {});
-    } catch (e) {
-      if (id !== epoch) return;
+  speed();
+  const target = f.start + elapsed;
+  if (target > 0 || audio.readyState > 0) audio.currentTime = target;
+  $('play').setAttribute('aria-busy', 'true');
+  audio
+    .play()
+    .then(() => {
+      if (id !== token) return;
+      const next = frames.slice(pos + 1, end()).find((x) => x.file !== f.file);
+      if (next && preloaded !== next.file) {
+        preloaded = next.file;
+        preload.src = 'audio/' + preloaded + '.mp3';
+      }
+      $('play').removeAttribute('aria-busy');
+      tick(id);
+    })
+    .catch((e) => {
+      if (id !== token) return;
       stop();
-      voice = false;
-      playerUI();
-      notice('Audio could not load. Select Listen to retry.');
+      activeFile = '';
+      notice(
+        e.name === 'NotAllowedError'
+          ? 'Press play to continue.'
+          : 'Audio could not load. Press play to retry.',
+      );
+    });
+}
+function tick(id) {
+  if (id !== token || !playing) return;
+  const f = frame();
+  if (!audio.seeking) {
+    elapsed = Math.max(0, Math.min(f.dur, audio.currentTime - f.start));
+    if (f.a && !f.book && guided && !attempted && elapsed >= f.parts[3][0] - 0.25) {
+      elapsed = f.parts[3][0];
+      quiz(true);
       return;
     }
-  } else stamp = clock();
-  base = elapsed;
-  waiting = false;
-  playerUI();
-  if (source) backup = setTimeout(syncAudio, 55);
-  tick();
+    if (elapsed >= f.dur - 0.008 || audio.ended) {
+      elapsed = f.dur;
+      update();
+      if (pos + 1 >= end()) return finish();
+      if (frames[pos + 1].file === activeFile && !audio.ended) {
+        pos++;
+        scene();
+        elapsed = Math.max(0, audio.currentTime - frame().start);
+        update(true);
+        saveTime();
+      } else return go(pos + 1, 0, true);
+    } else update();
+  }
+  raf = requestAnimationFrame(() => tick(id));
 }
-function go(to, auto = running, offset = 0) {
+function finish() {
   stop();
-  pos = Math.max(0, Math.min(last, to));
-  elapsed = Math.max(0, Math.min(frames[pos].dur, offset));
-  paint();
-  if (auto) play();
+  finished = true;
+  controls();
+  save('journey', null);
+  panel(
+    'You made it!',
+    `<div class="prize">${fox}<h3>${scopeName()} complete</h3><p>You’ve collected ${done()} of 129 session stars.</p><button class="go" id="again">Pick a lesson</button></div>`,
+  );
+  $('again').onclick = () => {
+    dismiss(false);
+    welcome();
+  };
+}
+function go(i, t = 0, run = playing) {
+  if (!frames[i]) return;
+  stop();
+  clearPractice();
+  pos = i;
+  if (i < begin() || i >= end()) scope = 0;
+  elapsed = Math.min(Math.max(0, t), frame().dur);
+  scene();
+  attempted = !!frame().sid && elapsed >= frame().parts[3]?.[0];
+  update(true);
+  controls();
+  saveTime();
+  if (run) start();
 }
 function toggle() {
-  if (running) stop();
-  else play();
+  if (!mode) playing ? stop() : start();
 }
-function overlay(title, modeName, content) {
-  if (!$('panel').open) {
-    wasPlaying = running;
-    stop();
-    $('panel').showModal();
-  }
-  mode = modeName;
-  $('panelTitle').textContent = title;
-  $('body').innerHTML = content;
-  $('panel').scrollTop = 0;
-  $('close').focus({ preventScroll: true });
-}
-function dismiss(resumeIt = true) {
-  $('panel').close();
-  mode = '';
-  document.body.classList.remove('paused');
-  if (resumeIt && wasPlaying) play();
-  wasPlaying = false;
-}
-function jump(p, auto = true) {
-  if (mode) dismiss(false);
-  go(p, auto);
-}
-function explore() {
-  const c = frames[pos].c;
-  if (!c) return;
-  const [session, title, description, max, initial] = labs[c.n - 1];
-  const a = sourcePage(c.n, true),
-    z = a + 1;
-  overlay(
-    'Lesson ' + c.n + ' · Explore',
-    'lab',
-    `
- <h3 class="labTitle">${title}</h3>
- <div class="labPaper"><svg viewBox="0 0 540 222" role="img" id="experiment"></svg>
- <output id="result" for="handle" aria-live="polite"></output></div>
- <label for="handle">${description}</label>
- <div class="drag"><button id="minus" aria-label="One step back">−</button>
- <input type="range" min="0" max="${max}" step="1" value="${initial}" id="handle">
- <button id="plus" aria-label="One step forward">+</button></div>
- <p id="insight"></p>
- <div class="pair"><button id="ref">Worktext pp. ${a}-${z}</button><button id="back">Back to tour</button></div>`,
+$('play').onclick = toggle;
+$('prev').onclick = () => go(Math.max(begin(), pos - 1));
+$('next').onclick = () => (pos + 1 >= end() ? finish() : go(pos + 1));
+$('replay').onclick = () => go(pos, 0, true);
+$('speed').onchange = speed;
+$('cc').onclick = () => {
+  cc = !cc;
+  save('cc', cc);
+  controls();
+};
+$('mode').onclick = () => {
+  guided = !guided;
+  save('guided', guided);
+  controls();
+  notice(
+    guided
+      ? 'Pip will pause for each puzzle.'
+      : 'Watch straight through. Tap Your turn to stop for a puzzle.',
   );
-  const rail = $('handle'),
-    svg = $('experiment');
-  const update = () => {
-    const k = +rail.value,
-      { pic, eq, why } = model(c.n, k);
-    svg.innerHTML = pic;
-    svg.setAttribute('aria-label', eq + '. ' + why);
-    $('result').textContent = eq;
-    $('insight').textContent = why;
-    rail.setAttribute('aria-valuetext', eq);
-    $('minus').disabled = k === 0;
-    $('plus').disabled = k === max;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      svg.animate([{ opacity: 0.78 }, { opacity: 1 }], { duration: 155 });
-  };
-  rail.oninput = update;
-  $('minus').onclick = () => {
-    rail.stepDown();
-    update();
-  };
-  $('plus').onclick = () => {
-    rail.stepUp();
-    update();
-  };
-  $('ref').onclick = () => references(c.n, a);
-  $('back').onclick = () => dismiss();
-  update();
-}
-function filterLessons() {
-  const rows = [...$('body').querySelectorAll('button.row')];
-  const field = $('searchLesson');
-  field.oninput = () => {
-    const query = field.value
-      .trim()
-      .toLowerCase()
-      .replace(/^lesson\s+/, '');
-    rows.forEach((row, i) => {
-      const c = chapters[i],
-        entry = curriculum[i];
-      row.hidden = /^\d+$/.test(query)
-        ? Number(query) !== i + 1
-        : ![
-            entry.title,
-            c.title,
-            worlds[c.world][0],
-            ...entry.sessions.map((s) => s[3]),
-            ...c.lines,
-            labs[i][1],
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(query);
-    });
-    [...$('body').querySelectorAll('h3')].forEach(
-      (h, i) => (h.hidden = !rows.some((r, j) => chapters[j].world === i && !r.hidden)),
-    );
-    $('empty').hidden = rows.some((r) => !r.hidden);
-  };
-  field.onkeydown = (e) => {
-    if (e.key === 'Enter') rows.find((r) => !r.hidden)?.click();
-  };
-}
-
-function directory(book = false) {
-  let chapter = frames[pos].c;
-  overlay(
-    book ? 'i-Ready books' : 'Choose a lesson',
-    book ? 'index' : 'list',
-    '<input type="search" id="searchLesson" placeholder="Search by topic or lesson number" aria-label="Search lessons"><p id="empty" hidden>No matches. Try a topic like area or a number from 1 to 33.</p>' +
-      (book
-        ? '<p>Choose a lesson to see its original Student Worktext and Teacher Guide pages.</p>'
-        : '<button class="secondary" data-pos="0">' +
-          icon('map') +
-          ' See the whole journey</button>') +
-      worlds
-        .map(
-          ([name, start, color], i) =>
-            `<h3><span style="color:${color}">●</span> ${name}</h3>` +
-            chapters
-              .filter((c) => c.world === i)
-              .map(
-                (c) =>
-                  `<button class="row ${chapter === c ? 'current' : ''}" ${book ? 'data-book="' + c.n + '"' : 'data-pos="' + first(c.n) + '"'}><b>${String(c.n).padStart(2, '0')}</b><span>${c.title}<small class="official">${curriculum[c.n - 1].title}</small></span>${!book && done.has(c.n) ? icon('check') : ''}</button>`,
-              )
-              .join(''),
-        )
-        .join(''),
+};
+let scrubResume = false;
+$('scrub').oninput = () => {
+  scrubResume ||= playing;
+  const t = offset(begin()) + Number($('scrub').value);
+  const i = Math.min(
+    end() - 1,
+    frames.findLastIndex((f) => f.at <= t),
   );
-  filterLessons();
-  if (chapter) $('body').querySelector('.current')?.scrollIntoView({ block: 'center' });
+  go(i, t - offset(i), false);
+};
+$('scrub').onchange = () => {
+  if (scrubResume) start();
+  scrubResume = false;
+};
+function playPart(e) {
+  const b = e.target.closest('button[data-part]');
+  if (b) go(pos, frame().parts[+b.dataset.part][0], true);
 }
-function references(n, page) {
-  const b = books[n - 1],
-    v = b.volume;
-  const base =
-    '/ruchika/grade3/iready-interactive' + (v === 2 ? '/volumes/2' : '') + '/lessons/' + n;
-  overlay(
-    'Lesson ' + n + ' books',
-    'sources',
-    `<span class="eyebrow">i-Ready Classroom Mathematics · Volume ${v}</span><h3>${chapters[n - 1].title}</h3><p>The lesson starts on student page ${b.opening}. Choose a spread to see its matching Teacher Guide pages and the session activity.</p><label for="spread">Book pages by session</label><select id="spread">${b.pages.map(([s, t], i) => `<option value="${i}" ${s === (page || b.opening) ? 'selected' : ''}>${curriculum[n - 1].sessions.some(([a, z]) => s >= a && s <= z) ? 'S' + (curriculum[n - 1].sessions.findIndex(([a, z]) => s >= a && s <= z) + 1) : 'Intro'} · Student ${s}-${s + 1} · Teacher ${t}-${t + 1}</option>`).join('')}</select><p id="sessionName"></p><div id="pages"></div><section id="guide"></section><p>Student pages use printed numbers. Teacher pages use the online reader numbers.</p><div class="pair"><a href="${base}" target="_blank" rel="noopener">Open lesson ${icon('external')}</a><button data-act="index">All books</button></div>`,
-  );
-  const links = () => {
-    const [s, t] = b.pages[+$('spread').value];
-    const session = curriculum[n - 1].sessions.find(([a, z]) => s >= a && s <= z);
-    $('sessionName').textContent = session
-      ? session[2] + ' · ' + session[3]
-      : curriculum[n - 1].title;
-    const guide = $('guide');
-    guide.replaceChildren();
-    if (session) {
-      const [prompt, hint, reason] = session[4];
-      const heading = document.createElement('h3'),
-        question = document.createElement('p');
-      heading.textContent = 'Session activity';
-      question.textContent = prompt;
-      guide.append(heading, question);
-      for (const [label, copy] of [
-        ['Hint', hint],
-        ['Explain the reasoning', reason],
-      ]) {
-        const details = document.createElement('details'),
-          summary = document.createElement('summary'),
-          body = document.createElement('p');
-        summary.textContent = label;
-        body.textContent = copy;
-        details.append(summary, body);
-        guide.append(details);
-      }
-    }
-    $('pages').innerHTML = [
-      ['Student Worktext', v === 1 ? 336581625 : 336471940, s, v === 1 ? 12 : -454],
-      ['Teacher Guide', v === 1 ? 336223898 : 336020956, t, 0],
-    ]
-      .map(
-        ([name, id, start, offset]) =>
-          `<h3>${name}</h3><div class="pair">${[0, 1].map((i) => `<a target="_blank" rel="noopener" href="https://online.flippingbook.com/view/${id}/${start + offset + i}/">Page ${start + i}${icon('external')}</a>`).join('')}</div>`,
+$('steps').onclick = $('script').onclick = playPart;
+function transcript() {
+  $('script').innerHTML =
+    '<h2>' +
+    escape(frame().title) +
+    '</h2>' +
+    frame()
+      .parts.map(
+        ([t, line], i) =>
+          `<button data-part="${i}" aria-current="${i === part}"><b>${fmt(frame().at + t - offset(begin()))}</b>${escape(line)}</button>`,
       )
       .join('');
-  };
-  links();
-  $('spread').onchange = links;
 }
-function quiz() {
-  let c = frames[pos].c;
-  if (!c) return;
-  overlay(
-    'Try it',
-    'quiz',
-    `<span class="eyebrow">${c.title}</span><h3 class="question">${c.q}</h3><div class="choices">${c.opts.map((v, i) => `<button data-option="${i}">${v.replaceAll('<', '&lt;')}</button>`).join('')}</div><p id="feedback" role="status">Take your time. You can watch the model again.</p><button class="secondary" data-pos="${first(c.n)}">${icon('replay')} Watch again</button>`,
+$('transcript').onclick = () => {
+  const show = $('script').hidden;
+  $('script').hidden = !show;
+  $('transcript').setAttribute('aria-pressed', show);
+  if (show) {
+    transcript();
+    $('script').scrollIntoView({ block: 'nearest' });
+  } else window.scrollTo(0, 0);
+};
+$('zoom').onclick = () => {
+  const z = document.body.classList.toggle('zoom');
+  control('zoom', z ? 'exit' : 'full', z ? 'Shrink drawing' : 'Enlarge drawing');
+};
+$('full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    $('zoom').click();
+  }
+};
+document.onfullscreenchange = () =>
+  control(
+    'full',
+    document.fullscreenElement ? 'exit' : 'full',
+    document.fullscreenElement ? 'Exit full screen' : 'Full screen',
   );
-  $('body')
+function clearPractice() {
+  $('board').onpointerdown = $('board').onpointermove = $('board').onpointerup = null;
+  $('board').classList.remove('draggable');
+  $('board').removeAttribute('title');
+  mode = '';
+  $('practice').hidden = true;
+  $('practice').replaceChildren();
+  $('lesson').classList.remove('trying');
+  $('caption').hidden = $('action').hidden = false;
+  $('play').disabled = false;
+}
+function bindDrawing(slider) {
+  const board = $('board');
+  board.classList.add('draggable');
+  board.title = 'Slide across the picture to change it';
+  const apply = (e) => {
+    const box = board.getBoundingClientRect();
+    slider.value = String(
+      Math.round(clamp((e.clientX - box.left) / box.width) * Number(slider.max)),
+    );
+    slider.dispatchEvent(new Event('input'));
+  };
+  board.onpointerdown = (e) => {
+    board.setPointerCapture(e.pointerId);
+    apply(e);
+  };
+  board.onpointermove = (e) => {
+    if (board.hasPointerCapture(e.pointerId)) apply(e);
+  };
+  board.onpointerup = (e) => {
+    if (board.hasPointerCapture(e.pointerId)) board.releasePointerCapture(e.pointerId);
+  };
+}
+function practice(kind) {
+  if (kind === 'quiz') {
+    $('board').onpointerdown = $('board').onpointermove = $('board').onpointerup = null;
+    $('board').classList.remove('draggable');
+    $('board').removeAttribute('title');
+  }
+  if (!mode) wasPlaying = playing;
+  stop();
+  mode = kind;
+  $('action').hidden = $('caption').hidden = true;
+  $('practice').hidden = false;
+  $('lesson').classList.add('trying');
+  if (document.body.classList.contains('zoom')) $('zoom').click();
+  controls();
+}
+function back(run = wasPlaying) {
+  const tried = attempted;
+  clearPractice();
+  scene();
+  attempted = tried;
+  update(true);
+  controls();
+  if (run) start();
+}
+function quiz(auto = false) {
+  const { a, c, sid } = frame();
+  practice('quiz');
+  const [q, correct, ...distractors] = a
+    ? a.question
+    : [c.q, c.opts[c.index], ...c.opts.filter((_, i) => i !== c.index)];
+  const options = [...distractors];
+  options.splice((pos + Math.floor(pos / 3)) % 3, 0, correct);
+  const hint = a ? a.hint : c.hint;
+  if (a) {
+    // Stop on a complete, countable arrangement without revealing the answer.
+    const { kind, variant } = a.model;
+    const pose =
+      kind === 'place'
+        ? 1.1
+        : variant === 'round' || variant === 'table'
+          ? 0.95
+          : kind === 'clock' && variant !== 'read'
+            ? 0
+            : variant === 'missing-side'
+              ? 1.42
+              : variant === 'subtract'
+                ? 1
+                : kind === 'story'
+                  ? 1.3
+                  : 2;
+    const m = renderModel(a, false, pose);
+    if (kind === 'clock') m.pic = m.pic.replace(/<text[^>]*y="276"[^>]*>.*?<\/text>/g, '');
+    showModel(m);
+    $('equation').textContent = '';
+  }
+  $('practice').innerHTML =
+    `<h2>${escape(q)}</h2><div class="choices">${options.map((o, i) => `<button data-option="${i}">${escape(o)}</button>`).join('')}</div><div id="feedback" role="status"></div><div class="tools"><button id="hint">${fox}Hint</button>${a ? '<button id="explore">Move the pieces</button>' : ''}<button id="explain">${auto ? 'Show me how' : 'Back to story'}</button></div>`;
+  $('hint').onclick = () => {
+    $('feedback').textContent = hint;
+  };
+  $('explain').onclick = () => {
+    if (auto) attempted = true;
+    back(auto || wasPlaying);
+  };
+  if (a) $('explore').onclick = () => sandbox(() => quiz(auto));
+  $('practice')
     .querySelectorAll('[data-option]')
     .forEach(
-      (b, i) =>
+      (b) =>
         (b.onclick = () => {
-          if (i !== c.index) {
-            b.className = 'wrong';
-            $('feedback').textContent = 'Try again. ' + c.hint;
+          if (options[+b.dataset.option] !== correct) {
+            b.disabled = true;
+            $('feedback').textContent = 'Try again. ' + hint;
             return;
           }
-          b.className = 'correct';
-          done.add(c.n);
-          save('done', [...done]);
-          $('body')
+          b.classList.add('won');
+          $('practice')
             .querySelectorAll('[data-option]')
-            .forEach((t) => {
-              t.disabled = true;
-              t.style.opacity = t === b ? 1 : 0.6;
-            });
-          $('feedback').textContent = 'You got it! ' + c.hint;
-          const finish = c.n === 33;
-          $('body').querySelector('[data-pos]').outerHTML =
-            `<button class="primary" data-pos="${first(c.n + 1)}">${finish ? 'Finish tour' : 'Next lesson'}</button>`;
-          $('actions').querySelector('[data-act="quiz"]').innerHTML = icon('check') + 'Try it';
+            .forEach((x) => (x.disabled = true));
+          const fresh = a && !stars.has(sid);
+          if (a) {
+            stars.add(sid);
+            save('starsV2', [...stars]);
+            controls();
+            attempted = true;
+          }
+          $('feedback').textContent =
+            (fresh ? '★ A new star! ' : 'That’s right! ') + correct + ' is the answer.';
+          const next = $('explain');
+          next.textContent = a ? 'Hear why' : 'Continue';
+          next.classList.add('go');
+          next.onclick = () => {
+            if (a) elapsed = frame().parts[3][0];
+            back(true);
+          };
+          next.focus({ preventScroll: true });
         }),
     );
 }
-const openBooks = () =>
-  frames[pos].c
-    ? references(frames[pos].c.n, sourcePage(frames[pos].c.n, frames[pos].k === 4))
-    : directory(true);
-$('map').onclick = () => go(0, false);
-$('list').onclick = () => directory();
-$('books').onclick = openBooks;
+function sandbox(returnTo = null) {
+  const { a, n, book } = frame();
+  practice('lab');
+  $('practice').innerHTML =
+    '<h2 id="task"></h2><div id="tools" class="tools"></div><div class="tools"><button id="reset">Reset</button><button class="go" id="return">' +
+    (returnTo ? 'Back to puzzle' : 'Back to lesson') +
+    '</button></div>';
+  $('return').onclick = () => (returnTo ? returnTo() : back());
+  $('reset').onclick = () => sandbox(returnTo);
+  if (!a) {
+    const [, title, description, max, init] = labs[n - 1];
+    $('task').textContent = description;
+    $('tools').innerHTML =
+      `<button id="less" aria-label="One less">−</button><input id="adjust" type="range" min="0" max="${max}" value="${init}" aria-label="${escape(description)}"><button id="more" aria-label="One more">+</button>`;
+    const slider = $('adjust'),
+      draw = () => {
+        $('task').textContent = labArt(n, +slider.value);
+      };
+    slider.oninput = draw;
+    bindDrawing(slider);
+    $('less').onclick = () => {
+      slider.stepDown();
+      draw();
+    };
+    $('more').onclick = () => {
+      slider.stepUp();
+      draw();
+    };
+    draw();
+    return;
+  }
+  const t = blank(),
+    { kind, variant, values, labels } = a.model,
+    [x, y, z] = values;
+  let p = 2;
+  const render = () => {
+    const res = renderModel(a, !!book, p, book ? null : t);
+    showModel(res);
+    $('equation').textContent = p >= 1.98 ? res.result : '';
+    $('board').setAttribute('aria-label', res.result);
+  };
+  const add = (label, fn) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => {
+      fn();
+      render();
+    };
+    $('tools').append(b);
+    return b;
+  };
+  $('task').textContent = book ? frame().parts[0][1] : a.challenge;
+  const slider = document.createElement('input');
+  Object.assign(slider, { type: 'range', min: 0, max: 200, value: 200 });
+  slider.ariaLabel = 'Move through the model';
+  slider.oninput = () => {
+    p = +slider.value / 100;
+    render();
+  };
+  $('tools').append(slider);
+  bindDrawing(slider);
+  if (!book) {
+    const pair = (label, lo, hi, step = 1) => {
+      for (let sign of [-1, 1])
+        add((sign < 0 ? '− ' : '+ ') + label, () => {
+          p = 2;
+          slider.value = 200;
+          t.delta = Math.max(lo, Math.min(hi, t.delta + step * sign));
+        });
+    };
+    if (kind === 'line' && variant === 'round')
+      pair(
+        'Move',
+        Math.ceil((x - z) / Math.ceil((y - x) / 10)),
+        Math.floor((y - z) / Math.ceil((y - x) / 10)),
+      );
+    if (kind === 'place') pair('1', -Math.min(10, y), 10);
+    if (kind === 'groups' && variant !== 'regroup') {
+      const pack = variant === 'pack',
+        num = pack ? y : x;
+      pair(
+        pack ? 'Group size' : variant === 'share' ? 'Share' : 'Row',
+        1 - num,
+        (variant === 'subtract' ? 10 : 12) - num,
+      );
+    }
+    if (kind === 'fraction') {
+      pair('Piece', -x, 2 * y - x);
+      if (variant === 'equivalent') add('Split / join', () => (t.choice = 1 - t.choice));
+    }
+    if (kind === 'clock') pair('Minute', -Math.min(50, y ? y - x : 50), 50);
+    if (kind === 'measure')
+      variant === 'liquid' ? pair('1 liter', -y - z, x - y - z) : pair('Weight', -z, 9 - z);
+    if (kind === 'shape') {
+      if (variant === 'attributes') pair('Turn', -24, 24);
+      else if (variant === 'equal-area') add('New split', () => t.choice++);
+      else pair('Column', 1 - y, 10 - y);
+    }
+    if (kind === 'graph') {
+      if (variant === 'lineplot')
+        labels.forEach((l, i) =>
+          add('+ ' + l, () => (t.counts[i] = Math.min(7 - values[i + 1], (t.counts[i] || 0) + 1))),
+        );
+      else {
+        pair('Key', 1 - x, 6);
+        if (variant === 'both') add('Swap graph', () => (t.choice = 1 - t.choice));
+      }
+    }
+  }
+  render();
+}
+$('try').onclick = () => (frame().book || frame().k === 4 ? sandbox() : quiz());
+
+function panel(title, html) {
+  if (!$('panel').open) {
+    modalResume = playing;
+    stop();
+    $('panel').showModal();
+  }
+  $('panelTitle').textContent = title;
+  $('body').innerHTML = html;
+  $('body').scrollTop = 0;
+}
+function dismiss(resume = true) {
+  $('panel').close();
+  if (resume && modalResume && !mode) start();
+  modalResume = false;
+}
 $('panel').oncancel = (e) => {
   e.preventDefault();
   dismiss();
 };
 $('close').onclick = () => dismiss();
 $('panel').onclick = (e) => {
-  if (e.target === $('panel')) {
-    let r = e.target.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-      dismiss();
-  }
+  if (e.target === $('panel')) dismiss();
 };
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-world],[data-pos],[data-act],[data-book]');
-  if (!b) return;
-  const d = b.dataset;
-  if (d.world !== undefined) return jump(topics[+d.world]);
-  if (d.pos !== undefined) return jump(+d.pos, !!mode || !frames[pos].c || running);
-  if (d.book) return references(+d.book);
-  ({
-    books: openBooks,
-    index: () => directory(true),
-    jump: () => jump(first(1)),
-    start: play,
-    quiz,
-    explore,
-  })[d.act]?.();
-});
-$('screen').onclick = async () => {
-  try {
-    document.fullscreenElement
-      ? await document.exitFullscreen()
-      : await document.documentElement.requestFullscreen();
-  } catch {
-    notice('Full screen is unavailable in this browser.');
-  }
-};
-if (!document.fullscreenEnabled) $('screen').hidden = true;
-document.onfullscreenchange = () =>
-  control(
-    'screen',
-    document.fullscreenElement ? 'exit' : 'full',
-    document.fullscreenElement ? 'Exit full screen' : 'Full screen',
+function contents(unit = null, n = null) {
+  if (n > 0 && n < 34) return detail(n);
+  const all = unit == null;
+  const title = all ? 'All 33 lessons' : units[unit][2];
+  panel(
+    title,
+    `<div class="tools"><button id="all">All</button><button data-book="1">Book 1</button><button data-book="2">Book 2</button></div><input id="search" type="search" aria-label="Find lesson" placeholder="Find a lesson or number">
+ <div class="rows">${chapters
+   .map((c) => {
+     const n = c.n,
+       [a, b] = all ? [1, 33] : units[unit],
+       count = curriculum[n - 1].sessions.length;
+     const hits = Array.from(stars).filter((s) => s.startsWith(n + '-')).length;
+     return n < a || n > b
+       ? ''
+       : `<button data-n="${n}"><b>${n}</b><span><small>Book ${bookOf(n)} · ${count} sessions · ${fmt(offset(first[n] + 5 + count * 2) - offset(first[n]))}</small>${escape(curriculum[n - 1].title)}</span><strong>★ ${hits}/${count}</strong></button>`;
+   })
+   .join('')}</div><p id="none" hidden>No matching lessons</p>`,
   );
-$('voice').onclick = () => {
-  const on = !voice || !volume,
-    active = running;
-  stop();
-  voice = on;
-  if (voice && !volume) SJPlayerPreferences.setVolume(1);
-  if (voice) {
-    elapsed = frames[pos].parts[Math.max(0, part)][0];
-    progress(true);
-  }
-  playerUI();
-  if (voice || active) play();
-};
-$('play').onclick = toggle;
-$('next').onclick = () => go(pos + 1);
-$('prev').onclick = () => go(pos - 1);
-$('again').onclick = () => go(pos, true);
-$('worldBtn').onclick = $('overview').onclick = () => go(0, true);
-$('lessons').onclick = () =>
-  go(first(frames[pos].c?.n || worlds[frames[pos].w]?.[1] || resume), true);
-$('examples').onclick = () =>
-  go(first(frames[pos].c?.n || worlds[frames[pos].w]?.[1] || resume) + 4, true);
-$('practice').onclick = () => {
-  if (!frames[pos].c) go(first(worlds[frames[pos].w]?.[1] || resume), false);
-  quiz();
-};
-const rates = [0.75, 1, 1.25, 1.5, 2, 3, 4];
-$('speed').onclick = () => {
-  const active = running;
-  stop();
-  speed = rates[(rates.indexOf(speed) + 1) % rates.length];
-  playerUI();
-  if (active) play();
-};
-function caption(on) {
-  $('oneLine').hidden = !on;
-  $('cc').setAttribute('aria-pressed', on);
-  save('cc', on);
-}
-$('cc').onclick = () => caption($('oneLine').hidden);
-caption(get('cc', true));
-let dragging = false,
-  restart = false;
-$('seek').oninput = () => {
-  const at = +$('seek').value;
-  if (!dragging) {
-    restart = running;
-    dragging = true;
-  }
-  const target = Math.max(
-    0,
-    frames.findLastIndex((f) => f.at <= at),
-  );
-  go(target, false, at - frames[target].at);
-};
-$('seek').onchange = () => {
-  dragging = false;
-  if (restart) play();
-  restart = false;
-};
-function zoom(on) {
-  $('view').classList.toggle('enlarged', on);
-  $('zoom').textContent = on ? 'Fit' : 'Enlarge';
-  $('zoom').setAttribute('aria-pressed', on);
-}
-$('zoom').onclick = () => {
-  zoom(!$('view').classList.contains('enlarged'));
-  progress(true);
-};
-$('source').onclick = openBooks;
-$('script').onclick = () => {
-  const c = frames[pos].c;
-  overlay('Lesson ' + c.n + ' transcript', 'transcript', '<div id="lines"></div>');
-  for (let i = 0; i < 5; i++) {
-    const p = first(c.n) + i,
-      f = frames[p];
-    for (const [offset, line] of f.parts) {
-      const b = document.createElement('button');
-      b.className = 'phrase';
-      const t = document.createElement('time');
-      t.textContent = fmt(f.at + offset);
-      b.append(t, line);
-      b.onclick = () => {
-        dismiss(false);
-        go(p, true, offset);
-      };
-      if (p === pos && offset === f.parts[part][0]) b.setAttribute('aria-current', 'true');
-      $('lines').append(b);
+  $('all').onclick = () => contents();
+  const filter = (f) => {
+    let found = 0;
+    for (const b of $('body').querySelectorAll('[data-n]')) {
+      b.hidden = !f(+b.dataset.n);
+      if (!b.hidden) found++;
     }
-  }
-  $('lines').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
-};
+    $('none').hidden = found > 0;
+  };
+  $('body')
+    .querySelectorAll('[data-book]')
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          contents();
+          $('body')
+            .querySelectorAll('[data-n]')
+            .forEach((x) => (x.hidden = bookOf(+x.dataset.n) !== +b.dataset.book));
+          $('panelTitle').textContent = 'Book ' + b.dataset.book;
+        }),
+    );
+  $('search').oninput = (e) => {
+    let q = e.target.value.trim().toLowerCase();
+    filter(
+      (n) => !q || String(n).startsWith(q) || curriculum[n - 1].title.toLowerCase().includes(q),
+    );
+  };
+  $('body')
+    .querySelectorAll('[data-n]')
+    .forEach((b) => (b.onclick = () => detail(+b.dataset.n)));
+}
+function detail(n) {
+  const source = curriculum[n - 1];
+  panel(
+    'Lesson ' + n,
+    `<button id="all">‹ All lessons</button><h3>${escape(source.title)}</h3>
+ <div class="tools"><button data-go="${first[n]}" class="go">${icon('play')} Play from start</button><button data-go="${first[n] + 4}">Worked example</button><button id="refs">Books</button></div>
+ ${source.sessions
+   .map(([a, b, phase, title], j) => {
+     const id = n + '-' + (j + 1),
+       i = sessionsAt[id];
+     return `<article><small>Session ${j + 1} · ${phase} · pp. ${a}-${b} ${stars.has(id) ? '★' : ''}</small><h3>${escape(title)}</h3><div class="tools"><button data-go="${i}">${icon('play')} Book problem</button><button data-go="${i + 1}">${escape(frames[i + 1].title)}</button><button data-puzzle="${i + 1}">Puzzle</button></div></article>`;
+   })
+   .join('')}`,
+  );
+  $('all').onclick = () => contents();
+  $('refs').onclick = () => references(n);
+  $('body')
+    .querySelectorAll('[data-go],[data-puzzle]')
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          dismiss(false);
+          go(+(b.dataset.go ?? b.dataset.puzzle), 0, !!b.dataset.go);
+          if (b.dataset.puzzle) quiz();
+        }),
+    );
+}
+$('list').onclick = () => contents();
+$('stars').onclick = () => contents();
+$('pages').onclick = () =>
+  references(
+    frame().n,
+    frame().source?.[0] ??
+      (frame().k === 4
+        ? curriculum[frame().n - 1].sessions[labs[frame().n - 1][0] - 1][0]
+        : undefined),
+  );
+function references(n, page) {
+  const { volume: v, pages } = books[n - 1];
+  panel(
+    'Lesson ' + n + ' · Book ' + v,
+    `<button id="lessonIndex">‹ Sessions</button><h3>${escape(curriculum[n - 1].title)}</h3><label for="spread">Choose a spread</label><select id="spread">${pages.map(([s, t], i) => `<option value="${i}" ${s === page ? 'selected' : ''}>Student ${s}-${s + 1} · Teacher ${t}-${t + 1}</option>`).join('')}</select><div id="sources"></div>`,
+  );
+  $('lessonIndex').onclick = () => detail(n);
+  const show = () => {
+    const [s, t] = pages[+$('spread').value],
+      session = curriculum[n - 1].sessions.find(([a, b]) => s >= a && s <= b);
+    $('sources').innerHTML =
+      (session
+        ? `<article><small>${session[2]} · ${session[3]}</small><h3>${escape(session[4][0])}</h3><details><summary>Hint</summary>${escape(session[4][1])}</details><details><summary>Explain</summary>${escape(session[4][2])}</details></article>`
+        : '') +
+      [
+        ['Student Worktext', v === 1 ? 336581625 : 336471940, s, v === 1 ? 12 : -454],
+        ['Teacher Guide', v === 1 ? 336223898 : 336020956, t, 0],
+      ]
+        .map(
+          ([name, id, start, shift]) =>
+            `<h3>${name}</h3><div class="tools">${[0, 1].map((i) => `<a target="_blank" rel="noopener" href="https://online.flippingbook.com/view/${id}/${start + shift + i}/">Page ${start + i}${icon('external')}</a>`).join('')}</div>`,
+        )
+        .join('') +
+      '<p>Student numbers are printed pages. Teacher numbers are reader pages.</p>';
+  };
+  show();
+  $('spread').onchange = show;
+}
 function appearance() {
   const light = document.documentElement.dataset.tourTheme === 'light';
+  document.documentElement.toggleAttribute(
+    'data-custom',
+    SJPortalAppearance.get().family !== 'system',
+  );
   control('theme', light ? 'moon' : 'sun', light ? 'Dark mode' : 'Light mode');
-  progress(true);
 }
 $('theme').onclick = () =>
   SJPortalAppearance.save({
@@ -819,35 +1039,49 @@ SJPlayerPreferences.mount({
   volume: {
     available: true,
     apply: (v) => {
-      volume = v;
-      if (gain) gain.gain.setTargetAtTime(v, context.currentTime, 0.014);
-      playerUI();
+      audio.volume = v;
+      audio.muted = v === 0;
     },
   },
 });
 SJPortalAppearance.subscribe(appearance);
-window.addEventListener('resize', () => progress(true));
+appearance();
 document.addEventListener('keydown', (e) => {
-  if (mode || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,select,textarea'))
+  if (
+    $('panel').open ||
+    pos < 0 ||
+    e.altKey ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.target.matches('input,select,textarea')
+  )
     return;
   if (e.key === ' ' && e.target.closest('button,a')) return;
   const fn = {
     ' ': toggle,
-    ArrowLeft: () => go(pos - 1),
-    ArrowRight: () => go(pos + 1),
+    ArrowLeft: () => $('prev').click(),
+    ArrowRight: () => $('next').click(),
     c: () => $('cc').click(),
-    f: () => $('screen').click(),
-    m: () => $('voice').click(),
+    f: () => $('full').click(),
+    Escape: () => {
+      if (document.body.classList.contains('zoom')) $('zoom').click();
+      else if (mode) back();
+    },
   }[e.key];
   if (fn) {
     e.preventDefault();
     fn();
   }
 });
+window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stop();
+  if (document.hidden && playing) stop();
 });
-window.onpagehide = stop;
-window.onhashchange = () => jump(fromHash(), false);
-go(fromHash(), !reduced.matches);
-appearance();
+function fromLink() {
+  const slug = location.hash.slice(1).replace(/^(lesson-\d+)$/, '$1-1'),
+    initial = frames.findIndex((f) => f.slug === slug);
+  if (initial >= 0) go(initial, 0, false);
+  else welcome();
+}
+window.addEventListener('hashchange', fromLink);
+fromLink();

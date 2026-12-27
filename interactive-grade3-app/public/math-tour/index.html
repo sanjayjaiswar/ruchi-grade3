@@ -1,100 +1,110 @@
 <!doctype html>
-<html lang="en" data-tour-theme="dark">
+<html lang="en" data-tour-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Grade 3 Math | Animated Tour</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Math Adventure | Grade 3 Animated Tour</title>
     <script src="portal-appearance-v3.js"></script>
     <link rel="stylesheet" href="cc-settings-v1.css" />
     <link rel="stylesheet" href="player-preferences-v2.css" />
-    <link rel="stylesheet" href="player-alignment-v2.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body data-mode="voyage">
-    <div id="app">
-      <header>
+  <body>
+    <header>
+      <button class="brand" id="home"><span id="mascot"></span><span>Math Adventure</span></button>
+      <button id="list" data-icon="map">Lessons</button>
+      <div class="headerActions">
+        <button id="stars" title="Your stars">★ 0</button>
+        <button id="theme" aria-label="Dark mode"></button>
         <a
-          class="brand"
           href="/ruchika/grade3/iready-interactive"
-          aria-label="Return to Grade 3 Math"
-          ><b>3</b>Grade 3 Math</a
-        >
-        <nav>
-          <button id="map" data-icon="map">Map</button
-          ><button id="list" data-icon="list">Contents</button
-          ><button id="books" data-icon="book">Books</button>
-        </nav>
-        <div class="headerActions">
-          <button id="voice" data-icon="volume">Listen</button>
-          <button id="theme" data-icon="sun" aria-label="Light mode"></button>
-          <a
-            href="/ruchika/grade3/iready-interactive"
-            data-icon="home"
-            aria-label="All i-Ready lessons"
-          ></a>
-        </div>
-      </header>
-      <div class="movieTop">
-        <div class="movieActs">
-          <button id="overview">Overview</button><button id="lessons">Lessons</button
-          ><button id="examples">Worked examples</button><button id="practice">Try it</button>
-        </div>
-        <div id="sectorLine" aria-label="Math topics"></div>
+          aria-label="Return to Grade 3"
+          data-icon="home"
+        ></a>
       </div>
-      <main id="view">
-        <canvas
-          id="atlas"
-          aria-label="Grade 3 math map. Choose a topic above or a lesson from Lessons."
-        ></canvas>
-        <div id="scene">
-          <div id="headline" class="frameLabel">
-            <small id="overline"></small>
-            <h1 id="title"></h1>
+    </header>
+    <main id="welcome">
+      <div class="sky" aria-hidden="true"></div>
+      <section class="hero">
+        <div>
+          <small>Grade 3 &nbsp; • &nbsp; Math tour</small>
+          <h1>Ready for a<br /><em>math adventure?</em></h1>
+          <p>
+            Fly with Pip through 33 lessons. Move the pieces, try a puzzle and earn a star in every
+            session.
+          </p>
+          <div class="launch">
+            <button id="start" class="go" data-icon="play">Start adventure</button
+            ><button id="resume" hidden>Continue</button>
           </div>
-          <div id="board" role="img"></div>
-          <div id="sourceRow">
-            <button id="source"></button><button id="zoom" aria-pressed="false">Enlarge</button
-            ><button id="script">Transcript</button>
-          </div>
-          <div id="voiceLine"><span id="oneLine"></span></div>
-          <div id="actions"></div>
         </div>
-      </main>
-      <footer class="vBar">
-        <input
-          type="range"
-          min="0"
-          step="0.01"
-          value="0"
-          aria-label="Animation timeline"
-          id="seek"
-        />
-        <div class="vControls controls">
-          <button id="worldBtn" aria-label="Play full map">◎ All</button>
+        <div id="balloon" aria-hidden="true"></div>
+      </section>
+      <section class="path">
+        <div id="scopes" aria-label="Choose books"></div>
+        <div id="stats"></div>
+        <div id="units"></div>
+      </section>
+    </main>
+    <main id="player" hidden>
+      <div class="sky" aria-hidden="true"></div>
+      <div id="trail">
+        <button id="scope"></button><button id="current"></button
+        ><button id="pages" data-icon="book">Book pages</button>
+      </div>
+      <section id="lesson">
+        <div id="heading">
+          <small id="part"></small>
+          <h1 id="title"></h1>
+        </div>
+        <div id="paper">
+          <div id="board" role="img"></div>
+          <div id="equation"></div>
+          <button id="zoom" aria-label="Enlarge drawing" data-icon="full"></button>
+        </div>
+        <div id="action">
+          <div id="steps"></div>
+          <button id="try" data-icon="play">Try it</button>
+        </div>
+        <div id="caption"><span id="oneLine"></span></div>
+        <div id="practice" hidden></div>
+      </section>
+      <footer>
+        <input type="range" id="scrub" min="0" step=".01" value="0" aria-label="Tour timeline" />
+        <div class="vControls">
           <button id="prev" data-icon="prev" aria-label="Previous scene"></button>
-          <button id="play" data-icon="play" aria-label="Play"></button>
+          <button id="play" aria-label="Play"></button>
           <button id="next" data-icon="next" aria-label="Next scene"></button>
-          <time id="vTime"></time>
-          <button id="speed" aria-label="Playback speed">1×</button>
-          <button id="again" data-icon="replay" aria-label="Replay scene"></button>
-          <button id="cc" aria-label="Closed captions" aria-pressed="true" aria-controls="oneLine">
-            CC
-          </button>
-          <button id="screen" data-icon="full" aria-label="Full screen"></button>
+          <button id="replay" data-icon="replay" aria-label="Replay this scene"></button>
+          <output id="clock"></output>
+          <div class="space"></div>
+          <button id="mode">Guided</button>
+          <select id="speed" aria-label="Playback speed">
+            <option value=".75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+          </select>
+          <button id="cc" title="Captions" aria-label="Captions">CC</button>
+          <button id="transcript" data-icon="list" aria-label="Transcript"></button>
+          <button id="full" data-icon="full" aria-label="Full screen"></button>
         </div>
       </footer>
-    </div>
-    <dialog id="panel" aria-labelledby="panelTitle">
-      <div class="top">
+      <section id="script" hidden></section>
+    </main>
+    <dialog id="panel">
+      <div class="bar">
         <h2 id="panelTitle"></h2>
-        <button id="close" data-icon="close" aria-label="Close"></button>
+        <button id="close" aria-label="Close" data-icon="close"></button>
       </div>
-      <div id="body"></div>
+      <section id="body"></section>
     </dialog>
     <div id="toast" role="status" hidden></div>
     <script src="cc-settings-v1.js"></script>
     <script src="player-preferences-v2.js"></script>
-    <script src="clear-speech-tempo.js"></script>
     <script type="module" src="player.js"></script>
   </body>
 </html>
