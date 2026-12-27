@@ -1,4 +1,3 @@
-import { worlds } from './course.js';
 const ink = '#16294c',
   blue = '#2493e6',
   sky = '#89d6ff',
@@ -38,7 +37,6 @@ const dot = (x, y, r, c) =>
   O(x, y + 2, r, ink, 'opacity=".16"') +
   O(x, y, r, c) +
   O(x - r * 0.27, y - r * 0.33, r * 0.25, '#fff8');
-const star = P('M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12', milk);
 const face =
   O(-17, -4, 5, ink) +
   O(17, -4, 5, ink) +
@@ -47,196 +45,6 @@ const face =
   P('M-7 6 Q0 15 7 6', 'none', ink, 3.5) +
   O(-26, 4, 5, '#ff837d') +
   O(26, 4, 5, '#ff837d');
-export const rocket = G(
-  0,
-  0,
-  P('M-13 1Q-34 13 -30 31L-10 23 M13 1Q34 13 30 31L10 23', '#ff6250') +
-    P('M-9 21Q-13 39 0 53Q14 37 9 21', '#ff9a32', 'none', 0, 'class="flame"') +
-    P('M-5 21L0 39L5 21', '#fff697') +
-    P('M-15 22Q-26 -20 0 -43Q26 -20 15 22Z', milk) +
-    P('M-13 -25Q-8 -37 0 -43Q8 -37 13 -25Z', '#ff6250') +
-    R(-15, 18, 30, 7, '#70a5e0', 3) +
-    O(0, -5, 12, '#27518b') +
-    dot(0, -5, 8, '#58ddff'),
-  1,
-  43,
-);
-function symbol(i) {
-  switch (i) {
-    case 0:
-      return G(0, 0, T(-22, 11, 1, 36, ink) + T(0, 5, 2, 42, ink) + T(23, 11, 3, 35, ink), 1, -8);
-    case 1:
-      return each(6, (j) => dot(-19 + 19 * (j % 3), -10 + 20 * Math.floor(j / 3), 8, ink));
-    case 2:
-      return G(
-        0,
-        0,
-        each(9, (j) =>
-          R(-25 + (j % 3) * 17, -25 + Math.floor(j / 3) * 17, 15, 15, j === 2 ? milk : ink, 3),
-        ),
-        1,
-        -9,
-      );
-    case 3:
-      return (
-        each(3, (j) =>
-          R(-25 + j * 18, 22 - [24, 47, 35][j], 14, [24, 47, 35][j], j === 1 ? milk : ink, 4),
-        ) + L(-30, 25, 30, 25, ink, 4)
-      );
-    case 4:
-      return P('M-2 -2H-29A27 27 0 0 1-2 -29Z', milk) + P('M3 -2V-29A27 27 0 1 1-24 1H3Z', ink);
-    case 5:
-      return G(
-        0,
-        0,
-        R(-32, -13, 64, 26, ink, 5) +
-          each(7, (j) => L(-24 + j * 8, -12, -24 + j * 8, j % 2 ? -6 : 1, gold, 2.6)),
-        1,
-        -35,
-      );
-    case 6:
-      return G(
-        0,
-        0,
-        R(-25, -6, 31, 31, ink, 4) +
-          P('M10 -28L32 10H-12Z', milk, ink, 3) +
-          O(10, 10, 12, gold, 'stroke="' + ink + '" stroke-width="3"'),
-        1,
-        -8,
-      );
-  }
-}
-export function planet(i, x, y, s, uid) {
-  const c = worlds[i][2],
-    id = uid + 'p' + i;
-  return G(
-    x,
-    y,
-    `<defs><radialGradient id="${id}" cx=".32" cy=".22" r=".84"><stop stop-color="white" stop-opacity=".65"/><stop offset=".48" stop-color="${c}" stop-opacity=".05"/><stop offset="1" stop-color="#240c68" stop-opacity=".44"/></radialGradient></defs>` +
-      O(0, 0, 61, c, 'opacity=".09"') +
-      ring(0, 0, 55, c, 1) +
-      O(0, 0, 49, c) +
-      O(0, 0, 49, 'url(#' + id + ')') +
-      O(-28, -24, 7, '#fff3') +
-      O(-37, -12, 3, '#fff4') +
-      O(33, 18, 7, '#2a235011') +
-      O(21, 33, 4, '#2a235011') +
-      (i === 1 || i === 5
-        ? G(
-            0,
-            0,
-            P('M-48 -8C-125 14 114 17 48 -8', 'none', c, 6) +
-              P('M-48 -8C-125 14 114 17 48 -8', 'none', milk, 1.6),
-            1,
-            -19,
-          )
-        : '') +
-      symbol(i) +
-      G(44, -38, star, 0.68) +
-      O(-53, 32, 3, c),
-    s,
-  );
-}
-const sun =
-  each(12, (i) => G(0, 0, R(-4, -88, 8, 15, '#ffcf53', 4), 1, i * 30)) +
-  O(0, 0, 70, '#ffbd3d') +
-  O(0, -2, 65, 'url(#sunlight)') +
-  G(0, 3, face, 1.6);
-export function galaxy(active, phone = false, mini = false) {
-  const w = phone ? 420 : 1100,
-    h = phone ? 470 : 490,
-    pts = phone
-      ? [
-          [63, 127],
-          [210, 55],
-          [357, 127],
-          [351, 273],
-          [284, 396],
-          [124, 396],
-          [65, 273],
-        ]
-      : [
-          [108, 222],
-          [300, 90],
-          [550, 71],
-          [800, 90],
-          [992, 222],
-          [789, 384],
-          [311, 384],
-        ];
-  const uid = mini ? 'mini' : 'full',
-    cx = w / 2,
-    cy = phone ? 227 : 265;
-  let orbit = phone
-    ? 'M63 127Q93 55 210 55Q327 55 357 127Q399 202 351 273Q347 370 284 396Q210 440 124 396Q60 362 65 273Q20 200 63 127'
-    : 'M108 222Q145 105 300 90Q426 55 550 71Q681 55 800 90Q950 110 992 222Q985 345 789 384Q550 432 311 384Q129 351 108 222';
-  return (
-    `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" class="galaxy" aria-label="Map of seven connected math topics"><defs><radialGradient id="sunlight" cx=".4" cy=".25" r=".75"><stop stop-color="#fff8a6"/><stop offset=".74" stop-color="#ffdb54"/><stop offset="1" stop-color="#ff9a36"/></radialGradient></defs>` +
-    P(orbit, 'none', '#8ebcff44', 2) +
-    P(orbit, 'none', '#b6daff', 2.2, 'stroke-dasharray="2 12" class="drift"') +
-    each(7, (i) => {
-      const [x, y] = pts[i];
-      return P(
-        `M${cx} ${cy}Q${(x + cx) / 2 + 38} ${(y + cy) / 2 - 24} ${x} ${y}`,
-        'none',
-        worlds[i][2],
-        active === i ? 4 : 1.6,
-        `opacity="${i === active ? 0.95 : 0.24}" stroke-dasharray="5 7" class="drift"`,
-      );
-    }) +
-    G(cx, cy, '<g class="float">' + sun + '</g>', phone ? 0.73 : 0.94) +
-    (mini
-      ? ''
-      : active < 0
-        ? G(
-            cx + (phone ? 86 : 143),
-            cy - 24,
-            '<g class="float">' + rocket + '</g>',
-            phone ? 0.54 : 0.82,
-          )
-        : (() => {
-            const [x, y] = pts[active],
-              angle = Math.atan2(y - cy, x - cx),
-              radius = Math.hypot(x - cx, y - cy) - (phone ? 68 : 92);
-            return G(
-              cx,
-              cy,
-              `<g style="transform:translateX(${radius}px)" class="launch">` +
-                G(0, 0, rocket, phone ? 0.43 : 0.68, 47) +
-                '</g>',
-              1,
-              (angle * 180) / Math.PI,
-            );
-          })()) +
-    each(7, (i) => {
-      let [x, y] = pts[i],
-        on = i === active,
-        c = worlds[i][2],
-        s = phone ? 0.74 : mini ? 1.34 : 1;
-      return (
-        `<g data-world="${i}" tabindex="0" role="button" aria-label="Start ${worlds[i][0]}" class="world ${on ? 'selected' : ''}">` +
-        G(
-          x,
-          y,
-          (on ? ring(0, 0, 65 * s, c, 3) : '') +
-            `<g class="bob" style="animation-delay:-${i * 0.63}s">${planet(i, 0, 0, s, uid)}</g>`,
-        ) +
-        (mini
-          ? ''
-          : T(
-              x,
-              y + (phone ? 66 : 86),
-              worlds[i][0],
-              phone ? 16 : 23,
-              on ? c : 'var(--white)',
-              850,
-            )) +
-        '</g>'
-      );
-    }) +
-    '</svg>'
-  );
-}
 function grid(x, y, cols, rows, dx, dy, f) {
   return each(rows * cols, (i) =>
     G(x + (i % cols) * dx, y + Math.floor(i / cols) * dy, f(i, i % cols, Math.floor(i / cols))),
@@ -511,24 +319,36 @@ function groups(n, k) {
 function area(n, k) {
   if (n === 14)
     return (
-      R(114, 28, 432, 232, '#5b489c', 6) +
+      R(168, 36, 324, 224, '#5b489c', 6) +
       each(
-        14,
+        13,
         (i) =>
-          L(98, 40 + 16 * i, 115, 40 + 16 * i, violet) +
-          L(546, 40 + 16 * i, 562, 40 + 16 * i, violet),
+          L(151, 50 + 16 * i, 168, 50 + 16 * i, violet) +
+          L(492, 50 + 16 * i, 509, 50 + 16 * i, violet),
       ) +
       (k
-        ? tiles(130, 44, 4, 2, 100, (i, c, r) =>
-            k === 1 && r ? '#7467b0' : (c + r) % 2 ? '#9edff4' : '#bbe9df',
+        ? grid(180, 48, 3, k === 1 ? 1 : 2, 100, 100, (i, c, r) =>
+            pop(
+              R(
+                0,
+                0,
+                100,
+                100,
+                (c + r) % 2 ? '#9edff4' : '#bbe9df',
+                0,
+                'stroke="#38537d" stroke-width="2"',
+              ),
+              i * 2,
+            ),
           )
-        : each(4, (i) =>
+        : each(3, (i) =>
             G(
-              184 + 98 * i,
+              230 + 100 * i,
               144,
               P('M0 -76L43 0L0 76L-43 0Z', rose) + P('M0 -33L19 0L0 33L-19 0Z', gold),
             ),
-          ))
+          )) +
+      (k === 3 ? grid(230, 110, 3, 2, 100, 100, (i) => pop(T(0, 0, i + 1, 35), i)) : '')
     );
   if (n === 15)
     return (
@@ -753,7 +573,7 @@ function fractions(n, k) {
           R(-71, 0, 142, 197, 'none', 11, 'stroke="' + ink + '" stroke-width="4"') +
           T(0, 245, (isI ? 'Imani' : 'Dario') + (k ? '  ' + count + '/6' : ''), 25),
       );
-    }) + (k >= 2 ? pop(T(330, 135, rev ? '>' : '<', 58)) : '')
+    }) + (k >= 2 ? pop(T(330, 135, rev ? '&gt;' : '&lt;', 58)) : '')
   );
 }
 function measure(n, k) {
@@ -816,42 +636,29 @@ function measure(n, k) {
           O(0, 0, 8, rose),
       ) + (k === 3 ? T(565, 162, '8:32', 44) : '')
     );
-  if (n === 28)
-    return (
-      (k === 0 ? G(129, 129, symbol(5), 2.2) : '') +
-      G(
-        k ? 173 : 338,
-        145,
-        R(-54, -62, 108, 124, '#c4eafa', 6) +
-          R(-50, -38, 100, 96, sky, 4) +
-          P('M-54 -62V62H54V-62 M54 -40Q121 -44 54 34', 'none', ink, 5) +
-          L(-54, -38, -32, -38) +
-          T(0, 22, '1 L', 27),
-        0.92,
-        k === 2 ? 38 : 0,
-      ) +
-      (k > 0
-        ? G(
+  if (n === 28) {
+    const cup =
+      R(-54, -62, 108, 124, '#c4eafa', 6) +
+      R(-50, -38, 100, 96, sky, 4) +
+      P('M-54 -62V62H54V-62 M54 -40Q121 -44 54 34', 'none', ink, 5) +
+      L(-54, -38, -32, -38) +
+      T(0, 22, '1 L', 27);
+    return !k
+      ? G(159, 136, symbol(5), 2.4) + G(447, 145, cup)
+      : G(k === 2 ? 310 : 171, k === 2 ? 78 : 145, cup, k === 2 ? 0.72 : 1, k === 2 ? 58 : 0) +
+          (k === 2 ? trace('M369 67 Q433 53 453 159', blue, 12) : '') +
+          G(
             474,
-            136,
-            R(-98, -99, 196, 200, pale, 14) +
-              (k >= 2
-                ? each(3, (i) =>
-                    pop(
-                      R(-95, 36 - i * 64, 190, 64, sky, 3, 'stroke="#fff" stroke-width="1"') +
-                        T(0, 78 - i * 64, i + 1 + ' L', 23),
-                      i * 5,
-                      'rise',
-                    ),
-                  )
-                : '') +
-              P('M-98 -100V103H98V-100', 'none', ink, 6) +
-              T(0, 139, 'Bucket', 22),
-          )
-        : '')
-    );
+            171,
+            R(-98, -70, 196, 141, pale, 14) +
+              (k >= 2 ? pop(R(-95, 28, 190, 42, sky, 3), 1, 'rise') : '') +
+              P('M-98 -70V70H98V-70', 'none', ink, 6) +
+              T(0, 103, 'Bucket', 23) +
+              (k === 3 ? T(0, 2, '? L', 41) : ''),
+          );
+  }
   if (n === 29) {
-    let tilt = k < 2 ? 22 : 0;
+    const tilt = k < 2 ? 26 : 0;
     return (
       P('M300 251L330 113L360 251Z', blue) +
       R(252, 248, 156, 19, ink) +
@@ -863,13 +670,18 @@ function measure(n, k) {
           (i ? -tilt : tilt) + 128,
           P('M-99 0Q0 62 99 0Z', '#4378b7') +
             (i
-              ? grid(-72, -40, 6, 2, 29, 25, (j) =>
-                  j < [1, 4, 12, 12][k] ? pop(G(0, 0, clip, 0.64, 38), j * 0.9) : '',
-                )
+              ? k >= 2
+                ? R(-74, -57, 148, 56, '#c9e2ff') + T(0, -17, '? clips', 29)
+                : pop(G(0, -26, clip, 1, 34)) + (k ? T(58, -19, '+', 34) : '')
               : ring(-35, -30, 28, ink, 5) +
                 ring(35, -30, 28, ink, 5) +
                 P('M-7 -33Q0 -40 7 -33 M-64 -36L-82 -46M64 -36L82 -46', 'none', ink, 5)) +
-            T(0, 74, i ? ['1 clip', '4 clips', '12 clips', 'About 12 g'][k] : 'Glasses', 23),
+            T(
+              0,
+              74,
+              i ? ['About 1 g', 'Add clips', 'Count clips', 'Estimate in g'][k] : 'Glasses',
+              23,
+            ),
         ),
       ) +
       (k >= 2 ? checkMark(330, 83) : '')
@@ -1000,4 +812,49 @@ export function draw(n, k) {
     content +
     '</svg>'
   );
+}
+function symbol(i) {
+  switch (i) {
+    case 0:
+      return G(0, 0, T(-22, 11, 1, 36, ink) + T(0, 5, 2, 42, ink) + T(23, 11, 3, 35, ink), 1, -8);
+    case 1:
+      return each(6, (j) => dot(-19 + 19 * (j % 3), -10 + 20 * Math.floor(j / 3), 8, ink));
+    case 2:
+      return G(
+        0,
+        0,
+        each(9, (j) =>
+          R(-25 + (j % 3) * 17, -25 + Math.floor(j / 3) * 17, 15, 15, j === 2 ? milk : ink, 3),
+        ),
+        1,
+        -9,
+      );
+    case 3:
+      return (
+        each(3, (j) =>
+          R(-25 + j * 18, 22 - [24, 47, 35][j], 14, [24, 47, 35][j], j === 1 ? milk : ink, 4),
+        ) + L(-30, 25, 30, 25, ink, 4)
+      );
+    case 4:
+      return P('M-2 -2H-29A27 27 0 0 1-2 -29Z', milk) + P('M3 -2V-29A27 27 0 1 1-24 1H3Z', ink);
+    case 5:
+      return G(
+        0,
+        0,
+        R(-32, -13, 64, 26, ink, 5) +
+          each(7, (j) => L(-24 + j * 8, -12, -24 + j * 8, j % 2 ? -6 : 1, gold, 2.6)),
+        1,
+        -35,
+      );
+    case 6:
+      return G(
+        0,
+        0,
+        R(-25, -6, 31, 31, ink, 4) +
+          P('M10 -28L32 10H-12Z', milk, ink, 3) +
+          O(10, 10, 12, gold, 'stroke="' + ink + '" stroke-width="3"'),
+        1,
+        -8,
+      );
+  }
 }
