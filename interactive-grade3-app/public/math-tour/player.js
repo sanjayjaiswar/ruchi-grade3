@@ -58,14 +58,9 @@ import { tracks } from './tracks.js';
 import { sessions } from './sessions.js';
 import { renderModel, blank, escape } from './models.js';
 import { fox, flight, scenery } from './pip.js';
-const units = [
-  [1, 3, 'Big numbers', '384'],
-  [4, 13, 'Equal groups', '×'],
-  [14, 19, 'Area & stories', '▦'],
-  [20, 26, 'Fractions & data', '½'],
-  [27, 29, 'Measurement', '◷'],
-  [30, 33, 'Shapes', '△'],
-];
+import { units } from './concepts.js';
+const overviewAt = [];
+const legacyPositions = [];
 const pad = (n) => String(n).padStart(2, '0'),
   fmt = (x) => {
     x = Math.floor(x);
@@ -86,14 +81,35 @@ function add(file, i, n, slug, title, section, extra = {}) {
     file = 'intro-' + i;
     row.start = 0;
   }
+  if (!extra.concept) legacyPositions.push(frames.length);
   frames.push({ ...row, n, slug, title, section, file, at: duration, ...extra });
   duration += row.dur;
 }
 add('overview', 0, 0, 'voyage', 'Follow the math trail', 'Welcome');
 for (const c of chapters) {
   const { n, world: w } = c;
-  if (worlds[w][1] === n)
-    add('overview', w + 1, n, 'map-' + (w + 1), worlds[w][0], 'On our way', { w });
+  const unit = units.findIndex(([start]) => start === n);
+  if (unit >= 0) {
+    overviewAt[unit] = frames.length;
+    const scenes = units[unit][4];
+    scenes.forEach(([file, track, title, render], index) => {
+      const slug = 'unit-' + (unit + 1) + (index ? '-' + (index + 1) : '');
+      add(
+        file,
+        track,
+        n,
+        slug,
+        title,
+        'Unit ' + (unit + 1) + ' · Concept overview · ' + (index + 1) + ' of ' + scenes.length,
+        { concept: render, unit, narration: file },
+      );
+    });
+  }
+  // Preserve old bookmarks, including the former measurement transition at lesson 26.
+  if (worlds[w][1] === n) {
+    if (n === 17) add('overview', w + 1, n, 'map-4', worlds[w][0], 'On our way', { w });
+    else legacyPositions.push(n === 26 ? 'measurement' : overviewAt[unit]);
+  }
   first[n] = frames.length;
   for (let k = 0; k < 5; k++)
     add(
@@ -114,14 +130,15 @@ for (const c of chapters) {
     add(name, 1, n, 'try-' + sid, a.title, 'Try it with Pip', { a, sid, source });
   }
 }
+legacyPositions[legacyPositions.indexOf('measurement')] = overviewAt[4];
 first[34] = frames.length;
 add('closing', 0, 34, 'finish', 'Look how far you’ve come!', 'Finish');
 const last = frames.length - 1;
 const scopes = ['All', 'Book 1', 'Book 2'],
   bounds = [
     [0, frames.length],
-    [1, first[20] - 1],
-    [first[20] - 1, last],
+    [1, overviewAt[3]],
+    [overviewAt[3], last],
   ];
 const audio = new Audio(),
   preload = new Audio(),
@@ -161,6 +178,13 @@ const scopeName = () => scopes[scope],
 $('mascot').innerHTML = fox;
 $('balloon').innerHTML = flight;
 document.querySelectorAll('.sky').forEach((e) => (e.innerHTML = scenery));
+function journey() {
+  const old = get('journey', null);
+  if (!old) return null;
+  const pos = old.slug ? frames.findIndex((f) => f.slug === old.slug) : legacyPositions[old.pos];
+  if (!frames[pos]) return null;
+  return { pos, elapsed: old.elapsed };
+}
 function welcome(s = 0) {
   control('zoom', 'full', 'Enlarge drawing');
   stop();
@@ -181,21 +205,22 @@ function welcome(s = 0) {
     .map(([a, b, title, badge], i) =>
       scope && bookOf(a) !== scope
         ? ''
-        : `<button class="unit u${i}" data-unit="${i}"><b>${badge}</b><span><small>Book ${bookOf(a)} · Lessons ${a}-${b}</small>${title}</span></button>`,
+        : `<button class="unit u${i}" data-unit="${i}"><b>${badge}</b><span><small>Unit ${i + 1} · Book ${bookOf(a)} · Lessons ${a}-${b}</small>${title}</span></button>`,
     )
     .join('');
-  const r = get('journey', null);
+  const r = journey();
   $('resume').hidden = !r || !frames[r.pos] || r.pos < begin() || r.pos >= end();
   if (!$('resume').hidden)
-    $('resume').textContent =
-      'Continue' +
-      (frames[r.pos].n > 0 && frames[r.pos].n < 34 ? ' lesson ' + frames[r.pos].n : '');
+    $('resume').textContent = frames[r.pos].concept
+      ? 'Continue unit ' + (frames[r.pos].unit + 1)
+      : 'Continue' +
+        (frames[r.pos].n > 0 && frames[r.pos].n < 34 ? ' lesson ' + frames[r.pos].n : '');
   window.scrollTo(0, 0);
 }
 $('home').onclick = () => welcome();
 $('start').onclick = () => go(begin(), 0, true);
 $('resume').onclick = () => {
-  const r = get('journey', null);
+  const r = journey();
   if (r) go(r.pos, r.elapsed, true);
 };
 $('scopes').onclick = (e) => {
@@ -207,7 +232,7 @@ $('units').onclick = (e) => {
   if (b) contents(+b.dataset.unit);
 };
 $('scope').onclick = () => welcome(scope);
-$('current').onclick = () => contents(null, frame().n);
+$('current').onclick = () => (frame().concept ? contents(frame().unit) : contents(null, frame().n));
 const svg = (pic, box = '0 0 640 310') =>
   `<svg class="diagram live" viewBox="${box}" aria-hidden="true">${pic}</svg>`;
 function scene() {
@@ -220,10 +245,12 @@ function scene() {
 
   $('welcome').hidden = true;
   $('scope').innerHTML = icon('map') + scopeName();
-  $('current').textContent = lesson
-    ? 'Lesson ' + n + ' · ' + curriculum[n - 1].title
-    : '33 lessons';
-  $('pages').hidden = !lesson;
+  $('current').textContent = f.concept
+    ? 'Unit ' + (f.unit + 1) + ' · ' + units[f.unit][2]
+    : lesson
+      ? 'Lesson ' + n + ' · ' + curriculum[n - 1].title
+      : '33 lessons';
+  $('pages').hidden = !lesson || !!f.concept;
   $('part').textContent =
     (a
       ? 'Book ' +
@@ -237,9 +264,16 @@ function scene() {
         ? 'Book ' + bookOf(n) + ' · Lesson ' + n + ' · '
         : '') + section;
   $('title').textContent = title;
-  $('try').hidden = !c && !a;
-  $('try').innerHTML =
-    a && f.book ? 'Try the model' : a ? 'Your turn' : k === 4 ? 'Move the pieces' : 'Quick puzzle';
+  $('try').hidden = !c && !a && !f.concept;
+  $('try').innerHTML = f.concept
+    ? 'Explore with Pip'
+    : a && f.book
+      ? 'Try the model'
+      : a
+        ? 'Your turn'
+        : k === 4
+          ? 'Move the pieces'
+          : 'Quick puzzle';
   $('steps').innerHTML =
     f.parts
       .map(
@@ -247,7 +281,7 @@ function scene() {
           `<button data-part="${i}" aria-label="Play step ${i + 1}" title="${escape(p[1]).replaceAll('"', '&quot;')}">${i + 1}</button>`,
       )
       .join('') +
-    `<span>${f.book ? 'Book problem' : a ? 'Practice' : k === 4 ? 'Example' : 'Listen & watch'}</span>`;
+    `<span>${f.concept ? 'Pip’s unit preview' : f.book ? 'Book problem' : a ? 'Practice' : k === 4 ? 'Example' : 'Listen & watch'}</span>`;
   $('board').innerHTML = c && k < 4 ? draw(n, k) : '';
   $('equation').textContent = c && k < 4 ? c.labels[k] : '';
   part = -1;
@@ -314,54 +348,18 @@ function update(force = false) {
       b.setAttribute('aria-current', +b.dataset.part === i);
     for (let b of $('script').querySelectorAll('button'))
       b.setAttribute('aria-current', +b.dataset.part === i);
-    if (!c && !a && n !== 0) {
-      const seq = [
-        [
-          [1, 0],
-          [1, 0],
-          [1, 2],
-        ],
-        [
-          [4, 1],
-          [4, 3],
-          [10, 1],
-        ],
-        [
-          [14, 0],
-          [14, 1],
-          [14, 3],
-        ],
-        [
-          [19, 0],
-          [19, 1],
-        ],
-        [
-          [4, 3],
-          [20, 0],
-          [20, 2],
-        ],
-        [
-          [21, 2],
-          [26, 0],
-        ],
-        [
-          [32, 1],
-          [32, 3],
-        ],
-      ];
+    if (!c && !a && !f.concept && n !== 0) {
       const art =
-        n === 0
+        n === 34
           ? [
               [4, 0],
-              [14, 2],
+              [19, 2],
+              [33, 3],
             ][i]
-          : n === 34
-            ? [
-                [4, 0],
-                [19, 2],
-                [33, 3],
-              ][i]
-            : seq[f.w][Math.min(i, seq[f.w].length - 1)];
+          : [
+              [19, 0],
+              [19, 1],
+            ][i];
       $('board').innerHTML = draw(...art);
       $('equation').textContent = chapters[art[0] - 1].labels[art[1]];
       freeze();
@@ -372,7 +370,14 @@ function update(force = false) {
     const line = chunks.findLast(([when]) => when <= diff)?.[1] ?? chunks[0][1];
     if ($('oneLine').textContent !== line) $('oneLine').textContent = line;
   }
-  if (k === 4) {
+  if (f.concept) {
+    const t =
+      i + (reduced.matches ? 0.9999 : Math.min(0.9999, Math.floor((diff / span) * 120) / 120));
+    if (value !== t || change) {
+      value = t;
+      paintConcept(f, t);
+    }
+  } else if (k === 4) {
     const to = parts[i][2],
       from = i ? parts[i - 1][2] : to;
     const v = reduced.matches
@@ -446,7 +451,7 @@ function controls() {
   $('stars').textContent = '★ ' + done();
 }
 function saveTime() {
-  if (pos >= 0 && !finished) save('journey', { pos, elapsed });
+  if (pos >= 0 && !finished) save('journey', { pos, slug: frame().slug, elapsed });
 }
 function stop() {
   token++;
@@ -515,7 +520,11 @@ function tick(id) {
       elapsed = f.dur;
       update();
       if (pos + 1 >= end()) return finish();
-      if (frames[pos + 1].file === activeFile && !audio.ended) {
+      if (
+        frames[pos + 1].file === activeFile &&
+        !audio.ended &&
+        Math.abs(frames[pos + 1].start - f.start - f.dur) < 0.002
+      ) {
         pos++;
         scene();
         elapsed = Math.max(0, audio.currentTime - frame().start);
@@ -878,7 +887,30 @@ function sandbox(returnTo = null) {
   }
   render();
 }
-$('try').onclick = () => (frame().book || frame().k === 4 ? sandbox() : quiz());
+function paintConcept(f, t) {
+  const [pic, label] = f.concept(t, f);
+  showModel({ pic });
+  if ($('equation').textContent !== label) $('equation').textContent = label;
+}
+function exploreConcept() {
+  const f = frame();
+  practice('lab');
+  $('practice').innerHTML =
+    '<h2>Slide to move the pieces back and forth.</h2><div class="tools"><input id="adjust" aria-label="Explore the model" type="range" min="0" max="300"><button class="go" id="return">Back to overview</button></div>';
+  const slider = $('adjust');
+  slider.value = Math.round((value * 300) / f.parts.length);
+  slider.oninput = () => {
+    const t = Math.min(f.parts.length - 0.0001, (Number(slider.value) * f.parts.length) / 300);
+    paintConcept(f, t);
+    $('board').setAttribute('aria-label', f.parts[Math.floor(t)][1]);
+    slider.setAttribute('aria-valuetext', $('equation').textContent);
+  };
+  slider.oninput();
+  bindDrawing(slider);
+  $('return').onclick = () => back();
+}
+$('try').onclick = () =>
+  frame().concept ? exploreConcept() : frame().book || frame().k === 4 ? sandbox() : quiz();
 
 function panel(title, html) {
   if (!$('panel').open) {
@@ -903,61 +935,80 @@ $('close').onclick = () => dismiss();
 $('panel').onclick = (e) => {
   if (e.target === $('panel')) dismiss();
 };
-function contents(unit = null, n = null) {
+function contents(unit = null, n = null, book = 0) {
   if (n > 0 && n < 34) return detail(n);
-  const all = unit == null;
-  const title = all ? 'All 33 lessons' : units[unit][2];
+  const title = unit !== null ? 'Unit ' + (unit + 1) : book ? scopes[book] : 'All 33 lessons';
+  const sections = units
+    .map(([a, b, name], i) => {
+      if ((unit !== null && unit !== i) || (book && bookOf(a) !== book)) return '';
+      const rows = chapters
+        .slice(a - 1, b)
+        .map(({ n }) => {
+          const count = curriculum[n - 1].sessions.length;
+          const hits = Array.from(stars).filter((s) => s.startsWith(n + '-')).length;
+          return `<button data-n="${n}"><b>${n}</b><span><small>Book ${bookOf(n)} · ${count} sessions · ${fmt(offset(first[n] + 5 + count * 2) - offset(first[n]))}</small>${escape(curriculum[n - 1].title)}</span><strong>★ ${hits}/${count}</strong></button>`;
+        })
+        .join('');
+      return `<section class="unitGroup u${i}" data-group="${i}">
+      <button class="concept" data-overview="${i}"><b>${icon('play')}</b><span><small>Unit ${i + 1} · Concept overview · ${fmt(offset(first[a]) - offset(overviewAt[i]))}</small>${name}</span></button>
+      ${rows}</section>`;
+    })
+    .join('');
   panel(
     title,
-    `<div class="tools"><button id="all">All</button><button data-book="1">Book 1</button><button data-book="2">Book 2</button></div><input id="search" type="search" aria-label="Find lesson" placeholder="Find a lesson or number">
- <div class="rows">${chapters
-   .map((c) => {
-     const n = c.n,
-       [a, b] = all ? [1, 33] : units[unit],
-       count = curriculum[n - 1].sessions.length;
-     const hits = Array.from(stars).filter((s) => s.startsWith(n + '-')).length;
-     return n < a || n > b
-       ? ''
-       : `<button data-n="${n}"><b>${n}</b><span><small>Book ${bookOf(n)} · ${count} sessions · ${fmt(offset(first[n] + 5 + count * 2) - offset(first[n]))}</small>${escape(curriculum[n - 1].title)}</span><strong>★ ${hits}/${count}</strong></button>`;
-   })
-   .join('')}</div><p id="none" hidden>No matching lessons</p>`,
+    `<div class="tools">${scopes.map((s, i) => `<button data-book="${i}" aria-pressed="${unit === null && book === i}">${s}</button>`).join('')}</div>
+    <input id="search" type="search" aria-label="Find a unit or lesson" placeholder="Find a unit, lesson or number">
+    <div class="rows">${sections}</div><p id="none" hidden>No matching units or lessons</p>`,
   );
-  $('all').onclick = () => contents();
-  const filter = (f) => {
-    let found = 0;
-    for (const b of $('body').querySelectorAll('[data-n]')) {
-      b.hidden = !f(+b.dataset.n);
-      if (!b.hidden) found++;
-    }
-    $('none').hidden = found > 0;
-  };
-  $('body')
+  const body = $('body');
+  body
     .querySelectorAll('[data-book]')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          contents();
-          $('body')
-            .querySelectorAll('[data-n]')
-            .forEach((x) => (x.hidden = bookOf(+x.dataset.n) !== +b.dataset.book));
-          $('panelTitle').textContent = 'Book ' + b.dataset.book;
-        }),
-    );
+    .forEach((b) => (b.onclick = () => contents(null, null, +b.dataset.book)));
+  body.querySelectorAll('[data-overview]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        dismiss(false);
+        if (book) scope = book;
+        go(overviewAt[+b.dataset.overview], 0, true);
+      }),
+  );
+  body.querySelectorAll('[data-n]').forEach((b) => (b.onclick = () => detail(+b.dataset.n)));
+  const norm = (s) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
   $('search').oninput = (e) => {
-    let q = e.target.value.trim().toLowerCase();
-    filter(
-      (n) => !q || String(n).startsWith(q) || curriculum[n - 1].title.toLowerCase().includes(q),
-    );
+    const q = norm(e.target.value);
+    let found = false;
+    for (const section of body.querySelectorAll('[data-group]')) {
+      const i = +section.dataset.group;
+      const groupMatch =
+        norm('Unit ' + (i + 1) + ' ' + units[i][2] + ' concept overview').includes(q) &&
+        !/^\d+$/.test(q);
+      let matched = groupMatch;
+      for (const row of section.querySelectorAll('[data-n]')) {
+        const n = row.dataset.n;
+        row.hidden = !(
+          groupMatch ||
+          n.startsWith(q) ||
+          (norm('Lesson ' + n + ' ' + curriculum[n - 1].title).includes(q) && !/^\d+$/.test(q)) ||
+          norm(curriculum[n - 1].title).includes(q)
+        );
+        if (!row.hidden) matched = true;
+      }
+      section.hidden = !matched;
+      if (matched) found = true;
+    }
+    $('none').hidden = found;
   };
-  $('body')
-    .querySelectorAll('[data-n]')
-    .forEach((b) => (b.onclick = () => detail(+b.dataset.n)));
 }
 function detail(n) {
   const source = curriculum[n - 1];
+  const unit = units.findIndex(([a, b]) => n >= a && n <= b);
   panel(
     'Lesson ' + n,
-    `<button id="all">‹ All lessons</button><h3>${escape(source.title)}</h3>
+    `<button id="all">‹ All lessons</button><button data-go="${overviewAt[unit]}">${icon('play')} Unit ${unit + 1} overview</button><h3>${escape(source.title)}</h3>
  <div class="tools"><button data-go="${first[n]}" class="go">${icon('play')} Play from start</button><button data-go="${first[n] + 4}">Worked example</button><button id="refs">Books</button></div>
  ${source.sessions
    .map(([a, b, phase, title], j) => {
@@ -1079,7 +1130,15 @@ document.addEventListener('visibilitychange', () => {
 });
 function fromLink() {
   const slug = location.hash.slice(1).replace(/^(lesson-\d+)$/, '$1-1'),
-    initial = frames.findIndex((f) => f.slug === slug);
+    alias = {
+      'map-1': 'unit-1',
+      'map-2': 'unit-2',
+      'map-3': 'unit-3',
+      'map-5': 'unit-4',
+      'map-6': 'unit-5',
+      'map-7': 'unit-6',
+    },
+    initial = frames.findIndex((f) => f.slug === (alias[slug] || slug));
   if (initial >= 0) go(initial, 0, false);
   else welcome();
 }

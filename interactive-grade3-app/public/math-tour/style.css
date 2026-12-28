@@ -1425,3 +1425,12 @@ select {
     display: none;
   }
 }
+.unitGroup + .unitGroup { margin-top: 20px; }
+.rows .concept {
+  background: color-mix(in srgb, var(--tone) 10%, var(--panel));
+  border-color: color-mix(in srgb, var(--tone) 42%, var(--edge));
+  font: 600 1.13em var(--heading);
+}
+.rows .concept b { background: var(--tone); }
+.rows .concept:hover { border-color: var(--tone); }
+#body [data-book][aria-pressed="true"] { background: var(--sel); color: var(--accent); }
