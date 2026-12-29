@@ -1434,3 +1434,79 @@ select {
 .rows .concept b { background: var(--tone); }
 .rows .concept:hover { border-color: var(--tone); }
 #body [data-book][aria-pressed="true"] { background: var(--sel); color: var(--accent); }
+
+/* Book exercise scenes: compare the narrated model with its existing source
+   evidence without replacing the drawing, adding a player, or changing audio. */
+#paper.source-worked {
+  display: grid;
+  width: min(100%, 1180px);
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 36%);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 12px;
+}
+#paper.source-worked #board { grid-area: 1 / 1; }
+#paper.source-worked #equation { grid-area: 2 / 1; }
+#teacherEvidence {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: left;
+}
+#sourceStage { font-size: clamp(12px, 1.2vw, 15px); line-height: 1.2; padding-right: 19px; }
+#sourcePreview { position: relative; flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; padding: 0; border-radius: 6px; background: #fff; cursor: zoom-in; }
+.sourceReadLabel { position: absolute; bottom: 5px; right: 5px; background: #164e84; color: #fff; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+#sourceImage { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+#sourceNote { font-size: clamp(11px, 1vw, 13px); line-height: 1.25; }
+#sourceLinks { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+#sourceLinks a { color: var(--ink); font-size: clamp(10px, 1vw, 13px); font-weight: 700; text-decoration: underline; }
+#sourcePreview:focus-visible, #sourceLinks a:focus-visible { outline: 3px solid var(--blue); }
+#panel:has(.sourceReader) { width: min(930px, 96%); max-height: 95dvh; }
+#panel:has(.sourceReader) #body { padding: 0 12px 12px; }
+.sourceReaderTabs { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 8px 0; background: var(--panel); }
+.sourceReaderTabs button { padding: 7px 10px; min-height: 36px; }
+.sourceReaderTabs button[aria-pressed="true"] { background: var(--sel); color: var(--accent); border-color: var(--accent); }
+#fullSourceLink { font-size: 13px; font-weight: 800; margin-left: auto; color: var(--accent); }
+#fullSourceImage { display: block; width: min(100%, 840px); height: auto; margin: 0 auto; background: #fff; }
+@media (max-width: 690px) {
+  #paper.source-worked { grid-template-columns: minmax(0, 1fr) minmax(130px, 35%); column-gap: 5px; padding: 7px; border-radius: 16px; }
+  #teacherEvidence { padding: 5px; gap: 3px; }
+  #sourceStage { font-size: 11px; }
+  #sourceNote { font-size: 10px; }
+  #sourceLinks { gap: 2px 5px; }
+  #sourceLinks a { font-size: 10px; }
+}
+
+@media (max-width: 690px) and (orientation: portrait) {
+  #paper.source-worked { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 4px; }
+  #teacherEvidence { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: 111px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; padding: 5px; }
+  #sourcePreview { grid-column: 1; grid-row: 1 / 3; height: 54px; min-height: 54px; width: 100%; }
+  .sourceReadLabel { right: 1px; bottom: 1px; font-size: 10px; padding: 3px 4px; }
+  #sourceStage { grid-column: 2; grid-row: 1; padding-right: 0; }
+  #sourceNote { display: none; }
+  #sourceLinks { grid-column: 2; grid-row: 2; }
+  #sourceLinks a { font-size: 11px; }
+  #fullSourceLink { margin-left: 0; }
+}
+
+#sourceStatus { color: #164e84; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; }
+#sourceReaderNote { margin: 5px 0; font-size: 14px; }
+#fullSourceStatus { text-align: center; padding: 14px; }
+@media (max-width: 690px) and (orientation: portrait) {
+  #sourceStatus { font-size: 10px; padding: 3px; }
+  #teacherEvidence[data-source-dependent="true"] #sourceNote { display: block; grid-column: 1 / 3; grid-row: 3; }
+}
+
+/* Keep the full playback toolbar visible on ordinary desktop viewports. */
+@media (min-width: 691px) and (min-height: 691px) {
+  #paper.source-worked { max-height: min(485px, 51dvh); }
+  .zoom #paper.source-worked { max-height: 74dvh; }
+}

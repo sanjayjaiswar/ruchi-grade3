@@ -1,0 +1,170 @@
+// Source page selections: Volume 1 problem evidence; Volume 2 reviewed teaching trace
+// and dedicated liquid-volume sections. The page-to-guide map is in books.js.
+// Existing source assets only: no new book exports or textbook question transcription.
+import { books } from './books.js';
+import { curriculum } from './curriculum.js';
+
+const selectedPages = {
+  "1-1": 9,
+  "1-2": 13,
+  "1-3": 19,
+  "1-4": 25,
+  "2-1": 31,
+  "2-2": 35,
+  "2-3": 41,
+  "2-4": 47,
+  "3-1": 53,
+  "3-2": 57,
+  "3-3": 63,
+  "3-4": 69,
+  "3-5": 75,
+  "4-1": 102,
+  "4-2": 105,
+  "4-3": 110,
+  "5-1": 113,
+  "5-2": 121,
+  "5-3": 123,
+  "5-4": 129,
+  "6-1": 137,
+  "6-2": 141,
+  "6-3": 145,
+  "6-4": 151,
+  "6-5": 157,
+  "7-1": 163,
+  "7-2": 167,
+  "7-3": 173,
+  "7-4": 179,
+  "7-5": 185,
+  "8-1": 191,
+  "8-2": 198,
+  "8-3": 201,
+  "8-4": 207,
+  "8-5": 213,
+  "9-1": 219,
+  "9-2": 223,
+  "9-3": 229,
+  "10-1": 235,
+  "10-2": 242,
+  "10-3": 243,
+  "11-1": 247,
+  "11-2": 253,
+  "11-3": 255,
+  "12-1": 260,
+  "12-2": 263,
+  "12-3": 273,
+  "12-4": 275,
+  "13-1": 284,
+  "13-2": 287,
+  "13-3": 289,
+  "14-1": 315,
+  "14-2": 319,
+  "14-3": 323,
+  "15-1": 327,
+  "15-2": 331,
+  "15-3": 337,
+  "15-4": 343,
+  "16-1": 349,
+  "16-2": 354,
+  "16-3": 359,
+  "16-4": 365,
+  "17-1": 373,
+  "17-2": 375,
+  "17-3": 381,
+  "17-4": 387,
+  "17-5": 395,
+  "18-1": 399,
+  "18-2": 403,
+  "18-3": 409,
+  "18-4": 415,
+  "18-5": 421,
+  "19-1": 429,
+  "19-2": 435,
+  "19-3": 441,
+  "19-4": 447,
+  "19-5": 452,
+  "20-1": 475,
+  "20-2": 479,
+  "20-3": 483,
+  "21-1": 487,
+  "21-2": 491,
+  "21-3": 495,
+  "22-1": 499,
+  "22-2": 503,
+  "22-3": 507,
+  "23-1": 511,
+  "23-2": 515,
+  "23-3": 521,
+  "23-4": 527,
+  "23-5": 533,
+  "24-1": 539,
+  "24-2": 543,
+  "24-3": 547,
+  "25-1": 551,
+  "25-2": 555,
+  "25-3": 561,
+  "26-1": 567,
+  "26-2": 571,
+  "26-3": 577,
+  "26-4": 583,
+  "27-1": 609,
+  "27-2": 613,
+  "27-3": 619,
+  "27-4": 625,
+  "27-5": 631,
+  "29-1": 659,
+  "29-2": 664,
+  "29-3": 669,
+  "29-4": 675,
+  "30-1": 701,
+  "30-2": 705,
+  "30-3": 709,
+  "31-1": 713,
+  "31-2": 717,
+  "31-3": 723,
+  "31-4": 729,
+  "32-1": 735,
+  "32-2": 739,
+  "32-3": 745,
+  "32-4": 751,
+  "32-5": 757,
+  "33-1": 763,
+  "33-2": 767,
+  "33-3": 773,
+  "28-1": 637,
+  "28-2": 642,
+  "28-3": 647,
+  "28-4": 653
+};
+
+// Source-dependent tasks deliberately do not assert an invented measurement or
+// claim a simplified shape/measurement diagram is the exact printed figure.
+const sourceDependent = new Set([
+  '20-3', '24-3', '26-1', '26-2', '28-1', '29-1',
+  '30-1', '30-2', '31-1', '31-2', '31-4',
+]);
+export const openMeasurement = new Set(['28-1', '29-1']);
+const pad3 = n => String(n).padStart(3, '0');
+export function teacherExercise(lesson, session) {
+  const book = books[lesson - 1];
+  const [start, end] = curriculum[lesson - 1].sessions[session - 1];
+  const key = lesson + '-' + session;
+  const selected = selectedPages[key];
+  const page = selected >= start && selected <= end ? selected : start;
+  const spread = book.pages.find(([s]) => page === s || page === s + 1);
+  if (!spread) return null;
+  const [student, teacher] = spread;
+  const teacherPage = teacher + (page - student);
+  const urls = book.volume === 1
+    ? {
+      student: '/assets/iready-volume1/student/p-' + pad3(page) + '.jpg',
+      teacher: '/assets/iready-volume1/teacher-pages/reader-' + pad3(teacherPage) + '.webp',
+      other: '/assets/iready-volume1/teacher-pages/reader-' + pad3(teacher + (page === student ? 1 : 0)) + '.webp',
+    }
+    : {
+      student: '/assets/iready-volume2/student/viewer-' + pad3(page - 454) + '.webp',
+      teacher: '/assets/iready-volume2/teacher/viewer-' + pad3(teacherPage) + '.webp',
+      other: '/assets/iready-volume2/teacher/viewer-' + pad3(teacher + (page === student ? 1 : 0)) + '.webp',
+    };
+  return { page, teacher, teacherPage, volume: book.volume, start, end, urls,
+    sourceDependent: sourceDependent.has(key), open: openMeasurement.has(key) };
+}

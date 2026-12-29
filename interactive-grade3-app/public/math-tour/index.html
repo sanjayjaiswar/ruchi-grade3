@@ -7,7 +7,7 @@
     <script src="portal-appearance-v3.js"></script>
     <link rel="stylesheet" href="cc-settings-v1.css" />
     <link rel="stylesheet" href="player-preferences-v2.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="teacher-tour-v116.css" />
   </head>
   <body>
     <header>
@@ -60,6 +60,20 @@
         <div id="paper">
           <div id="board" role="img"></div>
           <div id="equation"></div>
+          <aside id="teacherEvidence" aria-label="Related book exercise and teacher guidance" hidden>
+            <strong id="sourceStage">See the book exercise</strong>
+            <button id="sourcePreview" type="button" aria-label="Read the source page inside the tour">
+              <img id="sourceImage" alt="" hidden />
+              <span id="sourceStatus" role="status">Loading source…</span>
+              <span class="sourceReadLabel">Read full page ↗</span>
+            </button>
+            <div id="sourceNote"></div>
+            <div id="sourceLinks">
+              <a id="studentSource" target="_blank" rel="noopener noreferrer"></a>
+              <a id="teacherSource" target="_blank" rel="noopener noreferrer"></a>
+              <a id="teacherOther" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </aside>
           <button id="zoom" aria-label="Enlarge drawing" data-icon="full"></button>
         </div>
         <div id="action">
@@ -105,6 +119,6 @@
     <div id="toast" role="status" hidden></div>
     <script src="cc-settings-v1.js"></script>
     <script src="player-preferences-v2.js"></script>
-    <script type="module" src="player.js"></script>
+    <script type="module" src="teacher-player-v116.js"></script>
   </body>
 </html>

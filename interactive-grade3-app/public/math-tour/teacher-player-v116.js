@@ -3,6 +3,7 @@ import { curriculum } from './curriculum.js';
 import { worlds, chapters } from './course.js';
 import { draw } from './art.js';
 import { books } from './books.js';
+import { teacherExercise } from './teacher-exercises.js';
 const $ = (id) => document.getElementById(id);
 const glyphs = {
   map: 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17m6-14v17',
@@ -47,6 +48,64 @@ function get(id, def) {
   } catch {
     return def;
   }
+}
+let activeExercise = null;
+// Replace the image on page changes; late responses cannot display under new labels.
+function loadSourceImage(imageId, statusId, url, alt) {
+  const prev = $(imageId);
+  if (prev.getAttribute('src') === url && !prev.dataset.failed) return;
+  const status = $(statusId);
+  status.hidden = false;
+  status.textContent = 'Loading source…';
+  const img = new Image();
+  img.id = imageId;
+  img.alt = alt;
+  img.hidden = true;
+  prev.replaceWith(img);
+  img.onload = () => {
+    if ($(imageId) !== img) return;
+    img.hidden = false;
+    status.hidden = true;
+  };
+  img.onerror = () => {
+    if ($(imageId) !== img) return;
+    img.dataset.failed = 'true';
+    status.textContent = 'Page unavailable. Open the source link to retry.';
+  };
+  img.src = url;
+}
+function showExerciseCue(i) {
+  if (!activeExercise) return;
+  const evidence = activeExercise;
+  const isGuide = i === 2;
+  const kind = isGuide ? 'teacher' : 'student';
+  $('sourceStage').textContent = isGuide ? 'Teacher Guide · worked guidance' : i === 1 ? 'Connect the page to the model' : 'Start with the Worktext';
+  const url = evidence.urls[kind];
+  const alt = isGuide ? 'Teacher Guide reader page ' + evidence.teacherPage : 'Student Worktext printed page ' + evidence.page;
+  loadSourceImage('sourceImage', 'sourceStatus', url, alt);
+  $('sourcePreview').title = 'Read full-size ' + alt + ' inside the tour';
+}
+function showExercise(frame) {
+  activeExercise = frame.book ? teacherExercise(frame.n, frame.a.session) : null;
+  $('teacherEvidence').hidden = !activeExercise;
+  $('paper').classList.toggle('source-worked', !!activeExercise);
+  if (!activeExercise) return;
+  const e = activeExercise;
+  $('teacherEvidence').dataset.sourceDependent = String(e.sourceDependent);
+  for (const [id, kind, label] of [
+    ['studentSource', 'student', 'Worktext p. ' + e.page],
+    ['teacherSource', 'teacher', 'Guide ' + e.teacherPage],
+    ['teacherOther', 'other', 'Guide ' + (e.teacherPage === e.teacher ? e.teacher + 1 : e.teacher)],
+  ]) {
+    $(id).href = e.urls[kind];
+    $(id).textContent = label + ' ↗';
+  }
+  $('sourceNote').textContent = e.open
+    ? 'Measure the real object. The animation demonstrates counting units; the book gives no fixed measurement.'
+    : e.sourceDependent
+      ? 'Use the printed figure to make the decision. The animated model demonstrates the method, not the exact figure.'
+      : 'Follow the model as the exercise is solved. Tap the source to read it full size.';
+  showExerciseCue(0);
 }
 function notice(msg) {
   $('toast').hidden = false;
@@ -126,8 +185,8 @@ for (const c of chapters) {
       name = 's' + pad(n) + '-' + pad(a.session),
       source = curriculum[n - 1].sessions[a.session - 1];
     sessionsAt[sid] = frames.length;
-    add(name, 0, n, 'book-' + sid, source[3], 'Worktext', { a, book: true, sid, source });
-    add(name, 1, n, 'try-' + sid, a.title, 'Try it with Pip', { a, sid, source });
+    add(name, 0, n, 'book-' + sid, source[3], 'Teacher-guided book exercise', { a, book: true, sid, source });
+    add(name, 1, n, 'try-' + sid, a.title, 'Extra practice with Pip', { a, sid, source });
   }
 }
 legacyPositions[legacyPositions.indexOf('measurement')] = overviewAt[4];
@@ -242,6 +301,7 @@ function scene() {
   if ($('player').hidden) window.scrollTo(0, 0);
   $('player').hidden = false;
   $('paper').classList.toggle('illustration', !a);
+  showExercise(f);
 
   $('welcome').hidden = true;
   $('scope').innerHTML = icon('map') + scopeName();
@@ -281,7 +341,7 @@ function scene() {
           `<button data-part="${i}" aria-label="Play step ${i + 1}" title="${escape(p[1]).replaceAll('"', '&quot;')}">${i + 1}</button>`,
       )
       .join('') +
-    `<span>${f.concept ? 'Pip’s unit preview' : f.book ? 'Book problem' : a ? 'Practice' : k === 4 ? 'Example' : 'Listen & watch'}</span>`;
+    `<span>${f.concept ? 'Pip’s unit preview' : f.book ? 'Book exercise' : a ? 'Extra practice' : k === 4 ? 'Example' : 'Listen & watch'}</span>`;
   $('board').innerHTML = c && k < 4 ? draw(n, k) : '';
   $('equation').textContent = c && k < 4 ? c.labels[k] : '';
   part = -1;
@@ -342,6 +402,7 @@ function update(force = false) {
   }
   if (change) {
     part = i;
+    showExerciseCue(i);
     $('oneLine').textContent = parts[i][1];
     $('board').setAttribute('aria-label', parts[i][1]);
     for (let b of $('steps').querySelectorAll('button'))
@@ -402,7 +463,7 @@ function update(force = false) {
       value = p;
       const result = renderModel(a, f.book, p);
       showModel(result);
-      $('equation').textContent = i === parts.length - 1 && p > 1.85 ? result.result : '';
+      $('equation').textContent = i === parts.length - 1 && p > 1.85 ? (f.book && activeExercise?.open ? 'Count the units to find your measurement.' : result.result) : '';
     }
   }
   for (const anim of animations)
@@ -922,6 +983,34 @@ function panel(title, html) {
   $('body').innerHTML = html;
   $('body').scrollTop = 0;
 }
+// Reuse the tour's existing pause/resume dialog. Reading does not move the
+// timeline, create another player, or open an unrelated page.
+$('sourcePreview').onclick = () => {
+  if (!activeExercise) return;
+  const e = activeExercise;
+  const labels = {
+    student: 'Worktext p. ' + e.page,
+    teacher: 'Teacher Guide ' + e.teacherPage,
+    other: 'Teacher Guide ' + (e.teacherPage === e.teacher ? e.teacher + 1 : e.teacher),
+  };
+  const initial = $('sourceImage').getAttribute('src') === e.urls.teacher ? 'teacher' : 'student';
+  panel('Lesson ' + frame().n + ' · Session ' + frame().a.session + ' · Book pages',
+    '<div class="sourceReader"><nav class="sourceReaderTabs" aria-label="Choose source page">' +
+    Object.keys(labels).map(key => '<button type="button" data-source-page="' + key + '">' + labels[key] + '</button>').join('') +
+    '<a id="fullSourceLink" target="_blank" rel="noopener noreferrer">Open externally ↗</a></nav>' +
+    '<p id="sourceReaderNote"></p><p id="fullSourceStatus" role="status">Loading source…</p><img id="fullSourceImage" alt="" hidden /></div>');
+  $('sourceReaderNote').textContent = $('sourceNote').textContent;
+  const select = (key) => {
+    loadSourceImage('fullSourceImage', 'fullSourceStatus', e.urls[key], labels[key]);
+    $('fullSourceLink').href = e.urls[key];
+    for (const tab of $('body').querySelectorAll('[data-source-page]'))
+      tab.setAttribute('aria-pressed', String(tab.dataset.sourcePage === key));
+    $('body').scrollTop = 0;
+  };
+  for (const tab of $('body').querySelectorAll('[data-source-page]'))
+    tab.onclick = () => select(tab.dataset.sourcePage);
+  select(initial);
+};
 function dismiss(resume = true) {
   $('panel').close();
   if (resume && modalResume && !mode) start();
