@@ -2,6 +2,7 @@ import {units} from './concepts.js';
 import {fox} from './pip.js';
 import {teacherExercise} from './teacher-exercises.js';
 import {renderModel} from './fundamentals-models.js';
+import {createRecordingCache} from '../scratch-tour/audio-track.js?v=1';
 const $=id=>document.getElementById(id), colors=['#246ec4','#098477','#d66a18','#8053cd','#087d9a','#bd4171'];
 const names=[['Place value','Rounding','Addition','Subtraction'],['Equal groups','Multiply','Divide','Fact family'],['Square tiles','Area rows','Word problems','Picture graph'],['Equal parts','Number line','Measure','Line plots'],['Choose tools','Tell time','Liquid volume','Mass'],['Boundary','Sort shapes','Perimeter & area','Equal areas']];
 const sourceMap=[[[1,1],[1,1],[2,1],[3,1]],[[4,1],[4,1],[10,1],[11,1]],[[14,1],[15,2],[18,2],[19,1]],[[20,1],[21,1],[26,2],[26,1]],[[27,1],[27,5],[28,2],[29,2]],[[32,1],[31,1],[32,1],[33,1]]];
@@ -51,6 +52,11 @@ try{[teaching,manifest]=await Promise.all([dataRequest,audioRequest]);}catch(e){
 let u=0,k=0,step=0,s=[],mode='teach',elapsed=0,playing=false,pending=false,token=0,raf=0,drawKey='',active=null,done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem('math-fundamentals-stars-v1')||'[]').filter(v=>/^[0-5]-[0-3]$/.test(v)));}catch{}
 const audio=new Audio();audio.preload='metadata';audio.preservesPitch=true;
+const recordings=createRecordingCache();
+function recordingPath(unit,scene){return `fundamentals-audio/u${unit+1}-d${scene+1}.mp3`;}
+function prepareRecording(selection){
+ return recordings.get(selection.path).then(url=>{if(active===selection&&audio.src!==url){audio.src=url;audio.playbackRate=Number($('speed').value);}return url;});
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const params=new URLSearchParams(location.search),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 u=clamp(Number(params.get('unit')||1)-1,0,5);k=clamp(Number(params.get('scene')||1)-1,0,3);
@@ -101,7 +107,8 @@ async function play(){
  if(!active.record){$('audio-status').hidden=false;$('audio-status').textContent='Recorded narration is unavailable. Use the teaching steps to continue.';return;}
  if(mode!=='teach'||pending)return;if(elapsed>=active.record.duration-.08){elapsed=0;jumpBeat(0);}
  pending=true;$('audio-status').hidden=true;const my=++token;
- try{if(audio.readyState<1){await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Audio timed out')),8000);audio.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve()},{once:true});audio.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('Audio error'))},{once:true})});}
+ try{const selection=active;await prepareRecording(selection);if(my!==token||active!==selection)return;
+ if(audio.readyState<1){await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Audio timed out')),8000);audio.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve()},{once:true});audio.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('Audio error'))},{once:true})});}
  if(my!==token)return;audio.currentTime=elapsed;await audio.play();if(my!==token)return;pending=false;playing=true;$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)
  }catch(e){if(my===token){pending=false;playing=false;$('play').textContent='▶ Retry narration';$('audio-status').hidden=false;$('audio-status').textContent='Narration could not play. Please retry or read the captions.';}}
 }
@@ -121,7 +128,7 @@ function setMode(which){pause();mode=which;drawKey='';$('teach-mode').setAttribu
  if(which==='explore'){const mission=missions[u][k];$('mission-title').textContent=mission.title;$('mission-goal').textContent=mission.goal;resetExplore();$('status-chip').hidden=!done.has(key());}
  else{const b=active.beats[step];beatText(step);paint(b[2],b[3]);updateSeek();$('status-chip').hidden=true;$('play').textContent=elapsed>0?'▶ Continue narration':'▶ Listen & watch'}
 }
-function load(unit,scene){stop();u=unit;k=scene;step=0;elapsed=0;const [title,beats]=teaching[u][k];active={title,beats,record:manifest?.[clip()]||null};if(active.record&&active.record.cues.length===beats.length)audio.src='fundamentals-audio/'+clip()+'.mp3';else{active.record=null;audio.removeAttribute('src');audio.load()}
+function load(unit,scene){stop();u=unit;k=scene;step=0;elapsed=0;const [title,beats]=teaching[u][k];active={title,beats,record:manifest?.[clip()]||null};audio.removeAttribute('src');audio.load();if(active.record&&active.record.cues.length===beats.length){active.path=recordingPath(u,k);const next=k<3?recordingPath(u,k+1):recordingPath((u+1)%6,0);recordings.retain([active.path,next]);prepareRecording(active).catch(()=>{});recordings.prefetch(next);}else{active.record=null;recordings.retain([]);}
  audio.playbackRate=Number($('speed').value);$('title').textContent=title;$('unit-label').textContent=`Unit ${u+1} · ${units[u][2]}`;$('position').textContent=`Discovery ${k+1} of 4 · Unit ${u+1} of 6`;$('prev').disabled=u===0&&k===0;$('next').textContent=u===5&&k===3?'Explore from the beginning ↻':'Next discovery →';$('audio-status').hidden=true;$('try-now').classList.remove('spark');source();nav();setMode('teach');history.replaceState(null,'','?unit='+(u+1)+'&scene='+(k+1));}
 $('teach-mode').onclick=()=>{if(mode!=='teach')setMode('teach')};$('explore-mode').onclick=$('try-now').onclick=()=>{if(mode!=='explore')setMode('explore')};$('watch-again').onclick=()=>{if(mode!=='teach')setMode('teach');jumpBeat(0)};
 $('play').onclick=()=>playing||pending?pause():play();$('replay').onclick=()=>{jumpBeat(0);play()};$('beat-prev').onclick=()=>jumpBeat(step-1,playing);$('beat-next').onclick=()=>step===3?setMode('explore'):jumpBeat(step+1,playing);
