@@ -1,3 +1,4 @@
+import {installTimelineArrowSeek} from '../player-keyboard-seek.js?v=1';
 const $=id=>document.getElementById(id);
 const cats=['Motion','Looks','Sound','Events','Control','Sensing','Operators','Variables','My Blocks'];
 const lessons=await fetch('./lessons.json').then(r=>{if(!r.ok)throw Error('Course data unavailable');return r.json()});
@@ -267,10 +268,11 @@ $('nativeFull').onclick=async()=>{try{if(!document.fullscreenElement&&$('player'
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){nativeEntered=true;setMaximized(true)}else if(nativeEntered){nativeEntered=false;setMaximized(false)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&maximized&&!document.fullscreenElement){setMaximized(false)}});
 if(query.get('expand')==='1')setMaximized(true);
-document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','A'].includes(document.activeElement?.tagName))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
+document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','A'].includes(document.activeElement?.tagName))return;if(e.key===' '){e.preventDefault();$('play').click()}});
 document.addEventListener('visibilitychange',()=>{prevFrame=null});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)playing=false;
 const embedded=query.get('embed')==='1'&&window.parent!==window;
+installTimelineArrowSeek({active:()=>!embedded&&$('finish').hidden,transport:'.transport,#expand,#focusClose,#nativeFull',seek:delta=>{const r=range(),a=starts[r.first],b=endOf(r.last),target=Math.max(a,Math.min(b,starts[index]+elapsed+delta));let i=r.first;while(i<r.last&&endOf(i)<=target)i++;const old=index,stepOnly=oneStep; jump(i,target-starts[i],playing&&target<b-.05);if(i===old)oneStep=stepOnly;}});
 if(embedded){
   playing=false;jump(index,0,false);
   window.addEventListener('message',e=>{

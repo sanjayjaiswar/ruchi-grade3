@@ -1,3 +1,4 @@
+import {installTimelineArrowSeek} from '../player-keyboard-seek.js?v=1';
 import {units} from './concepts.js';
 import {fox} from './pip.js';
 import {teacherExercise} from './teacher-exercises.js';
@@ -159,6 +160,7 @@ $('teach-mode').onclick=()=>{if(mode!=='teach')setMode('teach')};$('explore-mode
 $('play').onclick=()=>playing||pending?pause():play();$('replay').onclick=()=>{jumpBeat(0);play()};$('beat-prev').onclick=()=>jumpBeat(step-1,playing);$('beat-next').onclick=()=>step===active.beats.length-1?nextDiscovery():jumpBeat(step+1,playing);
 $('seek').oninput=()=>{const v=$('seek').value;if(!scrubbing){scrubbing=true;scrubResume=playing||pending;}pause();tourFinished=false;seekTo(v);};
 $('seek').onchange=()=>{const resume=scrubResume;scrubbing=false;scrubResume=false;if(resume)play();};
+installTimelineArrowSeek({active:()=>mode==='teach'&&!!active?.record,transport:'#play,#replay,#beat-prev,#beat-next,#cc,#auto,#full,#prev,#next',seek:delta=>{const resume=playing||pending,duration=completeTimeline?tourDuration:active.record.duration,position=(completeTimeline?timeline[u*4+k].start:0)+elapsed,target=clamp(position+delta,0,duration);pause();tourFinished=false;seekTo(target/duration*1000);if(resume&&target<duration-.08)play();}});
 $('auto').onclick=()=>{autoNext=!autoNext;$('auto').setAttribute('aria-pressed',String(autoNext));$('auto').textContent=autoNext?'Auto ✓':'Auto off';};
 $('speed').onchange=()=>audio.playbackRate=Number($('speed').value);
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.body.classList.toggle('immersive');$('full').textContent=document.body.classList.contains('immersive')?'Exit full screen':'⛶ Full screen';}};

@@ -1,3 +1,4 @@
+import {installTimelineArrowSeek} from '../player-keyboard-seek.js?v=1';
 import {createRecordingCache} from './audio-track.js?v=1';
 import {teaching} from './block-teaching.js?v=2';
 const $=id=>document.getElementById(id);
@@ -156,6 +157,7 @@ document.querySelectorAll('[data-beat]').forEach((button,i)=>button.onclick=()=>
 $('stopVoice').onclick=()=>{const resume=tourRunning;pauseTour('Category restarted.');pendingSeek=null;phaseManually=false;voice.currentTime=0;select(active,0);updateClock();if(resume)startNarration()};
 $('previous').onclick=()=>chooseCategory(active-1);$('next').onclick=()=>chooseCategory(active+1);
 $('voiceSeek').oninput=()=>{const fraction=Number($('voiceSeek').value)/1000;phaseManually=false;pendingSeek=fraction;pauseTour('Narration ready at the selected time.');applyPendingSeek();updateClock()};
+installTimelineArrowSeek({active:()=>!!manifest&&currentDuration()>0,transport:'.voice-buttons,.voice-options,#full',seek:delta=>{const resume=tourRunning,duration=currentDuration(),current=pendingSeek!==null?pendingSeek*duration:loadedVoiceCategory===active&&Number.isFinite(voice.currentTime)?voice.currentTime:0;let i=active,target=current+delta,d=duration;const length=j=>j===active?duration:(manifest?.[categories[j].id]?.duration||0);while(target<0&&i>0){i--;d=length(i);target+=d;}while(target>d&&i<categories.length-1){target-=d;i++;d=length(i);}target=Math.max(0,Math.min(d,target));pauseTour('Ready at the selected time.');if(i!==active){select(i,0);showTeaching();}phaseManually=false;pendingSeek=d?target/d:0;applyPendingSeek();updateClock();if(resume&&target<d-.05)startNarration();}});
 $('voiceSpeed').onchange=()=>voice.playbackRate=Number($('voiceSpeed').value);
 $('autoVoice').onclick=()=>{auto=!auto;$('autoVoice').setAttribute('aria-pressed',String(auto));$('autoVoice').textContent='Auto: '+(auto?'On':'Off');if(!auto&&voice.ended&&tourRunning)pauseTour('Auto advance is off. Choose the next category when you are ready.')};
 function updateFullscreen(){const on=!!document.fullscreenElement||immersiveFallback;document.body.classList.toggle('immersive-watch',on);$('full').setAttribute('aria-label',on?'Exit full screen':'Full screen');$('full').title=on?'Exit full screen (Esc)':'Full screen';$('full').textContent=on?'⤢ Exit':'⛶';}

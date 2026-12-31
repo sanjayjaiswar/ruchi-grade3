@@ -1,3 +1,5 @@
+import {createRecordingCache} from '../scratch-tour/audio-track.js?v=1';
+import {installTimelineArrowSeek} from '../player-keyboard-seek.js?v=1';
 import { labs, model } from './explore.js';
 import { curriculum } from './curriculum.js';
 import { worlds, chapters } from './course.js';
@@ -200,11 +202,8 @@ const scopes = ['All', 'Book 1', 'Book 2'],
     [overviewAt[3], last],
   ];
 const audio = new Audio(),
-  preload = new Audio(),
   reduced = matchMedia('(prefers-reduced-motion: reduce)');
 audio.preload = 'auto';
-preload.preload = 'auto';
-audio.src = 'audio/intro-0.mp3';
 audio.preservesPitch = true;
 let scope = 0,
   pos = -1,
@@ -217,8 +216,7 @@ let scope = 0,
   linkTimer,
   token = 0,
   animations = [],
-  activeFile = 'intro-0',
-  preloaded = '',
+  activeFile = '',
   finished = false,
   modalResume = false,
   mode = '',
@@ -528,44 +526,36 @@ function speed() {
   audio.defaultPlaybackRate = audio.playbackRate;
   audio.preservesPitch = true;
 }
-function start() {
+const recordings = createRecordingCache();
+const audioPath = file => 'audio/' + file + '.mp3';
+recordings.prefetch(audioPath('intro-0'));
+async function start() {
   if (mode || pos < 0) return;
   if (finished) return go(begin(), 0, true);
-  const id = ++token,
-    f = frame();
+  const id = ++token, f = frame();
   playing = true;
   controls();
-  if (activeFile !== f.file) {
-    activeFile = f.file;
-    audio.src = 'audio/' + activeFile + '.mp3';
-    audio.load();
-  }
-  speed();
-  const target = f.start + elapsed;
-  if (target > 0 || audio.readyState > 0) audio.currentTime = target;
   $('play').setAttribute('aria-busy', 'true');
-  audio
-    .play()
-    .then(() => {
-      if (id !== token) return;
-      const next = frames.slice(pos + 1, end()).find((x) => x.file !== f.file);
-      if (next && preloaded !== next.file) {
-        preloaded = next.file;
-        preload.src = 'audio/' + preloaded + '.mp3';
-      }
-      $('play').removeAttribute('aria-busy');
-      tick(id);
-    })
-    .catch((e) => {
-      if (id !== token) return;
-      stop();
-      activeFile = '';
-      notice(
-        e.name === 'NotAllowedError'
-          ? 'Press play to continue.'
-          : 'Audio could not load. Press play to retry.',
-      );
-    });
+  try {
+    const path = audioPath(f.file), next = frames.slice(pos + 1, end()).find(x => x.file !== f.file), nextPath = next ? audioPath(next.file) : null;
+    const url = await recordings.get(path);
+    if (id !== token) return;
+    if (activeFile !== f.file || audio.src !== url) {
+      activeFile = f.file; audio.src = url; audio.load();
+    }
+    recordings.retain([path,nextPath]); recordings.prefetch(nextPath);
+    speed();
+    if (audio.readyState < 1) await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Audio timed out')),10000);audio.addEventListener('loadedmetadata',()=>{clearTimeout(timer);resolve()},{once:true});audio.addEventListener('error',()=>{clearTimeout(timer);reject(Error('Audio unavailable'))},{once:true});});
+    if (id !== token) return;
+    audio.currentTime = Math.min(audio.duration, f.start + elapsed);
+    await audio.play();
+    if (id !== token) return;
+    $('play').removeAttribute('aria-busy'); tick(id);
+  } catch(e) {
+    if (id !== token) return;
+    stop(); activeFile='';
+    notice(e.name === 'NotAllowedError' ? 'Press play to continue.' : 'Audio could not load. Press play to retry.');
+  }
 }
 function tick(id) {
   if (id !== token || !playing) return;
@@ -1199,8 +1189,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && e.target.closest('button,a')) return;
   const fn = {
     ' ': toggle,
-    ArrowLeft: () => $('prev').click(),
-    ArrowRight: () => $('next').click(),
     c: () => $('cc').click(),
     f: () => $('full').click(),
     Escape: () => {
@@ -1213,6 +1201,7 @@ document.addEventListener('keydown', (e) => {
     fn();
   }
 });
+installTimelineArrowSeek({active:()=>!$('panel').open&&pos>=0&&!mode,transport:'.vControls,.headerActions,#full',seek:delta=>{const target=Math.max(offset(begin()),Math.min(offset(end()),offset(pos)+elapsed+delta)),i=Math.min(end()-1,frames.findLastIndex(f=>f.at<=target));go(i,target-offset(i),playing&&target<offset(end())-.05);}});
 window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) stop();
