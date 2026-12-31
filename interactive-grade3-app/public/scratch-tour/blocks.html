@@ -2,18 +2,18 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scratch Coding Lab · Block Tutorial</title>
-<link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./scratch-shell.css?v=2"><link rel="stylesheet" href="./blocks.css?v=6"><link rel="stylesheet" href="./scratch-frame.css?v=3">
+<link rel="stylesheet" href="./guide.css"><link rel="stylesheet" href="./scratch-shell.css?v=2"><link rel="stylesheet" href="./blocks.css?v=6"><link rel="stylesheet" href="./scratch-frame.css?v=6">
 </head><body class="block-page">
 <header class="top"><a class="brand" href="/ruchika/grade3/scratch"><span aria-hidden="true">🐾</span> Scratch Coding Lab</a><nav aria-label="Course navigation"><a class="scratch-nav nav-tour" href="./guide.html?scope=all" target="_blank" rel="noopener noreferrer">Animated Tour</a><a class="scratch-nav nav-blocks" aria-current="page" href="./blocks.html">Block Tutorial</a><a class="scratch-nav nav-real" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener noreferrer">Open Scratch ↗</a><button id="theme" aria-label="Switch appearance">☾</button><a class="scratch-nav nav-home" href="/ruchika/grade3">Home</a></nav></header>
 <main class="blockworld">
-  <div class="world-head"><div><h1>Understand Scratch blocks</h1><p>Learn what each color means.</p></div><div class="phase-nav" aria-label="Learning phase"><button id="explainPhase" type="button" aria-pressed="true">1 · Explain</button><button id="watchPhase" type="button" aria-pressed="false">2 · Watch &amp; try</button><span class="lesson-count" id="lessonCount">1 of 9 categories</span></div></div>
+  <div class="world-head"><div><h1>Scratch blocks · Learn the colors</h1></div><div class="phase-nav" aria-label="Learning phase"><button id="explainPhase" type="button" aria-pressed="true">1 · Explain</button><button id="watchPhase" type="button" aria-pressed="false">2 · Watch &amp; try</button><span class="lesson-count" id="lessonCount">1 of 9 categories</span></div></div>
   <div class="voice-bar" aria-label="Block tutorial playback">
     <div class="voice-buttons"><button id="previous" type="button" aria-label="Previous category">⏮</button><button id="listen" type="button" class="play-voice">▶ Play tutorial</button><button id="next" type="button" aria-label="Next category">⏭</button><button id="stopVoice" type="button" aria-label="Restart category" title="Restart category">↻</button></div>
     <div class="voice-timeline"><input id="voiceSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in narration"><output id="voiceClock">0:00 / 0:00</output><span id="voiceStatus" aria-live="polite">Ready to play</span></div>
     <div class="voice-options"><button id="autoVoice" type="button" aria-pressed="true" title="Play through all categories">Auto: On</button><select id="voiceSpeed" aria-label="Narration speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="full" type="button" aria-label="Full screen" title="Full screen">⛶</button></div>
   </div>
+  <aside class="category-pane"><h2 hidden>Block toolbox</h2><nav id="categories" aria-label="Scratch block categories"></nav></aside>
   <div class="lab-grid">
-    <aside class="category-pane"><h2>Block toolbox</h2><p>Choose any color.</p><nav id="categories" aria-label="Scratch block categories"></nav></aside>
     <section class="learn-pane" aria-label="Understand the category">
       <div class="section-title"><span class="step-badge">1</span><div><h2>Understand <span id="categoryHeading">Motion</span></h2><p id="categoryRole" hidden></p></div><span class="category-color" id="categoryColor"></span></div>
       <div class="learn-grid">
@@ -35,4 +35,4 @@
     </section>
   </div>
   <footer class="source-note" hidden>Editor reference and terminology: <a href="https://cms.scratchfoundation.org/assets/ae40e87e-f5b1-42bc-bfd3-32a65e418500">Scratch Foundation block posters</a> · <a href="https://scratch.mit.edu/help/studio/tips/home/">Scratch block help</a>.</footer>
-</main><script type="module" src="./blocks.js?v=7"></script></body></html>
+</main><script type="module" src="./blocks.js?v=8"></script></body></html>

@@ -1,3 +1,4 @@
+:root{--scratch-primary:#2563eb;--scratch-link:#155eef}
 /* Both Scratch learning experiences share one visible player, never a page-length video. */
 body.guide-page,body.block-page{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#e8eef7}
 :root[data-theme=dark] body.guide-page,:root[data-theme=dark] body.block-page{background:#111d31}
@@ -246,3 +247,185 @@ body.guide-page,body.block-page{background:#f1f0ed}
  .guide-page .micro .tile{min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center}
  .guide-page .micro .tile>svg{width:44px;height:44px;max-height:44px;margin-bottom:6px;flex:none}
 }
+
+/* One real video canvas. The outside controls stay compact; the scene owns the screen.
+   Near-full-width does NOT mean stretching the media: screenshots and 4:3 stages contain
+   within their portion of the frame, with the rest displaying the current teaching action. */
+.guide-page #player,.guide-page.maximized #player,.block-page main.blockworld,.block-page.immersive-watch main.blockworld{
+ width:100%;max-width:none;margin:0;padding:5px clamp(6px,1vw,16px) 7px;gap:5px
+}
+.guide-page #player,.guide-page.maximized #player{grid-template-rows:auto minmax(0,1fr) auto}
+.guide-toolbar{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.30fr);gap:7px;align-items:center}
+.guide-page .guide-toolbar .chapters,.guide-page.maximized .guide-toolbar .chapters{display:flex;min-width:0;margin:0;padding:2px 0;gap:4px;overflow:auto;scrollbar-width:thin}
+.guide-page .guide-toolbar .chapters button{flex:1 0 auto;min-height:33px;padding:4px 6px;font-size:clamp(12px,.85vw,14px)}
+.guide-page .guide-toolbar .lesson-line{min-width:0;display:flex;justify-content:flex-end;margin:0;padding:0;border:none;background:transparent}
+.guide-page .guide-toolbar .lesson-progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guide-page .guide-toolbar .step-choice{width:100%;font-size:14px}
+.guide-page .guide-toolbar .step-choice select{min-height:34px;padding:5px 7px}
+.guide-page .teaching,.guide-page.build-scene .teaching,.guide-page.maximized .teaching{
+ border:2px solid #434b53;border-radius:10px;box-shadow:0 4px 12px #242b362e;
+ background:var(--panel);overflow:hidden;gap:0;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)
+}
+.guide-page .reference,.guide-page.build-scene .reference,.guide-page .explain,.guide-page.build-scene .explain{
+ box-shadow:none;border:none;border-radius:0;background:var(--panel);align-self:stretch;min-height:0
+}
+.guide-page .reference{border-right:1px solid #b3bcc5}
+.guide-page .reference .paneltop,.guide-page .explain .paneltop{background:#f0f1f2;min-height:31px;border-bottom:1px solid #bec5cb;padding:4px 9px}
+.guide-page .paneltop b{font-size:13px;letter-spacing:0;color:var(--ink)}
+.guide-page .paneltop span{font-size:12px}
+.guide-page #referenceLabel{display:none}
+.guide-page .photo{background:#e0e1e1}
+.guide-page .photoNote{background:#f3f4f4;color:var(--ink);font-size:14px;padding:5px 9px;border-color:#bec5cb}
+.guide-page .explain{padding:0 12px 8px;background:var(--panel)}
+.guide-page .explain .paneltop{margin:0 -12px 8px}
+.guide-page .explain h2{font-size:clamp(23px,1.65vw,28px);margin: auto 0 5px}
+.guide-page .explain>p,.guide-page.build-scene .explain>p{font-size:clamp(16px,1.12vw,18px);margin:4px 0;line-height:1.36}
+.guide-page .demo{margin:8px 0;max-height:min(39dvh,360px);min-height:0;background:#fff;border:none;box-shadow:none}
+.guide-page .demo:has(.micro){max-height:min(30dvh,260px);padding:0}
+.guide-page .demo .micro{width:100%;max-width:100%;gap:7px;padding:5px}
+.guide-page .micro .tile{min-height:128px;font-size:clamp(18px,1.4vw,23px)}
+.guide-page .micro .tile small{font-size:clamp(14px,1.03vw,17px)}
+.guide-page .micro .tile>svg{width:50px;height:50px;max-height:50px}
+.guide-page .think,.guide-page.build-scene .think{margin:6px 0 auto;border:1px solid #d4d8dd;border-left:4px solid #d89817;background:#f6f6f4}
+.guide-page .think strong,.guide-page .think p{font-size:clamp(14px,1vw,17px)}
+.guide-page .test-actions{margin:3px 0 auto}
+.guide-page .explain:has(.test-actions:not(:empty):not([hidden])) .think{margin-bottom:4px}
+.guide-page.build-scene .build-visual{background:#e0e1e1}
+.guide-page .transport,.block-page .voice-bar{border:1px solid #9aa4ad;border-radius:8px;box-shadow:none;background:var(--panel)}
+.block-page main.blockworld,.block-page.immersive-watch main.blockworld{grid-template-rows:auto auto minmax(0,1fr) auto}
+.block-page .world-head{grid-row:1;margin:0;min-height:34px}
+.block-page .world-head h1{font-size:clamp(18px,1.5vw,25px);margin:0;line-height:1.2}
+.block-page .world-head p{display:none}
+.block-page .phase-nav button{min-height:31px;padding:4px 8px}
+.block-page .lesson-count{font-size:13px;padding:5px 7px}
+.block-page .category-pane{grid-row:2;position:static;min-height:0;overflow:hidden;border:none;box-shadow:none;padding:0;margin:0;background:transparent;border-radius:0;width:100%}
+.block-page .category-pane h2{display:none}
+.block-page #categories{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:1px 0}
+.block-page #categories button{flex:1 0 auto;width:auto;min-height:32px;height:34px;justify-content:center;padding:4px 8px;font-size:clamp(13px,1vw,15px)}
+.block-page .lab-grid{grid-row:3;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);display:grid;gap:0;border:2px solid #434b53;border-radius:10px;box-shadow:0 4px 12px #242b362e;background:var(--panel);overflow:hidden}
+.block-page .learn-pane,.block-page .play-pane{grid-area:1/1;border:none;border-radius:0;box-shadow:none;align-self:stretch;min-height:0}
+.block-page .section-title{min-height:39px;padding:4px 10px;background:color-mix(in srgb,var(--tone) 12%,var(--panel));border-bottom:1px solid #c3c9d0}
+.block-page .section-title h2{font-size:clamp(20px,1.55vw,26px)}
+.block-page .section-title p{font-size:12px}
+.block-page .learn-grid{padding:0;gap:0;grid-template-columns:minmax(0,1.33fr) minmax(300px,1fr)}
+.block-page .learn-grid>.reference-pane{border:0;border-right:1px solid #b3bcc5;border-radius:0;background:var(--panel)}
+.block-page .reference-pane .paneltop{border-bottom:1px solid #bec5cb;background:#f0f1f2;padding:4px 9px}
+.block-page .editor-photo,.block-page .editor-photo.focus{background:#e0e1e1}
+.block-page .reference-pane .photoNote{background:#f3f4f4;padding:5px 9px;border-color:#bec5cb;color:var(--ink)}
+.block-page .toolbox-explain{background:var(--panel);border:none;border-radius:0;padding:clamp(12px,1.6vw,26px);gap:10px}
+.block-page .explain-row{padding:clamp(14px,1.6vw,27px);min-height:0;font-size:19px}
+.block-page .explain-row p{font-size:clamp(19px,1.34vw,23px)}
+.block-page .why-visual{max-height:240px;aspect-ratio:12/5}
+.block-page .play-body{grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);padding:9px 17px;gap:20px}
+.block-page .stage-area .stage,.block-page.immersive-watch .stage-area .stage{width:min(100%,calc(max(0px,100cqh - 112px)*1.333),790px)}
+.block-page .voice-bar{grid-row:4;position:relative;padding:5px 8px;top:auto}
+:root[data-theme=dark] .guide-page .teaching,:root[data-theme=dark] .block-page .lab-grid{border-color:#808a93}
+:root[data-theme=dark] .guide-page .reference,:root[data-theme=dark] .block-page .learn-grid>.reference-pane{border-color:#536271}
+:root[data-theme=dark] .guide-page .reference .paneltop,:root[data-theme=dark] .guide-page .explain .paneltop,:root[data-theme=dark] .block-page .reference-pane .paneltop,:root[data-theme=dark] .guide-page .photoNote,:root[data-theme=dark] .block-page .reference-pane .photoNote{background:#293342;border-color:#536271}
+:root[data-theme=dark] .guide-page .photo,:root[data-theme=dark] .guide-page.build-scene .build-visual,:root[data-theme=dark] .block-page .editor-photo{background:#252e3a}
+:root[data-theme=dark] .guide-page .think{background:#293342;border-color:#536271;border-left-color:#e7ad45}
+@media(max-width:799px){
+ .guide-toolbar{grid-template-columns:minmax(0,1fr);gap:3px}
+ .guide-page .guide-toolbar .chapters button{min-height:28px;padding:3px 6px}
+ .guide-page .guide-toolbar .step-choice select{min-height:28px;padding:3px 7px}
+ .guide-page .teaching,.guide-page.build-scene .teaching,.guide-page.maximized .teaching{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr)}
+ .guide-page .reference{border-right:none;border-bottom:1px solid #b3bcc5}
+ .guide-page .explain{padding:0 6px 4px}
+ .guide-page .explain .paneltop{margin:0 -6px 2px}
+ .guide-page .explain h2{font-size:18px;margin:4px 0 2px}
+ .guide-page .explain>p,.guide-page.build-scene .explain>p{font-size:13px;line-height:1.2}
+ .guide-page .demo{margin:2px 0;min-height:0}
+ .guide-page .micro .tile{min-height:64px;font-size:13px;padding:4px}
+ .guide-page .micro .tile small{font-size:11px}
+ .guide-page .micro .tile>svg{width:25px;height:25px;max-height:25px;margin-bottom:2px}
+ .guide-page .think,.guide-page.build-scene .think{margin:2px 0;padding:4px}
+ .guide-page .think strong,.guide-page .think p{font-size:12px}
+ .block-page .world-head{flex-wrap:wrap}
+ .block-page .phase-nav{justify-content:space-between}
+ .block-page #categories button{font-size:12px;min-height:30px}
+ .block-page .learn-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,43fr) minmax(0,57fr)}
+ .block-page .learn-grid>.reference-pane{border-right:0;border-bottom:1px solid #b3bcc5}
+ .block-page .toolbox-explain{padding:5px;gap:3px}
+ .block-page .explain-row{padding:6px;min-height:0}
+ .block-page .explain-row p{font-size:14px}
+ .block-page .play-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:4px;gap:4px}
+ .block-page .stage-area .stage,.block-page.immersive-watch .stage-area .stage{width:min(100%,calc(max(0px,100cqh - 85px)*1.333),400px)}
+}
+/* The focus is the teaching action, not a giant blue card. The category stays visible
+   on the colored edge, toolbar and actual Scratch block. */
+.block-page .explain-row{background:color-mix(in srgb,var(--tone) 7%,var(--panel));border-color:color-mix(in srgb,var(--tone) 64%,var(--line));border-left-color:var(--tone)}
+.block-page .why-visual{border:none;background:var(--panel)}
+:root[data-theme=dark] .block-page .why-visual{background:#fff}
+/* On the default Retina display, give the editor exactly the width its intrinsic
+   ratio needs for the available scene height; leave a readable teaching column.
+   Fullscreen gains editor area instead of adding tall empty letterbox bands. */
+@media(min-width:800px){
+ .guide-page .teaching,.guide-page.build-scene .teaching{
+   grid-template-columns:minmax(0,min(calc((100dvh - 250px)*1.456),calc(100% - 370px))) minmax(370px,1fr)
+ }
+ .guide-page.maximized .teaching{
+   grid-template-columns:minmax(0,min(calc((100dvh - 202px)*1.456),calc(100% - 370px))) minmax(370px,1fr)
+ }
+ .block-page .lab-grid{container-type:size}
+ .block-page .learn-grid{
+   grid-template-columns:minmax(0,min(calc((100cqh - 100px)*1.456),calc(100% - 370px))) minmax(370px,1fr)
+ }
+}
+@media(min-width:800px){
+ .guide-page .micro:has(.tile:nth-of-type(4)){gap:3px;padding-inline:2px}
+ .guide-page .micro:has(.tile:nth-of-type(4)) .tile{font-size:clamp(14px,1.05vw,18px);padding-inline:3px}
+ .guide-page .micro:has(.tile:nth-of-type(4)) .tile small{font-size:13px}
+ .guide-page .micro:has(.tile:nth-of-type(4)) .arrow{font-size:20px}
+ .guide-page .micro .tile{overflow-wrap:break-word}
+}
+
+/* Shared bright blue / white house-style application shell. The scene itself stays a
+   white canvas; only selected controls and the relevant category use saturated color. */
+:root:not([data-theme=dark]) {--blue:var(--scratch-link);--ink:#172033;--muted:#3c4e68;--line:#c4d0e2;--panel:#fff;--soft:#f2f5f9}
+body.guide-page,body.block-page{background:#f2f5f9}
+:root[data-theme=dark] body.guide-page,:root[data-theme=dark] body.block-page{background:#1b1c20}
+.guide-page .top .scratch-nav,.block-page .top .scratch-nav{background:var(--panel);color:var(--blue);border:1px solid var(--line)}
+.guide-page .top .scratch-nav[aria-current=page],.block-page .top .scratch-nav[aria-current=page],.block-page .phase-nav button[aria-pressed=true],.block-page .voice-bar .play-voice,.guide-page .control-row .play{background:var(--scratch-primary);color:#fff;border-color:var(--scratch-primary)}
+.guide-page .reference .paneltop,.guide-page .explain .paneltop,.block-page .reference-pane .paneltop,.guide-page .photoNote,.block-page .reference-pane .photoNote{background:var(--soft);color:var(--ink)}
+.guide-page .focusbox{outline:4px solid #e69b00;box-shadow:0 0 0 3px #ffe38c;animation:none}
+.guide-page .pointer{background:#ffdd54;color:#14233c;box-shadow:0 1px 5px #17171788;border:2px solid #ab7500}
+.guide-page .photo,.block-page .editor-photo,.block-page .editor-photo.focus{background:#eeeef0}
+.guide-page #zoom{font-size:13px;padding:4px 8px;min-height:28px;color:var(--blue)}
+.guide-page .photo-canvas{background:#fff}
+.block-page .editor-photo.focus img{width:max(185%,1120px);max-width:none;max-height:none}
+.block-page .editor-photo.focus .palette-highlight{outline:4px solid #e69b00;box-shadow:0 0 0 3px #ffe38c}
+:root[data-theme=dark] .guide-page .photo,:root[data-theme=dark] .block-page .editor-photo,:root[data-theme=dark] .block-page .editor-photo.focus{background:#252e3a}
+/* A deliberate palette close-up always begins at its top-left, not the center
+   of a larger image; Chromium supports justify-items even for block layout. */
+.block-page .editor-photo.focus{display:block;place-items:start;justify-items:start;align-items:start;text-align:left;overflow-anchor:none}
+.block-page .editor-photo.focus img{display:block;justify-self:start;align-self:start;margin:0}
+
+/* Shared Grade 3 playback controls: bright blue filled primary/active;
+   secondary controls are white with saturated blue text and glyphs. */
+.guide-page .demo{grid-template-columns:minmax(0,1fr)}
+.guide-page .demo .micro{min-width:0;max-width:100%;width:100%}
+.guide-page .control-row button,.block-page .voice-bar button,.block-page .voice-bar select,
+.guide-page .guide-toolbar .chapters button,.guide-page .step-choice select,
+.guide-page .reference .paneltop button,.guide-page .think button,.guide-page .test-actions button,
+.block-page .phase-nav button,.block-page #categories button,.block-page .beat-nav button,
+.block-page .examples button,.block-page .stage-caption button,.block-page .reference-pane .paneltop button,
+.guide-page .top button,.block-page .top button{
+ background:var(--panel);color:var(--scratch-link);border-color:var(--line);
+}
+.guide-page .control-row .play,.guide-page .control-row button[aria-pressed=true],
+.guide-page .guide-toolbar .chapters button[aria-current=true],.block-page .voice-bar .play-voice,
+.block-page #autoVoice[aria-pressed=true],.block-page .phase-nav button[aria-pressed=true],
+.block-page .beat-nav button[aria-current=true],.block-page .examples button[aria-current=true],
+.block-page .stage-caption .run,.block-page #categories button[aria-current=true]{
+ background:var(--scratch-primary);color:#fff;border-color:var(--scratch-primary);
+}
+.guide-page .control-row button:disabled,.block-page .voice-bar button:disabled{
+ color:#8693a6;background:var(--soft);border-color:var(--line);opacity:.72;
+}
+.guide-page .guide-toolbar .chapters button{border-top-color:var(--accent,var(--scratch-primary))}
+.block-page #categories button{border-left-color:var(--tone)}
+.block-page #categories button[aria-current=true] .dot{border-color:#fff;box-shadow:none}
+.guide-page .transport input,.block-page .voice-timeline input{accent-color:var(--scratch-primary)}
+:root[data-theme=dark] .guide-page .control-row button:not(.play):not([aria-pressed=true]),
+:root[data-theme=dark] .block-page .voice-bar button:not(.play-voice):not([aria-pressed=true]),
+:root[data-theme=dark] .block-page .voice-bar select{color:#92b6ff}
