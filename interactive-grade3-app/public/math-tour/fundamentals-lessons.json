@@ -4,44 +4,76 @@
       "Build a number with blocks",
       [
         [
-          "One small cube",
-          "Every big number is made of little parts. One small cube is one. We can put cubes together to count faster.",
+          "Start with ones",
+          "Each tiny cube is one. Count four cubes.",
           [
-            0,
-            0,
+            0
+          ],
+          "place-video-0",
+          "Let's build a number from scratch. Look at these little cubes. One cube is worth one. Let's count them together. One, two, three, four. That's four ones. When we have lots of cubes, counting every single one takes too long. We need a faster way."
+        ],
+        [
+          "Make a ten",
+          "10 ones = 1 ten",
+          [
             1
           ],
-          "ones"
+          "place-video-1",
+          "Watch what happens when we collect ten ones. Here come the cubes, one at a time. One, two, three, four, five, six, seven, eight, nine, ten. When we reach ten, we can join them into one long rod. Nothing has been added or taken away. The rod still holds ten ones. We just call the whole bundle one ten."
         ],
         [
-          "Three hundreds",
-          "Ten tens make one hundred. These three big squares each contain one hundred little squares. Together, they make three hundred.",
+          "Make a hundred",
+          "10 tens = 1 hundred",
           [
-            3,
-            0,
-            0
+            2
           ],
-          "hundreds"
+          "place-video-2",
+          "Now let's do the same thing with tens. Every green rod is worth ten. Count by tens with me: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. Put those ten rods side by side. We have a square made of one hundred tiny cubes. One hundred is ten tens."
         ],
         [
-          "Eight tens",
-          "Each green rod contains ten little cubes. Add eight rods to our three hundred. Eight tens is eighty, so now we have three hundred eighty.",
+          "Start building 384",
+          "3 hundreds = 300",
           [
-            3,
-            8,
-            0
+            3
           ],
-          "tens"
+          "place-video-3",
+          "Now let's build the number three hundred eighty-four. Start with the hundreds. Each blue square is one hundred. One hundred, two hundred, three hundred. We need three big squares in the hundreds place. The digit three here means three groups of one hundred. That makes three hundred."
         ],
         [
-          "Four ones",
-          "Add four little cubes. Our number is three hundred eighty-four. The same digit means something different in each place.",
+          "Add the tens",
+          "8 tens = 80",
           [
-            3,
-            8,
             4
           ],
-          "ones"
+          "place-video-4",
+          "Next, look at the tens place. Three hundred is already on the board. We need eight tens. Count by ten as the green rods arrive: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Eight rods make eighty, so our number has grown to three hundred eighty."
+        ],
+        [
+          "Add the ones",
+          "4 ones = 4",
+          [
+            5
+          ],
+          "place-video-5",
+          "Finally, let's add four ones. One, two, three, four little cubes. The hundreds, tens, and ones fit together to make one number. Three hundred plus eighty plus four equals three hundred eighty-four. The digit three tells us hundreds, eight tells us tens, and four tells us ones."
+        ],
+        [
+          "Same digit, different place",
+          "In 333, the three digits have different values.",
+          [
+            6
+          ],
+          "place-video-6",
+          "Here's a neat trick. Look at a different number: three hundred thirty-three. It has three threes! But they don't have the same value. The first three means three hundred. The second means thirty. The last means just three. A digit's position tells you its value. That's why we call it place value."
+        ],
+        [
+          "Put it together",
+          "384 = 300 + 80 + 4",
+          [
+            7
+          ],
+          "place-video-7",
+          "Let's return to our number, three hundred eighty-four. Read it by place: three hundreds, eight tens, four ones. Write it as three hundred plus eighty plus four. This is expanded form. It's the same number, just opened up to show its parts. Now you know how to build and read a three-digit number!"
         ]
       ]
     ],
@@ -49,36 +81,58 @@
       "Find the nearest ten",
       [
         [
-          "Start at a ten",
-          "Sometimes we don't need an exact number. Rounding tells us which ten is nearest. Here's our number line from two hundred forty to two hundred fifty.",
+          "Why round?",
+          "An estimate is close, not exact.",
           [
             240
           ],
-          "start"
+          "start",
+          "Suppose a school has about two hundred fifty books. We do not always need the exact number to make a plan. Rounding means replacing a number with a nearby friendly number. Let us use a number line to see how that works."
         ],
         [
-          "Find the halfway point",
-          "Two hundred forty-five is right in the middle. Numbers on this side are nearer to forty, and halfway or higher rounds to fifty.",
+          "Find both nearby tens",
+          "240 and 250 are ten apart.",
+          [
+            240
+          ],
+          "bounds",
+          "Look at two hundred forty and two hundred fifty. Both end in zero. They are the two tens around our example numbers. There are ten equal little spaces between these marks. Each space is one whole number."
+        ],
+        [
+          "Find the middle",
+          "245 is five steps from either end.",
           [
             245
           ],
-          "half"
+          "half",
+          "Walk five equal steps from two hundred forty. You land on two hundred forty-five, exactly halfway. Five steps also lead from two hundred forty-five to two hundred fifty. By the usual rounding rule, a number right in the middle rounds to the next ten."
         ],
         [
-          "Move to 247",
-          "Let's find two hundred forty-seven. Count the distance to each end. It's seven steps from forty, but only three steps from fifty.",
+          "Try the smaller side",
+          "242 rounds to 240.",
+          [
+            242
+          ],
+          "distance",
+          "Now start at two hundred forty-two. It is two steps back to two hundred forty, and eight steps ahead to two hundred fifty. Which trip is shorter? Two steps. So two hundred forty-two rounds down to two hundred forty."
+        ],
+        [
+          "Try the larger side",
+          "247 is 7 away from 240, 3 away from 250.",
           [
             247
           ],
-          "distance"
+          "distance",
+          "Move our dot to two hundred forty-seven. Count seven spaces back to two hundred forty. Count just three spaces forward to two hundred fifty. Three is less than seven, so two hundred fifty is the closer ten."
         ],
         [
-          "Choose the nearer ten",
-          "So two hundred forty-seven rounds to two hundred fifty. It's like walking to the closest bus stop. Now move the dot yourself.",
+          "Use the rule",
+          "247 ≈ 250; 242 ≈ 240.",
           [
             247
           ],
-          "answer"
+          "answer",
+          "Here is how to remember. Look at the ones digit. Zero through four means the earlier ten is nearer. Five through nine means round to the next ten. An exact ten stays the same. So two hundred forty-seven rounds to two hundred fifty. Rounding gives a useful estimate, not the original exact number."
         ]
       ]
     ],
@@ -86,44 +140,75 @@
       "Add by place value",
       [
         [
-          "Line up the places",
-          "Let's add one hundred twenty-four and two hundred thirteen. Put hundreds under hundreds, tens under tens, and ones under ones.",
+          "Add quantities together",
+          "124 + 213: line up the places.",
           [
             null,
             null,
             null
           ],
-          "all"
+          "all",
+          "Imagine one box has one hundred twenty-four blocks and another has two hundred thirteen. To find the total, add the matching places. Write hundreds below hundreds, tens below tens, and ones below ones. This keeps each digit worth the right amount."
         ],
         [
-          "Add the ones",
-          "Start on the right. Four ones plus three ones makes seven ones. Write seven in the ones place.",
+          "Start with ones",
+          "4 ones plus 3 ones equals 7 ones.",
           [
             null,
             null,
             7
           ],
-          "ones"
+          "ones",
+          "Start in the right-hand column. Four little ones plus three little ones makes seven ones. Seven is less than ten, so it fits in the ones place. Write seven directly beneath the ones digits."
         ],
         [
-          "Add the tens",
-          "Two tens plus one ten makes three tens. That's thirty. We write a three in the middle column.",
+          "Add tens, then hundreds",
+          "2 tens + 1 ten; 1 hundred + 2 hundreds.",
           [
             null,
             3,
             7
           ],
-          "tens"
+          "tens",
+          "Next, two tens plus one ten is three tens, or thirty. Write three in the tens place. We are not adding the digit three to the seven; the places have different values."
         ],
         [
-          "Add the hundreds",
-          "One hundred plus two hundred makes three hundred. Put the three in the hundreds place. Our whole answer is three hundred thirty-seven.",
+          "Read the answer",
+          "124 + 213 = 337.",
           [
             3,
             3,
             7
           ],
-          "hundreds"
+          "hundreds",
+          "One hundred plus two hundred is three hundred. Write the three in the hundreds column. Read the whole answer: three hundred thirty-seven. Check: three hundred plus thirty plus seven is three hundred thirty-seven."
+        ],
+        [
+          "When ten ones arrive",
+          "168 + 157: 8 + 7 = 15 ones.",
+          [
+            0
+          ],
+          "carry-add",
+          "What if the ones do not fit in one place? Look at one hundred sixty-eight plus one hundred fifty-seven. Eight ones and seven ones make fifteen ones. Exchange ten of those ones for one ten, leaving five ones. This is regrouping."
+        ],
+        [
+          "Regroup the tens",
+          "6 tens + 5 tens + 1 ten = 12 tens.",
+          [
+            1
+          ],
+          "carry-add",
+          "The exchanged ten joins six tens and five tens. That makes twelve tens. Exchange ten tens for one hundred. Two tens remain. Write two in the tens column and carry the new hundred into the hundreds column."
+        ],
+        [
+          "Read the regrouped answer",
+          "168 + 157 = 325.",
+          [
+            2
+          ],
+          "carry-add",
+          "Now one hundred plus one hundred plus the exchanged hundred makes three hundreds. The answer is three hundred twenty-five. Notice nothing was created or lost when we traded groups. We simply changed how the same quantity was written."
         ]
       ]
     ],
@@ -131,44 +216,75 @@
       "Subtract by place value",
       [
         [
-          "Start with what you have",
-          "Suppose we have five hundred eighty-six stickers and give away two hundred forty-three. We can subtract one place at a time.",
+          "Start with the larger amount",
+          "586 − 243: take away.",
           [
             null,
             null,
             null
           ],
-          "all"
+          "all",
+          "Imagine you have five hundred eighty-six stickers and give away two hundred forty-three. Subtraction asks how many remain. Put the hundreds, tens, and ones in matching columns, just as in addition."
         ],
         [
           "Take away ones",
-          "Six ones minus three ones leaves three ones. Write three underneath the ones.",
+          "6 ones − 3 ones = 3 ones.",
           [
             null,
             null,
             3
           ],
-          "ones"
+          "ones",
+          "Begin on the right. Take three ones away from six ones. There are three ones left. Write three in the ones column. Ask whether you have enough ones before subtracting."
         ],
         [
           "Take away tens",
-          "Eight tens minus four tens leaves four tens. Four tens is forty, so write four in the tens column.",
+          "8 tens − 4 tens = 4 tens.",
           [
             null,
             4,
             3
           ],
-          "tens"
+          "tens",
+          "Eight tens minus four tens leaves four tens. Four tens is forty, so the middle digit is four. We keep the ones answer exactly where it was."
         ],
         [
           "Take away hundreds",
-          "Five hundreds minus two hundreds leaves three hundreds. We have three hundred forty-three stickers left. Try rebuilding that answer yourself.",
+          "586 − 243 = 343.",
           [
             3,
             4,
             3
           ],
-          "hundreds"
+          "hundreds",
+          "Five hundreds minus two hundreds leaves three hundreds. Read the answer as three hundred forty-three. Addition can check it: the amount left plus the amount given away should equal the original amount."
+        ],
+        [
+          "When there are not enough ones",
+          "352 − 178: trade one ten for 10 ones.",
+          [
+            0
+          ],
+          "borrow-sub",
+          "What if there are only two ones but we need to take away eight? In three hundred fifty-two minus one hundred seventy-eight, trade one of the five tens for ten ones. Now we have four tens and twelve ones. Twelve minus eight equals four ones."
+        ],
+        [
+          "Trade a hundred for tens",
+          "4 tens become 14 tens; 14 − 7 = 7.",
+          [
+            1
+          ],
+          "borrow-sub",
+          "We need to subtract seven tens, but we have four. Trade one hundred for ten tens. Now two hundreds remain, and there are fourteen tens. Fourteen tens minus seven tens leaves seven tens."
+        ],
+        [
+          "Read what remains",
+          "352 − 178 = 174.",
+          [
+            2
+          ],
+          "borrow-sub",
+          "Two hundreds minus one hundred leaves one hundred. The answer is one hundred seventy-four. Every trade kept the starting number the same. Regrouping makes enough units in the place we need, so subtraction can continue."
         ]
       ]
     ]
@@ -178,40 +294,64 @@
       "Make equal groups",
       [
         [
-          "Start with one basket",
-          "Imagine a basket with three berries inside. Count them: one, two, three. That's one group of three.",
+          "Why groups help",
+          "Each basket contains the same amount.",
           [
             1,
             3
           ],
-          "group"
+          "group",
+          "You are packing berries for a picnic. Instead of counting loose berries one by one, put three berries into each basket. Each basket must hold the same number. That is what equal groups means."
         ],
         [
-          "Repeat the same group",
-          "Add a second basket with three berries. Every group has exactly the same number. Now there are six berries altogether.",
+          "Two groups of three",
+          "3 + 3 = 6.",
           [
             2,
             3
           ],
-          "same"
+          "same",
+          "Here is a second basket with three berries. Count the first group as three, and the second as three more. Three plus three is six. We are adding the same number repeatedly, which is a multiplication pattern."
         ],
         [
-          "Build four baskets",
-          "Let's make four baskets with three in every basket. Count by threes: three, six, nine, twelve.",
+          "Four groups of three",
+          "3 + 3 + 3 + 3 = 12.",
           [
             4,
             3
           ],
-          "count"
+          "count",
+          "Pack two more baskets. Count by threes as the baskets arrive: three, six, nine, twelve. Each new basket adds exactly three berries. Four equal groups of three make twelve berries in all."
         ],
         [
-          "Read the multiplication",
-          "Four groups of three is four times three. The answer is twelve. Multiplication is a quick way to count equal groups.",
+          "What the factors mean",
+          "4 × 3 = 12.",
           [
             4,
             3
           ],
-          "answer"
+          "answer",
+          "We can write four times three equals twelve. Four tells how many baskets, three tells how many berries in each basket, and twelve is the total. Read the multiplication as four groups of three."
+        ],
+        [
+          "Change the group size",
+          "4 groups of 2 = 8.",
+          [
+            4,
+            2
+          ],
+          "count",
+          "Suppose each of the four baskets holds two berries instead. Count two, four, six, eight. The number of groups stayed four; the size of each group changed. Four times two equals eight."
+        ],
+        [
+          "Remember equal groups",
+          "4 × 3 = 12.",
+          [
+            4,
+            3
+          ],
+          "answer",
+          "Return to four baskets with three berries each. Multiplication works because all the groups have the same size. If one basket had a different number, we would need to count that separately. Equal groups make the shortcut work."
         ]
       ]
     ],
@@ -219,40 +359,64 @@
       "See multiplication as rows",
       [
         [
-          "Plant the first row",
-          "Let's plant flowers in a garden. Put five flowers in one row. Count one, two, three, four, five.",
+          "An array is an orderly group",
+          "One row of 5 flowers.",
           [
             1,
             5
           ],
-          "row"
+          "row",
+          "Flowers in a garden are easy to count when they are planted in equal rows. Look at one row with five flowers. A row goes across from left to right. Five flowers in this row make one equal group."
         ],
         [
-          "Plant another row",
-          "Put five more in a second row. Both rows have five flowers. Five and five makes ten.",
+          "Add another equal row",
+          "2 rows of 5 = 10.",
           [
             2,
             5
           ],
-          "row"
+          "row",
+          "Plant a second row with the same five flowers. We can count five in the first row, then five more. Two groups of five make ten. The rows help us see the groups without counting each flower."
         ],
         [
-          "Finish three rows",
-          "Plant a third row with five flowers. We can count the rows instead of counting every flower. Five, ten, fifteen.",
+          "Build three rows",
+          "3 rows of 5 = 15.",
           [
             3,
             5
           ],
-          "row"
+          "row",
+          "Add a third row. Count five, ten, fifteen. Three equal rows with five flowers in each row have fifteen flowers. This rectangular arrangement is called an array."
         ],
         [
-          "Read the array",
-          "Three rows of five is three times five, which equals fifteen. This neat arrangement of rows and columns is called an array.",
+          "Write the multiplication",
+          "3 × 5 = 15.",
           [
             3,
             5
           ],
-          "answer"
+          "answer",
+          "The first factor can tell the number of rows, and the second factor tells the number in each row. Three times five equals fifteen. Repeated addition is five plus five plus five."
+        ],
+        [
+          "Turn the array",
+          "5 rows of 3 = 15.",
+          [
+            5,
+            3
+          ],
+          "answer",
+          "Turn the arrangement so that we have five rows of three flowers. Now count three, six, nine, twelve, fifteen. The total stayed the same even though the rows and columns switched. Three times five equals five times three."
+        ],
+        [
+          "Use the array shortcut",
+          "3 × 5 = 5 × 3 = 15.",
+          [
+            3,
+            5
+          ],
+          "answer",
+          "An array helps us see multiplication and the connection between rows and columns. You can group by rows or by columns. Either way you count the same fifteen flowers. This is the commutative property of multiplication."
         ]
       ]
     ],
@@ -260,36 +424,58 @@
       "Share snacks fairly",
       [
         [
-          "Eighteen snacks",
-          "We have eighteen little crackers and three friends. We want to give each friend the same number. That's what sharing fairly means.",
+          "Start with the whole amount",
+          "18 snacks, 3 friends.",
           [
             0
           ],
-          "start"
+          "start",
+          "Three friends have eighteen snacks to share. Fair sharing means each friend receives the same number. We know the total and the number of people. Division helps us find the number each person receives."
         ],
         [
-          "Give each friend two",
-          "Give two crackers to each of the three friends. That uses six crackers. Keep sharing the same amount with each friend.",
+          "Share a round",
+          "1 snack each: 3 shared.",
           [
-            2
+            1
           ],
-          "share"
+          "share",
+          "Give one snack to every friend. Three snacks have been shared, and fifteen are still waiting. Each friend has one. A round of sharing uses one snack for each friend."
         ],
         [
-          "Give each friend four",
-          "Now each friend has four crackers. We've shared twelve of our eighteen, with six more waiting to be shared.",
+          "Keep sharing evenly",
+          "3 each: 9 shared, 9 left.",
           [
-            4
+            3
           ],
-          "share"
+          "share",
+          "Keep giving one to each person, so no one gets ahead. After three rounds, each has three snacks. Nine are shared and nine are left. We can check the amount shared with three times three."
         ],
         [
-          "All shared",
-          "One more pair for each friend! Everybody now has six crackers and none are left. Eighteen divided by three equals six.",
+          "One more round at a time",
+          "5 each: 15 shared, 3 left.",
+          [
+            5
+          ],
+          "share",
+          "After five rounds, each friend has five snacks. Three groups of five make fifteen. Three snacks still wait, so one more round will give each friend exactly one more."
+        ],
+        [
+          "All eighteen shared",
+          "18 ÷ 3 = 6.",
           [
             6
           ],
-          "answer"
+          "answer",
+          "Now every snack is shared. Each person has six, and none remain. Eighteen divided by three equals six. Eighteen is the total, three is the number of equal groups, and six is the amount in each group."
+        ],
+        [
+          "Check with multiplication",
+          "3 × 6 = 18.",
+          [
+            6
+          ],
+          "answer",
+          "We can check division by multiplying the number of groups by the size of a group. Three friends times six snacks each is eighteen snacks. This connects fair sharing with the multiplication we just learned."
         ]
       ]
     ],
@@ -297,40 +483,64 @@
       "Connect times and divide",
       [
         [
-          "Four equal rows",
-          "Arrange four rows of six coins. Every row holds six coins. We can count the total without counting each coin.",
+          "One array, several facts",
+          "4 rows of 6 coins.",
           [
             4,
             6
           ],
-          "array"
+          "array",
+          "Look at the coin array. There are four rows, and each row has six coins. We can think of the same picture in different ways. Multiplication finds the total. Division finds a missing number of groups or the amount in a group."
         ],
         [
-          "Count the total",
-          "Six, twelve, eighteen, twenty-four. Four times six equals twenty-four. All four rows add up to the same total.",
+          "Multiply rows by coins",
+          "4 × 6 = 24.",
           [
             4,
             6
           ],
-          "times"
+          "times",
+          "Count six, twelve, eighteen, twenty-four. Four rows of six contain twenty-four coins. Write four times six equals twenty-four. This number sentence describes our whole array."
         ],
         [
-          "Read it backwards",
-          "If we start with twenty-four coins, we can share them into four equal rows. Each row must have six.",
+          "Find the size of a group",
+          "24 ÷ 4 = 6.",
           [
             4,
             6
           ],
-          "divide"
+          "divide",
+          "If we know there are twenty-four coins and four equal rows, how many coins must each row hold? Divide twenty-four by four. We can read six across every row, so twenty-four divided by four equals six."
         ],
         [
-          "A family of facts",
-          "Four times six equals twenty-four, and twenty-four divided by four equals six. These two facts describe the very same picture.",
+          "Find how many groups",
+          "24 ÷ 6 = 4.",
+          [
+            6,
+            4
+          ],
+          "divide",
+          "Look at the other grouping. If there are six equal groups in the rearranged array, each holds four coins. Twenty-four divided by six is four. We still have exactly twenty-four coins."
+        ],
+        [
+          "Read both multiplications",
+          "6 × 4 = 24.",
+          [
+            6,
+            4
+          ],
+          "times",
+          "Now count four, eight, twelve, sixteen, twenty, twenty-four. Six groups of four gives the same total. Multiplication can exchange the factors without changing the total."
+        ],
+        [
+          "The fact family",
+          "4 × 6 = 24; 6 × 4 = 24; 24 ÷ 4 = 6; 24 ÷ 6 = 4.",
           [
             4,
             6
           ],
-          "answer"
+          "family",
+          "Four and six are the two factors, and twenty-four is their product. Those three numbers form a fact family. If you know one multiplication fact, you can often use it to find its related division facts."
         ]
       ]
     ]
@@ -340,40 +550,64 @@
       "Cover with square units",
       [
         [
-          "One square tile",
-          "Area means how much flat space is covered. A square tile is one square unit. Put four tiles side by side.",
+          "What is area?",
+          "One square unit covers one small square.",
+          [
+            1,
+            1
+          ],
+          "tile",
+          "Imagine covering a rug with square tiles. Area measures the space inside a flat shape, not the distance around it. One tile, one unit long and one unit wide, covers one square unit. Every tile must be the same size."
+        ],
+        [
+          "Cover one row",
+          "4 square units.",
           [
             1,
             4
           ],
-          "tile"
+          "row",
+          "Place four tiles side by side with no spaces or overlaps. The row covers four square units. We can count each square: one, two, three, four. The amount of covered space is four."
         ],
         [
-          "Make a second row",
-          "Add another row of four tiles with no gaps or overlaps. Now the tiles cover eight square units.",
+          "Add a second row",
+          "2 rows of 4 = 8 squares.",
           [
             2,
             4
           ],
-          "row"
+          "row",
+          "Place another row with four tiles. There are eight equally sized square units now. Counting by rows gives four, then eight. This is a faster method than counting every tiny square separately."
         ],
         [
-          "Cover the whole rug",
-          "Add one more row of four tiles. The whole rug has three equal rows. Four, eight, twelve.",
+          "Finish the rug",
+          "3 rows of 4 = 12 squares.",
           [
             3,
             4
           ],
-          "row"
+          "row",
+          "Add the third row of four. Count four, eight, twelve. The rug is entirely covered with twelve square tiles. No square is counted twice, and there are no uncovered gaps."
         ],
         [
-          "Measure the area",
-          "Twelve square tiles cover the rug, so the area is twelve square units. Area counts the space inside, not the edge.",
+          "Use square units",
+          "Area = 12 square units.",
           [
             3,
             4
           ],
-          "answer"
+          "answer",
+          "Area is measured in square units. It is not twelve plain units of length; each count represents a square covering part of the surface. A square foot and a square inch are examples of units of area."
+        ],
+        [
+          "Connect area and multiplication",
+          "3 × 4 = 12 square units.",
+          [
+            3,
+            4
+          ],
+          "answer",
+          "Because there are three rows and four tiles in each row, multiply three times four. The answer, twelve, is the area. Tiling and multiplying tell the same story when a rectangle has equally sized square units."
         ]
       ]
     ],
@@ -381,40 +615,64 @@
       "Multiply to measure area",
       [
         [
-          "Count the first row",
-          "Let's cover a rectangular floor. There are five square tiles across in one row. One row covers five square units.",
+          "A rectangle is covered with equal squares",
+          "1 row of 5.",
           [
             1,
             5
           ],
-          "row"
+          "row",
+          "A tiled floor has five tiles along each row. Rather than count every tile one at a time, use the rectangle arrangement. Each row contains exactly five equal square units."
         ],
         [
-          "Add more rows",
-          "Three rows of five cover fifteen square units. Every row has the same length.",
+          "Two rows of five",
+          "2 × 5 = 10 square units.",
           [
-            3,
+            2,
             5
           ],
-          "row"
+          "row",
+          "Two rows cover ten square units. Look at the five tiles in the first row and five in the second. Repeated addition is five plus five, or two times five."
         ],
         [
-          "Make a fourth row",
-          "Four rows of five make twenty tiles. Instead of counting every tile, we can multiply rows by columns.",
-          [
-            4,
-            5
-          ],
-          "row"
-        ],
-        [
-          "Read the area",
-          "Four times five equals twenty square units. Multiplication gives us the area of this rectangle. Try making the same size floor.",
+          "Add two more rows",
+          "4 × 5 = 20 square units.",
           [
             4,
             5
           ],
-          "answer"
+          "row",
+          "Now add a third and fourth row. Count by five: five, ten, fifteen, twenty. Four rows of five tiles cover twenty square units. The width and length tell the total directly."
+        ],
+        [
+          "Split the rectangle",
+          "10 + 10 = 20 square units.",
+          [
+            4,
+            5
+          ],
+          "split-area",
+          "A large rectangle can also be split into two smaller rectangles. The top two rows cover ten square units; the bottom two rows also cover ten. Add their areas to get the whole: ten plus ten equals twenty."
+        ],
+        [
+          "Turn the floor",
+          "5 × 4 = 20 square units.",
+          [
+            5,
+            4
+          ],
+          "answer",
+          "Turn the rectangle. Now it has five rows and four tiles in each row. No tiles disappeared. Five times four still equals twenty. The order of the two dimensions does not change the area."
+        ],
+        [
+          "Use length times width",
+          "Area = length × width.",
+          [
+            4,
+            5
+          ],
+          "answer",
+          "For a rectangle, multiply the length by the width, remembering that the answer is in square units. This is why a four-by-five rectangle covers twenty squares. If a shape is not one rectangle, split it into rectangles and add their areas."
         ]
       ]
     ],
@@ -422,40 +680,64 @@
       "Solve a two-step story",
       [
         [
-          "Read the story",
-          "There are eight oranges in one bowl, and seven oranges in another bowl. We want to share all the oranges among three bags.",
+          "Read and picture the story",
+          "8 oranges + 7 oranges, then share.",
           [
             8,
             0
           ],
-          "start"
+          "start",
+          "Imagine two bowls of oranges. One bowl has eight, and the other has seven. We want to share every orange equally among three bags. Before we share, we need to find the total number of oranges."
         ],
         [
-          "Find the total first",
-          "Before we share, how many oranges do we have? Eight plus seven equals fifteen oranges. That is our first step.",
+          "Find the first operation",
+          "8 + 7 = 15 oranges.",
           [
             15,
             0
           ],
-          "total"
+          "total",
+          "The word altogether tells us to combine the two bowls. Count eight and then seven more. Eight plus seven is fifteen. We now know the total, but we have not yet answered how many oranges each bag will have."
         ],
         [
-          "Share into three bags",
-          "Now put four oranges into each of three bags. We have used twelve of the fifteen oranges, so three oranges are still waiting.",
+          "Start equal sharing",
+          "1 in each bag; 12 still waiting.",
+          [
+            15,
+            1
+          ],
+          "share",
+          "The story asks each of three bags to hold the same amount. Give one orange to every bag. Three oranges are placed and twelve still wait. This second part is division, because we are sharing into equal groups."
+        ],
+        [
+          "Continue sharing",
+          "4 in each bag; 3 still waiting.",
           [
             15,
             4
           ],
-          "share"
+          "share",
+          "Keep sharing one orange to each bag in each round. After four rounds, twelve oranges are placed. We still have three waiting. There is enough for one more equal round."
         ],
         [
-          "Finish the second step",
-          "Put one more orange in each bag. Fifteen divided by three equals five. We had to add first, then divide.",
+          "Answer the question",
+          "15 ÷ 3 = 5 oranges per bag.",
           [
             15,
             5
           ],
-          "answer"
+          "answer",
+          "Give the last three oranges, one to each bag. Every bag now holds five, and none are left. Fifteen divided by three equals five. The answer is five oranges per bag, not fifteen oranges."
+        ],
+        [
+          "Check both steps",
+          "(8 + 7) ÷ 3 = 5.",
+          [
+            15,
+            5
+          ],
+          "answer",
+          "Check the story in order. First add eight and seven to get fifteen. Then divide fifteen by three to get five per bag. Three bags of five make fifteen, so the second step checks. A two-step problem may need two different operations."
         ]
       ]
     ],
@@ -463,36 +745,58 @@
       "Read a picture graph",
       [
         [
-          "Look at the key",
-          "A picture graph uses pictures to count things. Our key says one star stands for three votes. One star does not mean one vote.",
+          "Read the key first",
+          "One star means 3 votes.",
           [
             1
           ],
-          "key"
+          "key",
+          "Picture graphs use symbols instead of writing each data value. Before counting the pictures, look at the key. Here, one star represents three votes. That means a star is not just one vote."
         ],
         [
-          "Look at two stars",
-          "Two stars stand for two groups of three votes. Three plus three equals six votes.",
+          "Decode two stars",
+          "2 stars = 6 votes.",
           [
             2
           ],
-          "count"
+          "count",
+          "Imagine a class voted for a favorite activity. If two stars are drawn on its graph, count three votes for the first star and three for the second. Two stars stand for six votes."
         ],
         [
-          "Count four stars",
-          "Four stars stand for four groups of three. Count by threes: three, six, nine, twelve.",
+          "Decode three stars",
+          "3 stars = 9 votes.",
+          [
+            3
+          ],
+          "count",
+          "Add another star. Each new symbol still represents three votes. Count by threes: three, six, nine. The scale of the graph has not changed."
+        ],
+        [
+          "Read four stars",
+          "4 stars = 12 votes.",
           [
             4
           ],
-          "count"
+          "count",
+          "Four stars represent twelve votes. We can read three, six, nine, twelve below the symbols. Instead of just counting the four pictures, multiply four by three."
         ],
         [
-          "Read the result",
-          "Four stars show twelve votes. Always look at the key before reading a picture graph. Now you can change the graph.",
+          "Compare quantities",
+          "One more star means 3 more votes.",
+          [
+            5
+          ],
+          "count",
+          "Suppose one more star is added. Now there are five stars, and five times three is fifteen votes. One additional star means three more votes, not only one more vote."
+        ],
+        [
+          "Use the graph scale",
+          "Pictures × votes per picture = total votes.",
           [
             4
           ],
-          "answer"
+          "answer",
+          "Return to four stars. Four pictures times three votes in each picture equals twelve votes. Every scaled picture graph has a key. Read it before you interpret or compare the data."
         ]
       ]
     ]
@@ -503,39 +807,63 @@
       [
         [
           "Start with one whole",
-          "Here is one whole chocolate bar. If several people share it, each person should get an equal-sized piece.",
+          "One chocolate bar is one whole.",
           [
             2,
             0
           ],
-          "whole"
+          "whole",
+          "A fraction tells about equal parts of a whole. Imagine one complete chocolate bar. Before we cut it, the entire bar is one whole. The size of the whole matters because fractions describe parts of that whole."
         ],
         [
-          "Split into four",
-          "Cut the bar into four equal pieces. Each piece is one fourth of the whole. Four pieces still make one whole.",
+          "Make equal parts",
+          "4 equal pieces; each piece is 1/4.",
+          [
+            4,
+            0
+          ],
+          "split",
+          "Cut the bar into four pieces of equal size. Each is one fourth of the same whole. If the pieces were different sizes, we could not call them fourths. The denominator, four, tells the number of equal parts."
+        ],
+        [
+          "Shade one part",
+          "1/4: one of four equal pieces.",
           [
             4,
             1
           ],
-          "split"
+          "shade",
+          "Shade just one of the four equal pieces. We write one over four. The top number, one, is the numerator. It tells how many parts we are talking about. The bottom number tells the number of equal parts in the whole."
         ],
         [
-          "Shade three pieces",
-          "Shade three of those four equal pieces. The bottom number tells how many equal parts there are. The top number tells how many are shaded.",
+          "Shade three parts",
+          "3/4: three parts out of four.",
           [
             4,
             3
           ],
-          "shade"
+          "shade",
+          "Shade two more pieces. Three of the four equal pieces are now shaded. Write three fourths. The denominator stays four, because the whole is still cut into four equal parts."
         ],
         [
-          "Read the fraction",
-          "Three of four equal parts is three fourths. The pieces must be equal. Try shading a different number of parts, then make three fourths.",
+          "See equal fractions",
+          "2/4 = 1/2.",
           [
             4,
-            3
+            2
           ],
-          "answer"
+          "equivalent",
+          "If two fourths are shaded, exactly half the whole is shaded. Cut the same bar into two equal pieces instead, and shade one of them. Two fourths and one half are two names for the same amount."
+        ],
+        [
+          "Read fractions with care",
+          "Numerator = selected parts; denominator = equal parts.",
+          [
+            2,
+            1
+          ],
+          "equivalent",
+          "One half has one selected part out of two equal parts. Return to the idea: the denominator describes the equal pieces, and the numerator tells how many we have. We can compare fractions only by paying attention to the whole and the size of the parts."
         ]
       ]
     ],
@@ -543,36 +871,58 @@
       "Hop on a number line",
       [
         [
-          "Zero to one",
-          "A fraction can also tell us where we are on a number line. Look at zero on the left and one whole on the right.",
+          "A whole is the distance from 0 to 1",
+          "Start at zero.",
           [
             0
           ],
-          "start"
+          "start",
+          "A fraction can be shown as a point on a number line, not just as part of a chocolate bar. Look at zero and one. The entire distance from zero to one is one whole."
         ],
         [
-          "Four equal jumps",
-          "Divide the distance from zero to one into four equal jumps. The first jump reaches one fourth. No jump is longer than the others.",
+          "Divide the whole distance",
+          "Four equal spaces from 0 to 1.",
+          [
+            0
+          ],
+          "ticks",
+          "Split the distance into four equal spaces. Count the spaces, not the five marks at their ends. Every space is one fourth of the whole distance."
+        ],
+        [
+          "Make one jump",
+          "1 jump = 1/4.",
           [
             1
           ],
-          "hop"
+          "hop",
+          "Start at zero and jump one equal space to the right. The first tick is one fourth. The fraction tells how far we traveled from zero."
+        ],
+        [
+          "Make two jumps",
+          "2 jumps = 2/4 = 1/2.",
+          [
+            2
+          ],
+          "hop",
+          "Make a second equal jump. We have traveled two fourths, exactly halfway from zero to one. That same point is one half. Equivalent fractions name the same position."
         ],
         [
           "Make three jumps",
-          "Hop once, twice, three times. Three of the four equal jumps take us to three fourths.",
+          "3 jumps = 3/4.",
           [
             3
           ],
-          "hop"
+          "hop",
+          "Make a third jump. Three equal spaces from zero is three fourths. It is closer to one than to zero. The numerator counts our jumps; the denominator tells the number of equal jumps in one whole."
         ],
         [
-          "A distance from zero",
-          "Three fourths is not just a shaded picture. It's a distance from zero. Move the dot along the line, then find three fourths.",
+          "Reach one whole",
+          "4/4 = 1.",
           [
-            3
+            4
           ],
-          "answer"
+          "answer",
+          "One more jump takes us to four fourths. Four fourths is the whole distance, which is one. On a number line, fractions are numbers with exact places just like whole numbers."
         ]
       ]
     ],
@@ -580,36 +930,58 @@
       "Measure in quarter inches",
       [
         [
-          "Start at zero",
-          "Put the beginning of a tiny bookmark at zero on the ruler. Each small mark is one fourth of an inch.",
+          "Use a ruler",
+          "Line up the start at 0.",
           [
             0
           ],
-          "start"
+          "start",
+          "Imagine measuring a small ribbon. Use a ruler, and line up the beginning of the ribbon with zero. Do not measure from the end of the ruler if its zero mark is somewhere else. A measurement counts a distance from zero."
         ],
         [
-          "Go one quarter",
-          "Move to the first little mark. That's one fourth of an inch. The marks divide one inch into equal distances.",
+          "Read one inch",
+          "Four equal quarter-inch spaces in one inch.",
+          [
+            0
+          ],
+          "ticks",
+          "Look between zero and one inch. There are four equal spaces. Each is one quarter inch. The marks show the ends of those spaces, so remember to count the spaces."
+        ],
+        [
+          "Measure one quarter",
+          "1/4 inch.",
           [
             1
           ],
-          "hop"
+          "hop",
+          "Move the end of the ribbon to the first quarter-inch mark. Its length is one fourth of an inch. This is less than one whole inch, but it is still an exact measurement."
         ],
         [
-          "Go two quarters",
-          "Move one more quarter inch. Two quarters reaches exactly halfway between zero and one inch.",
+          "Measure two quarters",
+          "2/4 inch = 1/2 inch.",
           [
             2
           ],
-          "hop"
+          "hop",
+          "Move to the second quarter-inch mark. The ribbon is two fourths of an inch long. Two equal quarter inches fit exactly inside one half inch. Both labels identify the same mark."
         ],
         [
-          "Two names for one size",
-          "Two fourths and one half name the same size. We call them equivalent fractions. Put the marker at one half inch.",
+          "Measure three quarters",
+          "3/4 inch.",
+          [
+            3
+          ],
+          "hop",
+          "Now move to the third quarter-inch mark. The ribbon reaches three fourths of one inch. There is only one quarter-inch space left before one full inch."
+        ],
+        [
+          "Read the ruler precisely",
+          "2/4 = 1/2; 4/4 = 1.",
           [
             2
           ],
-          "answer"
+          "answer",
+          "Return to the halfway mark. One half inch and two fourths inch measure the same distance. The unit here is inches. When measuring, always start at zero, count equal spaces, and name the unit."
         ]
       ]
     ],
@@ -617,44 +989,70 @@
       "Record a line plot",
       [
         [
-          "Measure a ribbon",
-          "Let's record lengths of ribbons. Our number line shows three inches, four inches, and five inches. Each mark will stand for one ribbon.",
+          "A line plot records measurements",
+          "Each × stands for one ribbon.",
+          [
+            0,
+            0,
+            0
+          ],
+          "mark",
+          "Suppose we measure ribbons and want to organize the results. A line plot places marks above measurements on a number line. Each X stands for one object. The position tells its measurement."
+        ],
+        [
+          "Record one ribbon",
+          "One 3-inch ribbon.",
           [
             1,
             0,
             0
           ],
-          "mark"
+          "mark",
+          "Our first ribbon measures three inches. Put one X above three inches. That mark records one ribbon, not three ribbons. The number on the line is its length."
         ],
         [
-          "Stack the four-inch marks",
-          "Three ribbons are each four inches long. Place three marks above the number four. The marks stack so that we can see repeats.",
+          "Record matching lengths",
+          "Three 4-inch ribbons.",
           [
             1,
             3,
             0
           ],
-          "mark"
+          "mark",
+          "We measure three ribbons that are four inches long. Stack one X for each ribbon above the four-inch mark. Three X marks show that three ribbons share that measurement."
         ],
         [
-          "Add the five-inch ribbons",
-          "Two more ribbons are each five inches long. Add two marks above five. Now every ribbon has its own mark.",
+          "Add two final measurements",
+          "Two 5-inch ribbons.",
           [
             1,
             3,
             2
           ],
-          "mark"
+          "mark",
+          "The last two ribbons measure five inches each. Add two X marks above five inches. Now all six measurements are recorded. Count the marks, one plus three plus two, to check the total."
         ],
         [
-          "Read the data",
-          "Count all the marks. One, three, and two makes six ribbons. The tallest stack shows the length that occurs most often, four inches.",
+          "Read the most common length",
+          "4 inches appears 3 times.",
           [
             1,
             3,
             2
           ],
-          "answer"
+          "read-plot",
+          "Which length appears most often? The tallest stack is at four inches with three marks. Three inches has one mark, and five inches has two. A line plot helps us compare how often measurements occur."
+        ],
+        [
+          "Read the data carefully",
+          "6 ribbons total; 3 are 4 inches.",
+          [
+            1,
+            3,
+            2
+          ],
+          "answer",
+          "A line plot displays each measurement once. We can answer questions about how many objects were measured, which length occurred most often, or how many have a particular length. The number of X marks is the number of objects."
         ]
       ]
     ]
@@ -664,36 +1062,58 @@
       "Choose a measuring tool",
       [
         [
-          "A clock measures time",
-          "We use different tools for different questions. A clock tells what time it is and how many minutes have passed.",
+          "Different questions need different units",
+          "Time: minutes and hours.",
           [
             0
           ],
-          "clock"
+          "clock",
+          "Measurements answer different kinds of questions. How long did recess last? That is time. Use a clock or stopwatch, and measure in minutes or hours. Time tells when something happens or how long it takes."
         ],
         [
-          "A scale measures mass",
-          "A scale tells how heavy something is. We can measure mass in kilograms. A clock wouldn't help us weigh an apple.",
+          "Mass is how much matter",
+          "Mass: kilograms or grams.",
           [
             2
           ],
-          "mass"
+          "mass",
+          "How heavy is a bag of apples? A scale helps measure mass. Kilograms and grams are units of mass. A large bag might be measured in kilograms; a tiny object might be measured in grams."
         ],
         [
-          "A jug measures liquid",
-          "A measuring jug shows the amount of liquid inside. Liters tell us how much liquid volume a container holds.",
+          "Liquid volume is capacity",
+          "Liquid volume: liters or milliliters.",
           [
             1
           ],
-          "volume"
+          "volume",
+          "How much water can a bottle hold? Use a measuring container with volume marks. Liters and milliliters measure liquid volume or capacity, not the mass of the water or the time it takes to fill."
         ],
         [
-          "Pick the right tool",
-          "If you need to fill a water bottle, choose the jug and liters. Match your tool to the question you want to answer.",
+          "Choose for a short event",
+          "Clock → minutes.",
+          [
+            0
+          ],
+          "clock",
+          "If the question asks how many minutes a game takes, choose a clock. A scale cannot tell how long the game lasts. Match the type of quantity to the measuring tool."
+        ],
+        [
+          "Choose for an object",
+          "Scale → kilograms.",
+          [
+            2
+          ],
+          "mass",
+          "If the question asks how much a backpack weighs, choose a scale. Kilograms tell its mass. A clock and a measuring jug answer different kinds of questions."
+        ],
+        [
+          "Choose for a bottle",
+          "Measuring jug → liters.",
           [
             1
           ],
-          "answer"
+          "answer",
+          "If the question asks how much water fits inside a bottle, choose the measuring jug and liters or milliliters. Remember to name the correct unit with the number. A measurement is incomplete without a unit."
         ]
       ]
     ],
@@ -701,36 +1121,58 @@
       "Tell how much time passed",
       [
         [
-          "Start at nine fifteen",
-          "The short hand shows the hour and the long hand shows the minutes. Our clock starts at nine fifteen.",
+          "Read the start time",
+          "9:15: hour hand near 9, minute hand on 3.",
           [
             0
           ],
-          "start"
+          "start",
+          "Imagine a class begins at nine fifteen. The short hour hand shows the hour, and the long minute hand points to the three. Each number on the clock represents five minutes for the long hand. Three times five is fifteen."
         ],
         [
-          "Move twenty minutes",
-          "Every large mark on the clock is five minutes. Move four large marks forward. Twenty minutes after nine fifteen is nine thirty-five.",
+          "Move five minutes",
+          "9:20 is 5 minutes later.",
+          [
+            5
+          ],
+          "move",
+          "Move the long hand one big mark clockwise, from three to four. Five minutes have passed, and the clock reads nine twenty. The short hand also moves a little toward ten."
+        ],
+        [
+          "Move twenty minutes from the start",
+          "9:35 is 20 minutes after 9:15.",
           [
             20
           ],
-          "move"
+          "move",
+          "Keep moving in five-minute steps. Four big steps from our starting time are twenty minutes. The clock now reads nine thirty-five. We can count elapsed time instead of just reading the final time."
         ],
         [
-          "Move twenty more",
-          "Now move four more large marks. Another twenty minutes brings the clock to nine fifty-five.",
+          "Move another twenty minutes",
+          "9:55 is 40 minutes after 9:15.",
           [
             40
           ],
-          "move"
+          "move",
+          "Move four more big marks. Another twenty minutes have passed. We reach nine fifty-five. From nine fifteen to nine fifty-five, we moved eight five-minute steps, which is forty minutes."
         ],
         [
-          "Find elapsed time",
-          "Twenty minutes plus twenty more minutes is forty minutes. That is how much time passed. Move the minute hand to nine fifty-five yourself.",
+          "Cross the hour",
+          "10:00 is 45 minutes after 9:15.",
+          [
+            45
+          ],
+          "move",
+          "Move five more minutes. The minute hand reaches twelve, and the hour hand reaches ten. The time is ten o’clock. Crossing an hour does not reset the elapsed time; forty-five minutes have passed since nine fifteen."
+        ],
+        [
+          "Read elapsed time",
+          "9:15 to 9:55 = 40 minutes.",
           [
             40
           ],
-          "answer"
+          "answer",
+          "Return to nine fifty-five. The elapsed time is the amount of time from the beginning to the end. Count the minutes between those times. Eight five-minute steps equal forty minutes, not fifty-five minutes."
         ]
       ]
     ],
@@ -738,36 +1180,58 @@
       "Fill a measuring tank",
       [
         [
-          "Read the container",
-          "A measuring tank holds up to eight liters. Container marks show how much liquid is inside. Our tank starts empty.",
+          "Read the capacity",
+          "The container holds up to 8 liters.",
           [
             0
           ],
-          "start"
+          "start",
+          "Look at this measuring tank. The marks tell how many liters of water are inside. The highest mark is eight liters, its capacity. Capacity means how much the container can hold when full."
         ],
         [
-          "Pour two liters",
-          "Pour in two liters of water. The water rises to the mark labeled two. The tank still has room for more.",
+          "Pour the first liter",
+          "1 liter of water inside.",
+          [
+            1
+          ],
+          "pour",
+          "Pour until the water surface reaches the one-liter mark. Read the height of the water at the mark. One liter describes the amount of liquid, not the height measured in inches."
+        ],
+        [
+          "Pour to two liters",
+          "2 liters inside; 6 liters of space.",
           [
             2
           ],
-          "pour"
+          "pour",
+          "Pour one more liter. The water surface rises to the two-liter mark. Two liters are inside, and there is room for six more because the full capacity is eight liters."
         ],
         [
           "Pour four more liters",
-          "Add four more liters. Two plus four equals six liters. Watch the water level rise to the six-liter mark.",
+          "6 liters inside.",
           [
             6
           ],
-          "pour"
+          "pour",
+          "Add four more liters to our two liters. Watch the water level rise through three, four, five, six. Two plus four equals six liters. The tank is not full yet."
         ],
         [
-          "Find the room left",
-          "The tank holds eight liters when full. Six liters are inside, so two liters of space remain. Now fill the tank to six liters.",
+          "Find room remaining",
+          "8 − 6 = 2 liters of space.",
           [
             6
           ],
-          "answer"
+          "answer",
+          "The capacity is eight liters, but the water reaches six liters. Subtract six from eight. There is room for two more liters. We can check by adding six liters of water and two liters of empty capacity."
+        ],
+        [
+          "Fill to capacity",
+          "8 liters inside; 0 liters of space.",
+          [
+            8
+          ],
+          "pour",
+          "If we add those remaining two liters, the water reaches eight liters, the full mark. The container now holds its full capacity. Measuring liquid volume means reading the water level against the correct unit marks."
         ]
       ]
     ],
@@ -775,36 +1239,58 @@
       "Balance masses",
       [
         [
-          "Look at the scale",
-          "This object has a mass of five kilograms. The empty pan on the other side is lighter, so the scale tilts.",
+          "A balance compares masses",
+          "One pan holds an object of 5 kg.",
           [
             0
           ],
-          "start"
+          "start",
+          "A balance scale has two pans. Put an object on one pan. The heavier side tips down. We can compare it with weights of known mass to discover how heavy the object is."
         ],
         [
-          "Add one-kilogram weights",
-          "Place three weights, each weighing one kilogram, on the empty pan. Three kilograms is still less than five, so the pans don't balance yet.",
+          "Add a known mass",
+          "1 kilogram on the other pan.",
           [
-            3
+            1
           ],
-          "weigh"
+          "weigh",
+          "Place one one-kilogram weight on the empty pan. The object side is still lower, so it is heavier than one kilogram. We need to add more known mass to the other side."
         ],
         [
           "Add two more weights",
-          "Add two more one-kilogram weights. Three plus two equals five. Now each pan has the same mass.",
+          "3 kg compared with the object.",
           [
-            5
+            3
           ],
-          "weigh"
+          "weigh",
+          "Add two more one-kilogram weights. The known side now has three kilograms. The pans are closer to level, but the object is still heavier than three kilograms."
         ],
         [
-          "Read a balanced scale",
-          "The scale balances when both sides have equal mass. The five-kilogram object equals five one-kilogram weights. Try balancing it yourself.",
+          "Find the balance point",
+          "5 one-kilogram weights = 5 kg.",
           [
             5
           ],
-          "answer"
+          "weigh",
+          "Add two more one-kilogram weights. The known side has five kilograms. Watch the beam become level. When both sides have the same mass, the balance stays level."
+        ],
+        [
+          "What if we add too much?",
+          "6 kg is heavier than 5 kg.",
+          [
+            6
+          ],
+          "weigh",
+          "Add one extra kilogram. The weight side now tips lower because six kilograms is greater than five. This tells us that we passed the balance point."
+        ],
+        [
+          "Read the measured mass",
+          "Balanced at 5 kg.",
+          [
+            5
+          ],
+          "answer",
+          "Remove the extra kilogram. Both pans are level again, so the object has a mass of five kilograms. A balance compares the object with a known mass. Always report the number and the correct unit."
         ]
       ]
     ]
@@ -814,40 +1300,64 @@
       "Measure around and inside",
       [
         [
-          "Start with a small garden",
-          "Imagine a rectangular garden. Each little square is one square unit. We can ask how much space is inside, or how far around the garden.",
+          "Area is inside",
+          "3 × 2 = 6 square units.",
           [
             3,
             2
           ],
-          "area"
+          "area",
+          "Imagine a little rectangular garden. We can cover its soil with equal squares to find the area. A garden three units long and two units wide contains six square units of inside space."
         ],
         [
-          "Make it four by three",
-          "Our garden is four units long and three units wide. Three rows of four squares cover twelve square units. That's the area.",
+          "Make a bigger garden",
+          "4 × 3 = 12 square units.",
           [
             4,
             3
           ],
-          "area"
+          "area",
+          "Make the garden four units long and three units wide. Count four squares in each row and three rows. Four times three equals twelve square units. The inside space became larger."
         ],
         [
-          "Trace the edge",
-          "Now look at the fence around the edge. Two long sides are four units each, and two short sides are three units each.",
+          "Perimeter is the outside edge",
+          "Walk around the four sides.",
           [
             4,
             3
           ],
-          "edge"
+          "edge",
+          "Now imagine installing a fence around the garden. The fence follows the outside edge, not the squares inside. Perimeter measures the distance all the way around a flat shape."
         ],
         [
-          "Find the perimeter",
-          "Four plus three plus four plus three equals fourteen units. Perimeter measures around the edge; area measures the space inside.",
+          "Add the four sides",
+          "4 + 3 + 4 + 3 = 14 units.",
           [
             4,
             3
           ],
-          "answer"
+          "walk-edge",
+          "Trace the top, right, bottom, and left sides. Their lengths are four, three, four, and three units. Add all four lengths. Four plus three plus four plus three equals fourteen units."
+        ],
+        [
+          "Two measurements, different units",
+          "Area = 12 square units; perimeter = 14 units.",
+          [
+            4,
+            3
+          ],
+          "answer",
+          "The same garden has area twelve square units and perimeter fourteen units. Area counts the squares inside. Perimeter counts the lengths around the outside. They answer different questions and use different kinds of units."
+        ],
+        [
+          "Choose the right measurement",
+          "Tiles inside: area. Fence outside: perimeter.",
+          [
+            4,
+            3
+          ],
+          "answer",
+          "If we want to buy enough tiles or grass to cover the inside, use area. If we want enough fencing to go around the garden, use perimeter. A rectangle makes both measurements easy using its side lengths."
         ]
       ]
     ],
@@ -855,36 +1365,58 @@
       "Sort a shape by its sides",
       [
         [
-          "Count triangle sides",
-          "Shapes can be sorted by their sides and corners. This triangle has three straight sides and three corners.",
+          "Count straight sides and corners",
+          "Triangle: 3 sides and 3 corners.",
           [
             0
           ],
-          "shape"
+          "shape",
+          "Shapes can be sorted by their attributes. Look at the triangle. Follow its three straight sides and count its three corners, or vertices. Every triangle has three straight sides, even if the triangles look different."
         ],
         [
-          "Find four sides",
-          "A quadrilateral has four straight sides. A rectangle is a quadrilateral with four right angles, or square corners.",
+          "Find four straight sides",
+          "Rectangle: 4 sides and 4 corners.",
           [
             1
           ],
-          "shape"
+          "shape",
+          "A shape with four straight sides is a quadrilateral. This rectangle has four sides and four corners. Its four corners are right angles, like the corner of a sheet of paper."
         ],
         [
-          "Compare a square",
-          "This square has four equal sides and four right angles. A square is also a quadrilateral, and a special kind of rectangle.",
+          "Compare the side lengths",
+          "A rectangle has four right angles.",
+          [
+            1
+          ],
+          "shape",
+          "The opposite sides of this rectangle are equal in length. Its long sides are not the same length as its short sides. A rectangle needs four right angles, but its four sides do not all have to be equal."
+        ],
+        [
+          "Look at a square",
+          "Square: 4 equal sides and 4 right angles.",
           [
             2
           ],
-          "shape"
+          "shape",
+          "Now look at a square. All four sides have the same length, and all four corners are right angles. A square is a special rectangle because it meets the rectangle rule and has equal sides."
         ],
         [
-          "Find the special shape",
-          "Which shape has four equal sides and four right angles? Choose the square. Checking the sides and corners helps us sort shapes.",
+          "Compare a pentagon",
+          "Pentagon: 5 straight sides.",
+          [
+            3
+          ],
+          "shape",
+          "This pentagon has five straight sides and five corners. It is not a quadrilateral because quadrilaterals have exactly four sides. Counting sides helps identify the shape even if it is turned."
+        ],
+        [
+          "Classify by attributes",
+          "Every square is a rectangle and quadrilateral.",
           [
             2
           ],
-          "answer"
+          "answer",
+          "A square belongs to more than one group. It is a quadrilateral because it has four sides. It is a rectangle because it has four right angles. It is a square because it also has four equal sides. Classifying shapes means checking their attributes."
         ]
       ]
     ],
@@ -892,40 +1424,64 @@
       "Same area, different perimeter",
       [
         [
-          "Twelve square tiles",
-          "Let's arrange twelve square tiles into a rectangle that's four by three. Four times three equals twelve square units.",
+          "Start with 12 square tiles",
+          "4 by 3: area 12 square units.",
           [
             4,
             3
           ],
-          "area"
+          "area",
+          "We have twelve identical square tiles. Arrange them in a rectangle four units long and three units wide. Four times three is twelve square units. We used every tile exactly once."
         ],
         [
-          "Count its fence",
-          "Four plus three plus four plus three makes fourteen units around the rectangle. That is its perimeter.",
+          "Measure the outside",
+          "4 + 3 + 4 + 3 = 14 units.",
           [
             4,
             3
           ],
-          "edge"
+          "edge",
+          "Trace the outside sides of the four-by-three rectangle. Add four, three, four, and three. The perimeter is fourteen units. Notice we did not count the edges between the inside tiles."
         ],
         [
-          "Arrange the same tiles differently",
-          "Now move the same twelve tiles into two rows of six. We still have twelve square units, but the shape is longer.",
+          "Rearrange the same tiles",
+          "6 by 2: area is still 12.",
           [
             6,
             2
           ],
-          "area"
+          "area",
+          "Move the twelve tiles into a longer, narrower rectangle. Make it six units long and two units wide. Six times two is twelve, so the area did not change. No tile was added or removed."
         ],
         [
-          "Compare the new fence",
-          "Six plus two plus six plus two equals sixteen units around the new shape. Same area, different perimeter. Try building the longer rectangle.",
+          "Measure the new perimeter",
+          "6 + 2 + 6 + 2 = 16 units.",
           [
             6,
             2
           ],
-          "answer"
+          "edge",
+          "Trace the outside of this new rectangle. Six plus two plus six plus two equals sixteen units. The fence is longer than before, even though the inside has the same twelve square units."
+        ],
+        [
+          "Try an even longer arrangement",
+          "12 by 1: area 12, perimeter 26.",
+          [
+            12,
+            1
+          ],
+          "answer",
+          "Arrange all twelve tiles in one long row. Its area is still twelve square units. The perimeter is twelve plus one plus twelve plus one, or twenty-six units. A very narrow arrangement can have a much longer edge."
+        ],
+        [
+          "Compare the two measurements",
+          "Same area does not mean same perimeter.",
+          [
+            6,
+            2
+          ],
+          "answer",
+          "The four-by-three, six-by-two, and twelve-by-one rectangles all use twelve tiles. Their perimeters are fourteen, sixteen, and twenty-six units. Area stays fixed when we use the same tiles, but perimeter depends on the way they are arranged."
         ]
       ]
     ],
@@ -933,36 +1489,58 @@
       "Divide into equal areas",
       [
         [
-          "Eight tiles in all",
-          "A rectangle is built from eight equal square tiles. We want to split it into two parts with the same area.",
+          "Begin with eight equal squares",
+          "8 equal tiles make one whole.",
           [
             0
           ],
-          "start"
+          "start",
+          "Here is a rectangle made of eight identical square tiles. We want to divide it into equal areas. Each tile covers one square unit, so we can compare parts by counting how many tiles they contain."
         ],
         [
-          "Shade two tiles",
-          "Shade two of the eight tiles. The shaded and unshaded parts aren't equal yet. Two is less than six.",
+          "Two out of eight",
+          "2/8 shaded; 6/8 unshaded.",
           [
             2
           ],
-          "shade"
+          "shade",
+          "Shade two tiles. Two of the eight are shaded, and six are not shaded. These two regions do not have equal areas. The shaded region is smaller than the unshaded region."
         ],
         [
-          "Shade four tiles",
-          "Shade two more. Now four tiles are shaded and four are unshaded. Both parts cover the same amount of space.",
+          "Shade half the tiles",
+          "4/8 shaded; 4/8 unshaded.",
           [
             4
           ],
-          "shade"
+          "shade",
+          "Shade two more tiles. Now there are four shaded and four unshaded. The two regions cover exactly the same amount of space. Four of eight square units is one half of the whole."
         ],
         [
-          "Make two equal halves",
-          "Four out of eight is one half. Even when sections look different, their areas can be equal. Make two equal halves yourself.",
+          "Split a different way",
+          "4 shaded on the left; 4 on the right.",
           [
             4
           ],
-          "answer"
+          "vertical-halves",
+          "We can also split the same rectangle from top to bottom rather than across the middle. There are still four tiles on one side and four on the other. The two parts look different from our first split, but their areas are equal."
+        ],
+        [
+          "Show an equivalent fraction",
+          "4/8 = 1/2.",
+          [
+            4
+          ],
+          "answer",
+          "Four out of eight tiles are shaded. That is four eighths. Because exactly half the total area is shaded, we can also call it one half. Both fractions describe the same area."
+        ],
+        [
+          "Check equality by area",
+          "Equal areas have the same number of equal squares.",
+          [
+            4
+          ],
+          "answer",
+          "Two parts do not have to be arranged in exactly the same shape to cover the same amount of space. Count the equal square units in each part. Four square units on one side and four on the other means the two areas are equal."
         ]
       ]
     ]

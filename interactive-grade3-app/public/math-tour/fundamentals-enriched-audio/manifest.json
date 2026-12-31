@@ -1,0 +1,1112 @@
+{
+  "u1-d1": {
+    "duration": 149.2073,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 16.028,
+        "motion": [
+          {
+            "start": 0,
+            "duration": 7.0613,
+            "p0": 0,
+            "p1": 0.17
+          },
+          {
+            "start": 7.2413,
+            "duration": 2.4107,
+            "p0": 0.17,
+            "p1": 0.45
+          },
+          {
+            "start": 9.832,
+            "duration": 6.016,
+            "p0": 0.45,
+            "p1": 1
+          }
+        ],
+        "transcript": "Let's build a number from scratch. Look at these little cubes. One cube is worth one. Let's count them together. One, two, three, four. That's four ones. When we have lots of cubes, counting every single one takes too long. We need a faster way."
+      },
+      {
+        "start": 16.028,
+        "duration": 20.5607,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 2.4533,
+            "p0": 0,
+            "p1": 0.11
+          },
+          {
+            "start": 2.6333,
+            "duration": 6.678,
+            "p0": 0.11,
+            "p1": 0.47
+          },
+          {
+            "start": 9.4913,
+            "duration": 3.392,
+            "p0": 0.47,
+            "p1": 0.72
+          },
+          {
+            "start": 13.0633,
+            "duration": 7.3173,
+            "p0": 0.72,
+            "p1": 1
+          }
+        ],
+        "transcript": "Watch what happens when we collect ten ones. Here come the cubes, one at a time. One, two, three, four, five, six, seven, eight, nine, ten. When we reach ten, we can join them into one long rod. Nothing has been added or taken away. The rod still holds ten ones. We just call the whole bundle one ten."
+      },
+      {
+        "start": 36.5887,
+        "duration": 19.7033,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 4.3307,
+            "p0": 0,
+            "p1": 0.12
+          },
+          {
+            "start": 4.5107,
+            "duration": 7.6127,
+            "p0": 0.12,
+            "p1": 0.6
+          },
+          {
+            "start": 12.3033,
+            "duration": 2.2613,
+            "p0": 0.6,
+            "p1": 0.87
+          },
+          {
+            "start": 14.7447,
+            "duration": 4.7787,
+            "p0": 0.87,
+            "p1": 1
+          }
+        ],
+        "transcript": "Now let's do the same thing with tens. Every green rod is worth ten. Count by tens with me: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. Put those ten rods side by side. We have a square made of one hundred tiny cubes. One hundred is ten tens."
+      },
+      {
+        "start": 56.292,
+        "duration": 17.7987,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 6.72,
+            "p0": 0,
+            "p1": 0.19
+          },
+          {
+            "start": 6.9,
+            "duration": 2.4747,
+            "p0": 0.19,
+            "p1": 0.55
+          },
+          {
+            "start": 9.5547,
+            "duration": 8.064,
+            "p0": 0.55,
+            "p1": 1
+          }
+        ],
+        "transcript": "Now let's build the number three hundred eighty-four. Start with the hundreds. Each blue square is one hundred. One hundred, two hundred, three hundred. We need three big squares in the hundreds place. The digit three here means three groups of one hundred. That makes three hundred."
+      },
+      {
+        "start": 74.0907,
+        "duration": 17.8653,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 5.584,
+            "p0": 0,
+            "p1": 0.2
+          },
+          {
+            "start": 5.764,
+            "duration": 7.5173,
+            "p0": 0.2,
+            "p1": 0.64
+          },
+          {
+            "start": 13.4613,
+            "duration": 4.224,
+            "p0": 0.64,
+            "p1": 1
+          }
+        ],
+        "transcript": "Next, look at the tens place. Three hundred is already on the board. We need eight tens. Count by ten as the green rods arrive: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Eight rods make eighty, so our number has grown to three hundred eighty."
+      },
+      {
+        "start": 91.956,
+        "duration": 18.6933,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 2.048,
+            "p0": 0,
+            "p1": 0.12
+          },
+          {
+            "start": 2.228,
+            "duration": 2.0053,
+            "p0": 0.12,
+            "p1": 0.47
+          },
+          {
+            "start": 4.4133,
+            "duration": 14.1,
+            "p0": 0.47,
+            "p1": 1
+          }
+        ],
+        "transcript": "Finally, let's add four ones. One, two, three, four little cubes. The hundreds, tens, and ones fit together to make one number. Three hundred plus eighty plus four equals three hundred eighty-four. The digit three tells us hundreds, eight tells us tens, and four tells us ones."
+      },
+      {
+        "start": 110.6493,
+        "duration": 18.8413,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 8.3413,
+            "p0": 0,
+            "p1": 0.13
+          },
+          {
+            "start": 8.5213,
+            "duration": 1.856,
+            "p0": 0.13,
+            "p1": 0.3
+          },
+          {
+            "start": 10.5573,
+            "duration": 1.4933,
+            "p0": 0.3,
+            "p1": 0.47
+          },
+          {
+            "start": 12.2307,
+            "duration": 1.6213,
+            "p0": 0.47,
+            "p1": 0.72
+          },
+          {
+            "start": 14.032,
+            "duration": 4.6293,
+            "p0": 0.72,
+            "p1": 1
+          }
+        ],
+        "transcript": "Here's a neat trick. Look at a different number: three hundred thirty-three. It has three threes! But they don't have the same value. The first three means three hundred. The second means thirty. The last means just three. A digit's position tells you its value. That's why we call it place value."
+      },
+      {
+        "start": 129.4907,
+        "duration": 19.7167,
+        "motion": [
+          {
+            "start": 0.0,
+            "duration": 7.154,
+            "p0": 0,
+            "p1": 0.5
+          },
+          {
+            "start": 7.334,
+            "duration": 12.2027,
+            "p0": 0.5,
+            "p1": 1
+          }
+        ],
+        "transcript": "Let's return to our number, three hundred eighty-four. Read it by place: three hundreds, eight tens, four ones. Write it as three hundred plus eighty plus four. This is expanded form. It's the same number, just opened up to show its parts. Now you know how to build and read a three-digit number!"
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "90b22bc6b26abeb40c1458d8839355c148d68dec9564279e073735ff919ac13a"
+  },
+  "u1-d2": {
+    "duration": 95.72,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 14.208,
+        "transcript": "Suppose a school has about two hundred fifty books. We do not always need the exact number to make a plan. Rounding means replacing a number with a nearby friendly number. Let us use a number line to see how that works."
+      },
+      {
+        "start": 14.428,
+        "duration": 13.6107,
+        "transcript": "Look at two hundred forty and two hundred fifty. Both end in zero. They are the two tens around our example numbers. There are ten equal little spaces between these marks. Each space is one whole number."
+      },
+      {
+        "start": 28.2587,
+        "duration": 17.216,
+        "transcript": "Walk five equal steps from two hundred forty. You land on two hundred forty-five, exactly halfway. Five steps also lead from two hundred forty-five to two hundred fifty. By the usual rounding rule, a number right in the middle rounds to the next ten."
+      },
+      {
+        "start": 45.6947,
+        "duration": 14.72,
+        "transcript": "Now start at two hundred forty-two. It is two steps back to two hundred forty, and eight steps ahead to two hundred fifty. Which trip is shorter? Two steps. So two hundred forty-two rounds down to two hundred forty."
+      },
+      {
+        "start": 60.6347,
+        "duration": 14.1653,
+        "transcript": "Move our dot to two hundred forty-seven. Count seven spaces back to two hundred forty. Count just three spaces forward to two hundred fifty. Three is less than seven, so two hundred fifty is the closer ten."
+      },
+      {
+        "start": 75.02,
+        "duration": 20.48,
+        "transcript": "Here is how to remember. Look at the ones digit. Zero through four means the earlier ten is nearer. Five through nine means round to the next ten. An exact ten stays the same. So two hundred forty-seven rounds to two hundred fifty. Rounding gives a useful estimate, not the original exact number."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "5a740cb5c9ee27ee67d08a1cd913bbdb8964a5394437c956afac9e13fd7c26d4"
+  },
+  "u1-d3": {
+    "duration": 102.1793,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 16.832,
+        "transcript": "Imagine one box has one hundred twenty-four blocks and another has two hundred thirteen. To find the total, add the matching places. Write hundreds below hundreds, tens below tens, and ones below ones. This keeps each digit worth the right amount."
+      },
+      {
+        "start": 17.052,
+        "duration": 12.6293,
+        "transcript": "Start in the right-hand column. Four little ones plus three little ones makes seven ones. Seven is less than ten, so it fits in the ones place. Write seven directly beneath the ones digits."
+      },
+      {
+        "start": 29.9013,
+        "duration": 11.2313,
+        "transcript": "Next, two tens plus one ten is three tens, or thirty. Write three in the tens place. We are not adding the digit three to the seven; the places have different values."
+      },
+      {
+        "start": 41.3527,
+        "duration": 14.1013,
+        "transcript": "One hundred plus two hundred is three hundred. Write the three in the hundreds column. Read the whole answer: three hundred thirty-seven. Check: three hundred plus thirty plus seven is three hundred thirty-seven."
+      },
+      {
+        "start": 55.674,
+        "duration": 15.3813,
+        "transcript": "What if the ones do not fit in one place? Look at one hundred sixty-eight plus one hundred fifty-seven. Eight ones and seven ones make fifteen ones. Exchange ten of those ones for one ten, leaving five ones. This is regrouping."
+      },
+      {
+        "start": 71.2753,
+        "duration": 14.848,
+        "transcript": "The exchanged ten joins six tens and five tens. That makes twelve tens. Exchange ten tens for one hundred. Two tens remain. Write two in the tens column and carry the new hundred into the hundreds column."
+      },
+      {
+        "start": 86.3433,
+        "duration": 15.616,
+        "transcript": "Now one hundred plus one hundred plus the exchanged hundred makes three hundreds. The answer is three hundred twenty-five. Notice nothing was created or lost when we traded groups. We simply changed how the same quantity was written."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "6a2dd47a75e3eb7ab1812ed049ab203ea5a731f16ffe37015d819e420e14d390"
+  },
+  "u1-d4": {
+    "duration": 92.7613,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 13.8027,
+        "transcript": "Imagine you have five hundred eighty-six stickers and give away two hundred forty-three. Subtraction asks how many remain. Put the hundreds, tens, and ones in matching columns, just as in addition."
+      },
+      {
+        "start": 14.0227,
+        "duration": 10.624,
+        "transcript": "Begin on the right. Take three ones away from six ones. There are three ones left. Write three in the ones column. Ask whether you have enough ones before subtracting."
+      },
+      {
+        "start": 24.8667,
+        "duration": 10.1547,
+        "transcript": "Eight tens minus four tens leaves four tens. Four tens is forty, so the middle digit is four. We keep the ones answer exactly where it was."
+      },
+      {
+        "start": 35.2413,
+        "duration": 13.3333,
+        "transcript": "Five hundreds minus two hundreds leaves three hundreds. Read the answer as three hundred forty-three. Addition can check it: the amount left plus the amount given away should equal the original amount."
+      },
+      {
+        "start": 48.7947,
+        "duration": 15.2747,
+        "transcript": "What if there are only two ones but we need to take away eight? In three hundred fifty-two minus one hundred seventy-eight, trade one of the five tens for ten ones. Now we have four tens and twelve ones. Twelve minus eight equals four ones."
+      },
+      {
+        "start": 64.2893,
+        "duration": 13.504,
+        "transcript": "We need to subtract seven tens, but we have four. Trade one hundred for ten tens. Now two hundreds remain, and there are fourteen tens. Fourteen tens minus seven tens leaves seven tens."
+      },
+      {
+        "start": 78.0133,
+        "duration": 14.528,
+        "transcript": "Two hundreds minus one hundred leaves one hundred. The answer is one hundred seventy-four. Every trade kept the starting number the same. Regrouping makes enough units in the place we need, so subtraction can continue."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "73508bec09316f8562462f4301f2a559416124abdb9e7a8c61a6855516c42b3e"
+  },
+  "u2-d1": {
+    "duration": 81.9947,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.864,
+        "transcript": "You are packing berries for a picnic. Instead of counting loose berries one by one, put three berries into each basket. Each basket must hold the same number. That is what equal groups means."
+      },
+      {
+        "start": 13.084,
+        "duration": 13.504,
+        "transcript": "Here is a second basket with three berries. Count the first group as three, and the second as three more. Three plus three is six. We are adding the same number repeatedly, which is a multiplication pattern."
+      },
+      {
+        "start": 26.808,
+        "duration": 14.1627,
+        "transcript": "Pack two more baskets. Count by threes as the baskets arrive: three, six, nine, twelve. Each new basket adds exactly three berries. Four equal groups of three make twelve berries in all."
+      },
+      {
+        "start": 41.1907,
+        "duration": 12.8427,
+        "transcript": "We can write four times three equals twelve. Four tells how many baskets, three tells how many berries in each basket, and twelve is the total. Read the multiplication as four groups of three."
+      },
+      {
+        "start": 54.2533,
+        "duration": 12.9227,
+        "transcript": "Suppose each of the four baskets holds two berries instead. Count two, four, six, eight. The number of groups stayed four; the size of each group changed. Four times two equals eight."
+      },
+      {
+        "start": 67.396,
+        "duration": 14.3787,
+        "transcript": "Return to four baskets with three berries each. Multiplication works because all the groups have the same size. If one basket had a different number, we would need to count that separately. Equal groups make the shortcut work."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "b8783921a54dc4119866cf7d0cfbe5ff219490c607adf976f25c0abb8ed39f59"
+  },
+  "u2-d2": {
+    "duration": 82.478,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 13.2907,
+        "transcript": "Flowers in a garden are easy to count when they are planted in equal rows. Look at one row with five flowers. A row goes across from left to right. Five flowers in this row make one equal group."
+      },
+      {
+        "start": 13.5107,
+        "duration": 12.8213,
+        "transcript": "Plant a second row with the same five flowers. We can count five in the first row, then five more. Two groups of five make ten. The rows help us see the groups without counting each flower."
+      },
+      {
+        "start": 26.552,
+        "duration": 11.6693,
+        "transcript": "Add a third row. Count five, ten, fifteen. Three equal rows with five flowers in each row have fifteen flowers. This rectangular arrangement is called an array."
+      },
+      {
+        "start": 38.4413,
+        "duration": 12.0533,
+        "transcript": "The first factor can tell the number of rows, and the second factor tells the number in each row. Three times five equals fifteen. Repeated addition is five plus five plus five."
+      },
+      {
+        "start": 50.7147,
+        "duration": 15.7713,
+        "transcript": "Turn the arrangement so that we have five rows of three flowers. Now count three, six, nine, twelve, fifteen. The total stayed the same even though the rows and columns switched. Three times five equals five times three."
+      },
+      {
+        "start": 66.706,
+        "duration": 15.552,
+        "transcript": "An array helps us see multiplication and the connection between rows and columns. You can group by rows or by columns. Either way you count the same fifteen flowers. This is the commutative property of multiplication."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "46b6b4be4ab8f794670849ab57c562fcf312ef0a0cdc5e5d1011f4783dfd380c"
+  },
+  "u2-d3": {
+    "duration": 76.26,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.8,
+        "transcript": "Three friends have eighteen snacks to share. Fair sharing means each friend receives the same number. We know the total and the number of people. Division helps us find the number each person receives."
+      },
+      {
+        "start": 13.02,
+        "duration": 11.0293,
+        "transcript": "Give one snack to every friend. Three snacks have been shared, and fifteen are still waiting. Each friend has one. A round of sharing uses one snack for each friend."
+      },
+      {
+        "start": 24.2693,
+        "duration": 12.7787,
+        "transcript": "Keep giving one to each person, so no one gets ahead. After three rounds, each has three snacks. Nine are shared and nine are left. We can check the amount shared with three times three."
+      },
+      {
+        "start": 37.268,
+        "duration": 11.0507,
+        "transcript": "After five rounds, each friend has five snacks. Three groups of five make fifteen. Three snacks still wait, so one more round will give each friend exactly one more."
+      },
+      {
+        "start": 48.5387,
+        "duration": 13.9907,
+        "transcript": "Now every snack is shared. Each person has six, and none remain. Eighteen divided by three equals six. Eighteen is the total, three is the number of equal groups, and six is the amount in each group."
+      },
+      {
+        "start": 62.7493,
+        "duration": 13.2907,
+        "transcript": "We can check division by multiplying the number of groups by the size of a group. Three friends times six snacks each is eighteen snacks. This connects fair sharing with the multiplication we just learned."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "03e0c6d82d6df41d41cd84e57b4755168bf306ed5b13ee080f60f9c445981d94"
+  },
+  "u2-d4": {
+    "duration": 80.8693,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 14.41,
+        "transcript": "Look at the coin array. There are four rows, and each row has six coins. We can think of the same picture in different ways. Multiplication finds the total. Division finds a missing number of groups or the amount in a group."
+      },
+      {
+        "start": 14.63,
+        "duration": 12.7247,
+        "transcript": "Count six, twelve, eighteen, twenty-four. Four rows of six contain twenty-four coins. Write four times six equals twenty-four. This number sentence describes our whole array."
+      },
+      {
+        "start": 27.5747,
+        "duration": 14.1013,
+        "transcript": "If we know there are twenty-four coins and four equal rows, how many coins must each row hold? Divide twenty-four by four. We can read six across every row, so twenty-four divided by four equals six."
+      },
+      {
+        "start": 41.896,
+        "duration": 12.544,
+        "transcript": "Look at the other grouping. If there are six equal groups in the rearranged array, each holds four coins. Twenty-four divided by six is four. We still have exactly twenty-four coins."
+      },
+      {
+        "start": 54.66,
+        "duration": 12.4787,
+        "transcript": "Now count four, eight, twelve, sixteen, twenty, twenty-four. Six groups of four gives the same total. Multiplication can exchange the factors without changing the total."
+      },
+      {
+        "start": 67.3587,
+        "duration": 13.2907,
+        "transcript": "Four and six are the two factors, and twenty-four is their product. Those three numbers form a fact family. If you know one multiplication fact, you can often use it to find its related division facts."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "7a5e4bf078e9871f8a2f2e447b5f8dfa7b53e569f77d362a32b1aea17926d816"
+  },
+  "u3-d1": {
+    "duration": 84.3127,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 16.192,
+        "transcript": "Imagine covering a rug with square tiles. Area measures the space inside a flat shape, not the distance around it. One tile, one unit long and one unit wide, covers one square unit. Every tile must be the same size."
+      },
+      {
+        "start": 16.412,
+        "duration": 13.032,
+        "transcript": "Place four tiles side by side with no spaces or overlaps. The row covers four square units. We can count each square: one, two, three, four. The amount of covered space is four."
+      },
+      {
+        "start": 29.664,
+        "duration": 13.2907,
+        "transcript": "Place another row with four tiles. There are eight equally sized square units now. Counting by rows gives four, then eight. This is a faster method than counting every tiny square separately."
+      },
+      {
+        "start": 43.1747,
+        "duration": 11.9767,
+        "transcript": "Add the third row of four. Count four, eight, twelve. The rug is entirely covered with twelve square tiles. No square is counted twice, and there are no uncovered gaps."
+      },
+      {
+        "start": 55.3713,
+        "duration": 13.248,
+        "transcript": "Area is measured in square units. It is not twelve plain units of length; each count represents a square covering part of the surface. A square foot and a square inch are examples of units of area."
+      },
+      {
+        "start": 68.8393,
+        "duration": 15.2533,
+        "transcript": "Because there are three rows and four tiles in each row, multiply three times four. The answer, twelve, is the area. Tiling and multiplying tell the same story when a rectangle has equally sized square units."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "c20e32a15907c1335d5bdae28b73813550fe47ce8c5be49fbed909d765bfb57b"
+  },
+  "u3-d2": {
+    "duration": 81.8193,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.3947,
+        "transcript": "A tiled floor has five tiles along each row. Rather than count every tile one at a time, use the rectangle arrangement. Each row contains exactly five equal square units."
+      },
+      {
+        "start": 12.6147,
+        "duration": 10.9653,
+        "transcript": "Two rows cover ten square units. Look at the five tiles in the first row and five in the second. Repeated addition is five plus five, or two times five."
+      },
+      {
+        "start": 23.8,
+        "duration": 13.15,
+        "transcript": "Now add a third and fourth row. Count by five: five, ten, fifteen, twenty. Four rows of five tiles cover twenty square units. The width and length tell the total directly."
+      },
+      {
+        "start": 37.17,
+        "duration": 14.8267,
+        "transcript": "A large rectangle can also be split into two smaller rectangles. The top two rows cover ten square units; the bottom two rows also cover ten. Add their areas to get the whole: ten plus ten equals twenty."
+      },
+      {
+        "start": 52.2167,
+        "duration": 13.376,
+        "transcript": "Turn the rectangle. Now it has five rows and four tiles in each row. No tiles disappeared. Five times four still equals twenty. The order of the two dimensions does not change the area."
+      },
+      {
+        "start": 65.8127,
+        "duration": 15.7867,
+        "transcript": "For a rectangle, multiply the length by the width, remembering that the answer is in square units. This is why a four-by-five rectangle covers twenty squares. If a shape is not one rectangle, split it into rectangles and add their areas."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "110a4da088d9757a84a313f0c3259f9aab62e32836b17b59b6d78de2efb11af1"
+  },
+  "u3-d3": {
+    "duration": 83.1107,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.864,
+        "transcript": "Imagine two bowls of oranges. One bowl has eight, and the other has seven. We want to share every orange equally among three bags. Before we share, we need to find the total number of oranges."
+      },
+      {
+        "start": 13.084,
+        "duration": 13.5893,
+        "transcript": "The word altogether tells us to combine the two bowls. Count eight and then seven more. Eight plus seven is fifteen. We now know the total, but we have not yet answered how many oranges each bag will have."
+      },
+      {
+        "start": 26.8933,
+        "duration": 14.272,
+        "transcript": "The story asks each of three bags to hold the same amount. Give one orange to every bag. Three oranges are placed and twelve still wait. This second part is division, because we are sharing into equal groups."
+      },
+      {
+        "start": 41.3853,
+        "duration": 11.136,
+        "transcript": "Keep sharing one orange to each bag in each round. After four rounds, twelve oranges are placed. We still have three waiting. There is enough for one more equal round."
+      },
+      {
+        "start": 52.7413,
+        "duration": 14.164,
+        "transcript": "Give the last three oranges, one to each bag. Every bag now holds five, and none are left. Fifteen divided by three equals five. The answer is five oranges per bag, not fifteen oranges."
+      },
+      {
+        "start": 67.1253,
+        "duration": 15.7653,
+        "transcript": "Check the story in order. First add eight and seven to get fifteen. Then divide fifteen by three to get five per bag. Three bags of five make fifteen, so the second step checks. A two-step problem may need two different operations."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "5273a64fa328193220b3834482fac7b5cd320715a16a125f1f92a8589edf2fc6"
+  },
+  "u3-d4": {
+    "duration": 71.3933,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.5653,
+        "transcript": "Picture graphs use symbols instead of writing each data value. Before counting the pictures, look at the key. Here, one star represents three votes. That means a star is not just one vote."
+      },
+      {
+        "start": 12.7853,
+        "duration": 11.8827,
+        "transcript": "Imagine a class voted for a favorite activity. If two stars are drawn on its graph, count three votes for the first star and three for the second. Two stars stand for six votes."
+      },
+      {
+        "start": 24.888,
+        "duration": 10.2827,
+        "transcript": "Add another star. Each new symbol still represents three votes. Count by threes: three, six, nine. The scale of the graph has not changed."
+      },
+      {
+        "start": 35.3907,
+        "duration": 11.6627,
+        "transcript": "Four stars represent twelve votes. We can read three, six, nine, twelve below the symbols. Instead of just counting the four pictures, multiply four by three."
+      },
+      {
+        "start": 47.2733,
+        "duration": 11.392,
+        "transcript": "Suppose one more star is added. Now there are five stars, and five times three is fifteen votes. One additional star means three more votes, not only one more vote."
+      },
+      {
+        "start": 58.8853,
+        "duration": 12.288,
+        "transcript": "Return to four stars. Four pictures times three votes in each picture equals twelve votes. Every scaled picture graph has a key. Read it before you interpret or compare the data."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "ed9532ad28141efdbdde7b42f590a118a7cd389cb8a388733098f3a2975faab2"
+  },
+  "u4-d1": {
+    "duration": 85.352,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 13.9733,
+        "transcript": "A fraction tells about equal parts of a whole. Imagine one complete chocolate bar. Before we cut it, the entire bar is one whole. The size of the whole matters because fractions describe parts of that whole."
+      },
+      {
+        "start": 14.1933,
+        "duration": 13.824,
+        "transcript": "Cut the bar into four pieces of equal size. Each is one fourth of the same whole. If the pieces were different sizes, we could not call them fourths. The denominator, four, tells the number of equal parts."
+      },
+      {
+        "start": 28.2373,
+        "duration": 14.1013,
+        "transcript": "Shade just one of the four equal pieces. We write one over four. The top number, one, is the numerator. It tells how many parts we are talking about. The bottom number tells the number of equal parts in the whole."
+      },
+      {
+        "start": 42.5587,
+        "duration": 11.8187,
+        "transcript": "Shade two more pieces. Three of the four equal pieces are now shaded. Write three fourths. The denominator stays four, because the whole is still cut into four equal parts."
+      },
+      {
+        "start": 54.5973,
+        "duration": 12.864,
+        "transcript": "If two fourths are shaded, exactly half the whole is shaded. Cut the same bar into two equal pieces instead, and shade one of them. Two fourths and one half are two names for the same amount."
+      },
+      {
+        "start": 67.6813,
+        "duration": 17.4507,
+        "transcript": "One half has one selected part out of two equal parts. Return to the idea: the denominator describes the equal pieces, and the numerator tells how many we have. We can compare fractions only by paying attention to the whole and the size of the parts."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "fd94d8c68886ec8889bb854b85aaa24442415d6fd9b40911d05f8ff4c362b48d"
+  },
+  "u4-d2": {
+    "duration": 68.3067,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 11.2427,
+        "transcript": "A fraction can be shown as a point on a number line, not just as part of a chocolate bar. Look at zero and one. The entire distance from zero to one is one whole."
+      },
+      {
+        "start": 11.4627,
+        "duration": 9.792,
+        "transcript": "Split the distance into four equal spaces. Count the spaces, not the five marks at their ends. Every space is one fourth of the whole distance."
+      },
+      {
+        "start": 21.4747,
+        "duration": 9.2373,
+        "transcript": "Start at zero and jump one equal space to the right. The first tick is one fourth. The fraction tells how far we traveled from zero."
+      },
+      {
+        "start": 30.932,
+        "duration": 11.4347,
+        "transcript": "Make a second equal jump. We have traveled two fourths, exactly halfway from zero to one. That same point is one half. Equivalent fractions name the same position."
+      },
+      {
+        "start": 42.5867,
+        "duration": 13.568,
+        "transcript": "Make a third jump. Three equal spaces from zero is three fourths. It is closer to one than to zero. The numerator counts our jumps; the denominator tells the number of equal jumps in one whole."
+      },
+      {
+        "start": 56.3747,
+        "duration": 11.712,
+        "transcript": "One more jump takes us to four fourths. Four fourths is the whole distance, which is one. On a number line, fractions are numbers with exact places just like whole numbers."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "117f7c202542d7ee605fab70e7bef0a3e8dc0e36fbfa9003c14c400f83a974bf"
+  },
+  "u4-d3": {
+    "duration": 72.0247,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 14.272,
+        "transcript": "Imagine measuring a small ribbon. Use a ruler, and line up the beginning of the ribbon with zero. Do not measure from the end of the ruler if its zero mark is somewhere else. A measurement counts a distance from zero."
+      },
+      {
+        "start": 14.492,
+        "duration": 11.2853,
+        "transcript": "Look between zero and one inch. There are four equal spaces. Each is one quarter inch. The marks show the ends of those spaces, so remember to count the spaces."
+      },
+      {
+        "start": 25.9973,
+        "duration": 10.2187,
+        "transcript": "Move the end of the ribbon to the first quarter-inch mark. Its length is one fourth of an inch. This is less than one whole inch, but it is still an exact measurement."
+      },
+      {
+        "start": 36.436,
+        "duration": 12.0107,
+        "transcript": "Move to the second quarter-inch mark. The ribbon is two fourths of an inch long. Two equal quarter inches fit exactly inside one half inch. Both labels identify the same mark."
+      },
+      {
+        "start": 48.6667,
+        "duration": 9.3653,
+        "transcript": "Now move to the third quarter-inch mark. The ribbon reaches three fourths of one inch. There is only one quarter-inch space left before one full inch."
+      },
+      {
+        "start": 58.252,
+        "duration": 13.5527,
+        "transcript": "Return to the halfway mark. One half inch and two fourths inch measure the same distance. The unit here is inches. When measuring, always start at zero, count equal spaces, and name the unit."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "5534c51b29382f4bb128bf2badf361f939a474fc81a6f6efded040c5f0d2f73a"
+  },
+  "u4-d4": {
+    "duration": 74.1253,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.2453,
+        "transcript": "Suppose we measure ribbons and want to organize the results. A line plot places marks above measurements on a number line. Each X stands for one object. The position tells its measurement."
+      },
+      {
+        "start": 12.4653,
+        "duration": 10.3467,
+        "transcript": "Our first ribbon measures three inches. Put one X above three inches. That mark records one ribbon, not three ribbons. The number on the line is its length."
+      },
+      {
+        "start": 23.032,
+        "duration": 10.24,
+        "transcript": "We measure three ribbons that are four inches long. Stack one X for each ribbon above the four-inch mark. Three X marks show that three ribbons share that measurement."
+      },
+      {
+        "start": 33.492,
+        "duration": 12.7733,
+        "transcript": "The last two ribbons measure five inches each. Add two X marks above five inches. Now all six measurements are recorded. Count the marks, one plus three plus two, to check the total."
+      },
+      {
+        "start": 46.4853,
+        "duration": 13.2267,
+        "transcript": "Which length appears most often? The tallest stack is at four inches with three marks. Three inches has one mark, and five inches has two. A line plot helps us compare how often measurements occur."
+      },
+      {
+        "start": 59.932,
+        "duration": 13.9733,
+        "transcript": "A line plot displays each measurement once. We can answer questions about how many objects were measured, which length occurred most often, or how many have a particular length. The number of X marks is the number of objects."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "15ce65194e411965140d2bad2c30243eb0303c10280d32288f057bb8efd48246"
+  },
+  "u5-d1": {
+    "duration": 74.9627,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 13.7813,
+        "transcript": "Measurements answer different kinds of questions. How long did recess last? That is time. Use a clock or stopwatch, and measure in minutes or hours. Time tells when something happens or how long it takes."
+      },
+      {
+        "start": 14.0013,
+        "duration": 12.9707,
+        "transcript": "How heavy is a bag of apples? A scale helps measure mass. Kilograms and grams are units of mass. A large bag might be measured in kilograms; a tiny object might be measured in grams."
+      },
+      {
+        "start": 27.192,
+        "duration": 12.8427,
+        "transcript": "How much water can a bottle hold? Use a measuring container with volume marks. Liters and milliliters measure liquid volume or capacity, not the mass of the water or the time it takes to fill."
+      },
+      {
+        "start": 40.2547,
+        "duration": 10.3893,
+        "transcript": "If the question asks how many minutes a game takes, choose a clock. A scale cannot tell how long the game lasts. Match the type of quantity to the measuring tool."
+      },
+      {
+        "start": 50.864,
+        "duration": 10.4533,
+        "transcript": "If the question asks how much a backpack weighs, choose a scale. Kilograms tell its mass. A clock and a measuring jug answer different kinds of questions."
+      },
+      {
+        "start": 61.5373,
+        "duration": 13.2053,
+        "transcript": "If the question asks how much water fits inside a bottle, choose the measuring jug and liters or milliliters. Remember to name the correct unit with the number. A measurement is incomplete without a unit."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "4e916e221bfafcc1f18eef962ef54243bba1860ba85ec63192adfc7555f6659c"
+  },
+  "u5-d2": {
+    "duration": 81.0247,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 14.912,
+        "transcript": "Imagine a class begins at nine fifteen. The short hour hand shows the hour, and the long minute hand points to the three. Each number on the clock represents five minutes for the long hand. Three times five is fifteen."
+      },
+      {
+        "start": 15.132,
+        "duration": 11.348,
+        "transcript": "Move the long hand one big mark clockwise, from three to four. Five minutes have passed, and the clock reads nine twenty. The short hand also moves a little toward ten."
+      },
+      {
+        "start": 26.7,
+        "duration": 13.2267,
+        "transcript": "Keep moving in five-minute steps. Four big steps from our starting time are twenty minutes. The clock now reads nine thirty-five. We can count elapsed time instead of just reading the final time."
+      },
+      {
+        "start": 40.1467,
+        "duration": 12.2073,
+        "transcript": "Move four more big marks. Another twenty minutes have passed. We reach nine fifty-five. From nine fifteen to nine fifty-five, we moved eight five-minute steps, which is forty minutes."
+      },
+      {
+        "start": 52.574,
+        "duration": 14.592,
+        "transcript": "Move five more minutes. The minute hand reaches twelve, and the hour hand reaches ten. The time is ten o’clock. Crossing an hour does not reset the elapsed time; forty-five minutes have passed since nine fifteen."
+      },
+      {
+        "start": 67.386,
+        "duration": 13.4187,
+        "transcript": "Return to nine fifty-five. The elapsed time is the amount of time from the beginning to the end. Count the minutes between those times. Eight five-minute steps equal forty minutes, not fifty-five minutes."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "b67df8acb92305d50792dce6bde5a3fb6623309242b502e25b4ed59df0eac6bb"
+  },
+  "u5-d3": {
+    "duration": 75.8107,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.672,
+        "transcript": "Look at this measuring tank. The marks tell how many liters of water are inside. The highest mark is eight liters, its capacity. Capacity means how much the container can hold when full."
+      },
+      {
+        "start": 12.892,
+        "duration": 11.2427,
+        "transcript": "Pour until the water surface reaches the one-liter mark. Read the height of the water at the mark. One liter describes the amount of liquid, not the height measured in inches."
+      },
+      {
+        "start": 24.3547,
+        "duration": 10.9013,
+        "transcript": "Pour one more liter. The water surface rises to the two-liter mark. Two liters are inside, and there is room for six more because the full capacity is eight liters."
+      },
+      {
+        "start": 35.476,
+        "duration": 11.6427,
+        "transcript": "Add four more liters to our two liters. Watch the water level rise through three, four, five, six. Two plus four equals six liters. The tank is not full yet."
+      },
+      {
+        "start": 47.3387,
+        "duration": 13.888,
+        "transcript": "The capacity is eight liters, but the water reaches six liters. Subtract six from eight. There is room for two more liters. We can check by adding six liters of water and two liters of empty capacity."
+      },
+      {
+        "start": 61.4467,
+        "duration": 14.144,
+        "transcript": "If we add those remaining two liters, the water reaches eight liters, the full mark. The container now holds its full capacity. Measuring liquid volume means reading the water level against the correct unit marks."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "35b1c6fd73ad3b20908bca780612d0b68f8f55de8de2616d4c57746052572b27"
+  },
+  "u5-d4": {
+    "duration": 68.7547,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 11.3067,
+        "transcript": "A balance scale has two pans. Put an object on one pan. The heavier side tips down. We can compare it with weights of known mass to discover how heavy the object is."
+      },
+      {
+        "start": 11.5267,
+        "duration": 11.0933,
+        "transcript": "Place one one-kilogram weight on the empty pan. The object side is still lower, so it is heavier than one kilogram. We need to add more known mass to the other side."
+      },
+      {
+        "start": 22.84,
+        "duration": 10.6453,
+        "transcript": "Add two more one-kilogram weights. The known side now has three kilograms. The pans are closer to level, but the object is still heavier than three kilograms."
+      },
+      {
+        "start": 33.7053,
+        "duration": 11.0293,
+        "transcript": "Add two more one-kilogram weights. The known side has five kilograms. Watch the beam become level. When both sides have the same mass, the balance stays level."
+      },
+      {
+        "start": 44.9547,
+        "duration": 9.728,
+        "transcript": "Add one extra kilogram. The weight side now tips lower because six kilograms is greater than five. This tells us that we passed the balance point."
+      },
+      {
+        "start": 54.9027,
+        "duration": 13.632,
+        "transcript": "Remove the extra kilogram. Both pans are level again, so the object has a mass of five kilograms. A balance compares the object with a known mass. Always report the number and the correct unit."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "6b93ae4030fd81b14e3bf350523442f547ff89beb07c99a0e05790116435e47b"
+  },
+  "u6-d1": {
+    "duration": 79.5113,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.864,
+        "transcript": "Imagine a little rectangular garden. We can cover its soil with equal squares to find the area. A garden three units long and two units wide contains six square units of inside space."
+      },
+      {
+        "start": 13.084,
+        "duration": 12.4373,
+        "transcript": "Make the garden four units long and three units wide. Count four squares in each row and three rows. Four times three equals twelve square units. The inside space became larger."
+      },
+      {
+        "start": 25.7413,
+        "duration": 12.2453,
+        "transcript": "Now imagine installing a fence around the garden. The fence follows the outside edge, not the squares inside. Perimeter measures the distance all the way around a flat shape."
+      },
+      {
+        "start": 38.2067,
+        "duration": 12.7193,
+        "transcript": "Trace the top, right, bottom, and left sides. Their lengths are four, three, four, and three units. Add all four lengths. Four plus three plus four plus three equals fourteen units."
+      },
+      {
+        "start": 51.146,
+        "duration": 14.1867,
+        "transcript": "The same garden has area twelve square units and perimeter fourteen units. Area counts the squares inside. Perimeter counts the lengths around the outside. They answer different questions and use different kinds of units."
+      },
+      {
+        "start": 65.5527,
+        "duration": 13.7387,
+        "transcript": "If we want to buy enough tiles or grass to cover the inside, use area. If we want enough fencing to go around the garden, use perimeter. A rectangle makes both measurements easy using its side lengths."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "3a80eda872221323d94ca8bf8e25f82924c608153ef7cf9af4b485bce3082e8f"
+  },
+  "u6-d2": {
+    "duration": 82.4507,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 14.016,
+        "transcript": "Shapes can be sorted by their attributes. Look at the triangle. Follow its three straight sides and count its three corners, or vertices. Every triangle has three straight sides, even if the triangles look different."
+      },
+      {
+        "start": 14.236,
+        "duration": 11.52,
+        "transcript": "A shape with four straight sides is a quadrilateral. This rectangle has four sides and four corners. Its four corners are right angles, like the corner of a sheet of paper."
+      },
+      {
+        "start": 25.976,
+        "duration": 13.2267,
+        "transcript": "The opposite sides of this rectangle are equal in length. Its long sides are not the same length as its short sides. A rectangle needs four right angles, but its four sides do not all have to be equal."
+      },
+      {
+        "start": 39.4227,
+        "duration": 12.48,
+        "transcript": "Now look at a square. All four sides have the same length, and all four corners are right angles. A square is a special rectangle because it meets the rectangle rule and has equal sides."
+      },
+      {
+        "start": 52.1227,
+        "duration": 13.696,
+        "transcript": "This pentagon has five straight sides and five corners. It is not a quadrilateral because quadrilaterals have exactly four sides. Counting sides helps identify the shape even if it is turned."
+      },
+      {
+        "start": 66.0387,
+        "duration": 16.192,
+        "transcript": "A square belongs to more than one group. It is a quadrilateral because it has four sides. It is a rectangle because it has four right angles. It is a square because it also has four equal sides. Classifying shapes means checking their attributes."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "7a1d9acbaf2b555507c10ad7504fb6a2f6fb710b18bf1a6b2bd8b71a6e32d430"
+  },
+  "u6-d3": {
+    "duration": 84.53,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 12.8,
+        "transcript": "We have twelve identical square tiles. Arrange them in a rectangle four units long and three units wide. Four times three is twelve square units. We used every tile exactly once."
+      },
+      {
+        "start": 13.02,
+        "duration": 12.8213,
+        "transcript": "Trace the outside sides of the four-by-three rectangle. Add four, three, four, and three. The perimeter is fourteen units. Notice we did not count the edges between the inside tiles."
+      },
+      {
+        "start": 26.0613,
+        "duration": 13.4613,
+        "transcript": "Move the twelve tiles into a longer, narrower rectangle. Make it six units long and two units wide. Six times two is twelve, so the area did not change. No tile was added or removed."
+      },
+      {
+        "start": 39.7427,
+        "duration": 12.7147,
+        "transcript": "Trace the outside of this new rectangle. Six plus two plus six plus two equals sixteen units. The fence is longer than before, even though the inside has the same twelve square units."
+      },
+      {
+        "start": 52.6773,
+        "duration": 15.104,
+        "transcript": "Arrange all twelve tiles in one long row. Its area is still twelve square units. The perimeter is twelve plus one plus twelve plus one, or twenty-six units. A very narrow arrangement can have a much longer edge."
+      },
+      {
+        "start": 68.0013,
+        "duration": 16.3087,
+        "transcript": "The four-by-three, six-by-two, and twelve-by-one rectangles all use twelve tiles. Their perimeters are fourteen, sixteen, and twenty-six units. Area stays fixed when we use the same tiles, but perimeter depends on the way they are arranged."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "e847bef5948926d20a344c69aa279693753bda4d86e32acc715a28c533bdd5b0"
+  },
+  "u6-d4": {
+    "duration": 79.592,
+    "cues": [
+      {
+        "start": 0,
+        "duration": 13.3333,
+        "transcript": "Here is a rectangle made of eight identical square tiles. We want to divide it into equal areas. Each tile covers one square unit, so we can compare parts by counting how many tiles they contain."
+      },
+      {
+        "start": 13.5533,
+        "duration": 11.9893,
+        "transcript": "Shade two tiles. Two of the eight are shaded, and six are not shaded. These two regions do not have equal areas. The shaded region is smaller than the unshaded region."
+      },
+      {
+        "start": 25.7627,
+        "duration": 11.8187,
+        "transcript": "Shade two more tiles. Now there are four shaded and four unshaded. The two regions cover exactly the same amount of space. Four of eight square units is one half of the whole."
+      },
+      {
+        "start": 37.8013,
+        "duration": 14.0373,
+        "transcript": "We can also split the same rectangle from top to bottom rather than across the middle. There are still four tiles on one side and four on the other. The two parts look different from our first split, but their areas are equal."
+      },
+      {
+        "start": 52.0587,
+        "duration": 12.288,
+        "transcript": "Four out of eight tiles are shaded. That is four eighths. Because exactly half the total area is shaded, we can also call it one half. Both fractions describe the same area."
+      },
+      {
+        "start": 64.5667,
+        "duration": 14.8053,
+        "transcript": "Two parts do not have to be arranged in exactly the same shape to cover the same amount of space. Count the equal square units in each part. Four square units on one side and four on the other means the two areas are equal."
+      }
+    ],
+    "voice": "Kokoro af_bella",
+    "speed": 0.91,
+    "sha256": "ba9b72e00bd30f36cbe622445cbf87ea6d2f202d31e03d3cfd2be1984263d2ca"
+  }
+}

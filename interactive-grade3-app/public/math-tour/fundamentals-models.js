@@ -15,21 +15,21 @@ const result=(art,label,summary)=>({art:svg(art),label,summary});
 const fruit=(x,y,c=coral)=>circle(x,y,12,c)+`<path d="M${x} ${y-10}q8 -14 14 -9q-5 9 -14 9" fill="#4f9a4e"/>`;
 const flower=(x,y,c=plum)=>list(5,j=>circle(x+Math.cos(j*Math.PI*2/5)*9,y+Math.sin(j*Math.PI*2/5)*9,6.5,c))+circle(x,y,5.3,gold);
 function place(s,focus){
- const names=['Hundreds','Tens','Ones'],colors=[blue,green,gold],keys=['hundreds','tens','ones'];let art='';
+ const names=['Hundreds','Tens','Ones'],colors=[blue,green,gold],keys=['hundreds','tens','ones'],cell=5.8;let art='';
  for(let i=0;i<3;i++){const x=124+i*236,c=colors[i],v=s[i]??0;art+=focusbox(x-110,10,220,294,focus===keys[i])+text(x,42,names[i],25,c);
-  if(i===0)art+=list(v,j=>{const a=x-82+j%3*56,b=61+Math.floor(j/3)*56;return box(a,b,50,50,c,3,'#fff',1)+list(9,k=>{let q=(k+1)*5;return line(a,b+q,a+50,b+q,'#d4efff',.8)+line(a+q,b,a+q,b+50,'#d4efff',.8)})});
-  if(i===1)art+=list(v,j=>{const a=x-84+(j%5)*34,b=60+Math.floor(j/5)*92;return box(a+4,b,25,90,c,3,'#fff',1)+list(9,k=>line(a+4,b+9*(k+1),a+29,b+9*(k+1),'#c1f5e5',1))});
-  if(i===2)art+=list(v,j=>box(x-57+(j%3)*39,87+Math.floor(j/3)*39,32,32,c,4,'#fff',1));
+  if(i===0)art+=list(v,j=>{const a=x-91+j%3*64,b=61+Math.floor(j/3)*64;return box(a,b,cell*10,cell*10,c,2,'#fff',1)+list(9,k=>{let q=(k+1)*cell;return line(a,b+q,a+cell*10,b+q,'#d4efff',.8)+line(a+q,b,a+q,b+cell*10,'#d4efff',.8)})});
+  if(i===1)art+=list(v,j=>{const a=x-85+j*19,b=103;return box(a,b,cell,cell*10,c,1,'#fff',.5)+list(9,k=>line(a,b+cell*(k+1),a+cell,b+cell*(k+1),'#c1f5e5',.65))});
+  if(i===2)art+=list(v,j=>box(x-83+j*19,127,cell,cell,c,1,'#fff',.5));
   art+=text(x,283,v+' × '+[100,10,1][i]+' = '+v*[100,10,1][i],23,c);
  }
- const total=s[0]*100+s[1]*10+s[2],terms=[s[0]*100,s[1]*10,s[2]].filter(Boolean);const eq=terms.length<=1?(terms[0]===1?'1 one = 1':terms[0]===300?'3 hundreds = 300':String(total)):terms.join(' + ')+' = '+total;return result(art,eq,'Each column has a different value.');
+ const total=s[0]*100+s[1]*10+s[2];return result(art,`${s[0]*100} + ${s[1]*10} + ${s[2]} = ${total}`,'Each column has a different value.');
 }
 function round(s,focus){const v=s[0],x=65+(v-240)*59;let a=box(65,130,295,36,'#d5ecfc',8)+box(360,130,295,36,'#c8efdf',8)+line(65,148,655,148);
  a+=list(11,i=>line(65+59*i,137,65+59*i,160,ink,i%5?2:5)+text(65+i*59,193,240+i,i%5?18:24));
  a+=line(360,89,360,126,coral,3,'5 5')+text(360,72,'Halfway',22,coral);
  a+=circle(x,148,13,coral,'white',3)+line(x,132,x,118,coral,4)+text(x,115,v,28,coral);
- if(focus==='distance'||focus==='answer'||focus==='explore'){a+=line(65,235,x,235,blue,5)+line(x,235,655,235,green,5)+text((65+x)/2,266,v-240+' steps',22,blue)+text((x+655)/2,299,250-v+' steps',22,green)}
- const label=focus==='start'?'Ten to ten':focus==='half'?'245 is halfway':`${v} rounds to ${Math.round(v/10)*10}`;
+ if(focus==='distance'||focus==='answer'||focus==='explore'){if(v>240)a+=line(65,235,x,235,blue,5)+text((65+x)/2,265,(v-240)+' steps',22,blue);if(v<250)a+=line(x,235,655,235,green,5)+text((x+655)/2,297,(250-v)+' steps',22,green)}
+ const label=focus==='start'||focus==='bounds'?'240 to 250: nearby tens':focus==='half'?'245 is halfway':`${v} rounds to ${Math.round(v/10)*10}`;
  return result(a,label,'The nearest ten is the shorter distance.');
 }
 function columns(s,focus,op){let a=op==='+'?[1,2,4]:[5,8,6],b=op==='+'?[2,1,3]:[2,4,3],ans=op==='+'?'337':'343';
@@ -38,6 +38,15 @@ function columns(s,focus,op){let a=op==='+'?[1,2,4]:[5,8,6],b=op==='+'?[2,1,3]:[
  const filled=s.every(v=>v!==null),guess=s.map(v=>v??'□').join(''),opName=a.join('')+' '+op+' '+b.join('');
  return result(p,focus==='explore'?`${opName}  ·  Your answer: ${guess}`:filled?`${opName} = ${ans}`:`${opName} = ${guess}`,op==='+'?'Combine matching places from right to left.':'Take away matching places from right to left.');
 }
+function regroup(s,kind,progress=1){const phase=s[0],add=kind==='carry-add',a=add?[1,6,8]:[3,5,2],b=add?[1,5,7]:[1,7,8],answer=add?[3,2,5]:[1,7,4],xs=[108,215,322],cols=[blue,green,gold],keys=['Hundreds','Tens','Ones'];let art=text(40,153,add?'+':'−',42)+text(42,29,add?'168 + 157':'352 − 178',24,ink,'start');let focus=2-phase;
+ for(let i=0;i<3;i++){const x=xs[i],col=cols[i];art+=focusbox(x-48,47,96,252,i===focus)+text(x,77,keys[i],14,col);if(add&&phase>=1&&i===1||add&&phase===2&&i===0)art+=text(x,99,'+1',17,green);let top=a[i];if(!add){if(i===2)top=12;if(i===1)top=phase===0?4:14;if(i===0&&phase>=1)top=2;}art+=text(x,148,top,40,col)+text(x,199,b[i],37,ink)+line(x-34,214,x+34,214,col,3)+text(x,267,i>=focus?answer[i]:'?',40,i>=focus?col:muted);}
+ let title,first,third;if(add){if(phase===0){title='Exchange 10 ones';first='8 + 7 = 15 ones';third='1 ten + 5 ones';}else if(phase===1){title='Exchange 10 tens';first='6 + 5 + 1 = 12 tens';third='1 hundred + 2 tens';}else{title='Add the hundreds';first='1 + 1 + 1 = 3 hundreds';third='325';}}else{if(phase===0){title='Trade a ten';first='2 ones + 10 traded ones';third='12 − 8 = 4 ones';}else if(phase===1){title='Trade a hundred';first='4 tens + 10 traded tens';third='14 − 7 = 7 tens';}else{title='Subtract the hundreds';first='2 − 1 = 1 hundred';third='174';}}
+ art+=box(393,47,314,252,'#eef6fe',12,'#9bbacf',2)+text(550,80,title,25,blue)+text(550,113,first,20);
+ const mix=(a,b,t)=>a+(b-a)*t,p=clamp((progress-.13)/.55,0,1),v=p*p*(3-2*p),g=add?v:1-v;
+ if(phase===0){const cell=10,n=add?5:2;for(let i=0;i<10;i++){const x=mix(420+(i%5)*29,500,g),y=mix(151+Math.floor(i/5)*29,130+i*cell,g);art+=box(x,y,cell,cell,g>.55?green:gold,1,'#fff',.7);}for(let i=0;i<n;i++)art+=box(552+i*23,180,cell,cell,gold,1,'#fff',.7);if(g>.95)art+=box(500,130,cell,cell*10,'none',1,green,2);art+=text(550,256,third,24,coral);}
+ else if(phase===1){const cell=8,n=add?2:4;for(let i=0;i<10;i++){const x=mix(415+i*17,471+i*cell,g),y=136;art+=box(x,y,cell,cell*10,g>.55?blue:green,1,'#fff',.6)+list(9,j=>line(x,y+cell*(j+1),x+cell,y+cell*(j+1),'#d4efff',.5));}for(let i=0;i<n;i++){const x=603+i*18;art+=box(x,136,cell,cell*10,green,1,'#fff',.5)+list(9,j=>line(x,136+cell*(j+1),x+cell,136+cell*(j+1),'#d4efff',.5));}if(g>.95)art+=box(471,136,cell*10,cell*10,'none',1,blue,2);art+=text(550,256,third,24,coral);}
+ else {const h=add?3:1,t=add?2:7,o=add?5:4,cell=6;art+=list(h,j=>box(411+j*65,137,cell*10,cell*10,blue,2,'#fff',1)+list(9,i=>line(411+j*65+i*cell,137,411+j*65+i*cell,137+cell*10,'#c4e5ff',.5)+line(411+j*65,137+i*cell,411+j*65+cell*10,137+i*cell,'#c4e5ff',.5)));art+=text(550,215,`${h} hundreds + ${t} tens + ${o} ones`,19,green)+text(550,256,third,30,coral);}
+ return result(art,phase===2?(add?'168 + 157 = 325':'352 − 178 = 174'):third,add?'Regrouping changes the place, not the total.':'A trade keeps the original quantity unchanged.');}
 function baskets(groups,each,focus){let width=654/groups,a='';for(let j=0;j<groups;j++){const left=33+j*width,c=[blue,green,plum,gold,pink][j%5];a+=box(left+5,60,width-10,191,'#ffffffaa',20,c,3)+text(left+width/2,43,'Basket '+(j+1),20,c);
  a+=list(each,i=>fruit(left+width/2+((i%2)-.5)*Math.min(38,width*.30),99+Math.floor(i/2)*38,coral));
  a+=text(left+width/2,280,each,28,c);}
@@ -48,7 +57,7 @@ function array(rows,cols,focus,type='flower'){const step=Math.min(50,610/cols,23
  for(let i=0;i<cols;i++)a+=type==='coin'?circle(x+i*step,y+j*step,Math.min(16,step*.29),gold,'#b87b12',2):flower(x+i*step,y+j*step,plum);
  a+=text(x-step/2-20,y+j*step+7,j+1,17,muted);}
  a+=text(360,296,rows+' equal rows',23,muted);
- let equation=focus==='divide'?`${rows*cols} ÷ ${rows} = ${cols}`:(focus==='answer'||focus==='explore')&&type==='coin'?`${rows} × ${cols} = ${rows*cols} · ${rows*cols} ÷ ${rows} = ${cols}`:`${rows} × ${cols} = ${rows*cols}`;
+ let equation=focus==='family'?`${rows} × ${cols} = ${rows*cols} · ${cols} × ${rows} = ${rows*cols} · ${rows*cols} ÷ ${rows} = ${cols} · ${rows*cols} ÷ ${cols} = ${rows}`:focus==='divide'?`${rows*cols} ÷ ${rows} = ${cols}`:(focus==='answer'||focus==='explore')&&type==='coin'?`${rows} × ${cols} = ${rows*cols} · ${rows*cols} ÷ ${rows} = ${cols}`:`${rows} × ${cols} = ${rows*cols}`;
  return result(a,equation,'Count the equal rows, not every object.');
 }
 function share(total,per,symbol='cracker',title='friends'){const used=3*per,left=Math.max(0,total-used);let a=text(360,29,left+' waiting to be shared',23,muted);
@@ -59,9 +68,10 @@ function share(total,per,symbol='cracker',title='friends'){const used=3*per,left
 }
 function divide(s,focus){let n=s[0];return result(share(18,n),n===6?'18 ÷ 3 = 6':`${3*n} shared · ${18-3*n} still waiting`,'Share the same amount with everyone.')}
 function grid(rows,cols,focus){const st=Math.min(54,225/rows,510/cols),x=360-cols*st/2,y=135-rows*st/2;let a=box(x-6,y-6,cols*st+12,rows*st+12,'#cfdfef44',7,'#a8c1d7');
- for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)a+=box(x+i*st,y+j*st,st-3,st-3,[blue,green,plum,gold,pink][j%5],3,'#fff',1.4);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)a+=box(x+i*st,y+j*st,st,st,[blue,green,plum,gold,pink][j%5],3,'#fff',1.4);
  a+=text(360,280,`${rows} rows · ${cols} tiles across`,25);
- if(focus==='tile')a+=box(x,y,st-3,st-3,'none',4,'#f6bf46',5);
+ if(focus==='split-area'){const y2=y+2*st;a+=line(x-15,y2,x+cols*st+15,y2,coral,4,'7 5')+text(x+cols*st+31,y+st+6,'10',21,coral,'start')+text(x+cols*st+31,y+3*st+6,'10',21,coral,'start')}
+ if(focus==='tile')a+=box(x,y,st,st,'none',4,'#f6bf46',5);
  return result(a,`${rows*cols} square units`,'Area counts the tiles covering the rectangle.')
 }
 function story(s,focus){const [total,per]=s;if(focus==='start'||focus==='total'){let a='';if(focus==='start'){for(let b=0;b<2;b++){const x=193+334*b,n=[8,7][b];a+=box(x-143,42,286,224,'#fffaf1',20,b?green:blue,2)+text(x,78,b?'Second bowl':'First bowl',24,b?green:blue)+list(n,i=>fruit(x-80+(i%4)*53,131+Math.floor(i/4)*53))+text(x,246,n+' oranges',29);}return result(a,'8 + 7 = ?','First find how many oranges there are.')}
@@ -84,7 +94,7 @@ function fractionLine(s,focus,ruler=false){let n=s[0],x=72+144*n;let a=ruler?box
  if(focus==='answer'&&n===2&&ruler)a+=text(360,278,'2/4 = 1/2',29,plum);
  return result(a,ruler?`${n}/4 inch`:`${n} equal jumps · ${n}/4`,ruler?'Start measuring at zero.':'A fraction is a distance from zero.');
 }
-function lineplot(s){let a=line(85,232,635,232,ink,3);for(let i=0;i<3;i++){let x=162+i*198;a+=line(x,220,x,245)+text(x,277,i+3+' inches',24)+list(s[i],j=>text(x,211-j*37,'×',36,[blue,green,plum][i]))}
+function lineplot(s,focus){let a=line(85,232,635,232,ink,3);for(let i=0;i<3;i++){let x=162+i*198;if(focus==='read-plot'&&i===1)a+=box(x-57,49,114,185,'#fff1c9',9,'#e9af3b',2);a+=line(x,220,x,245)+text(x,277,i+3+' inches',24)+list(s[i],j=>text(x,211-j*37,'×',36,[blue,green,plum][i]))}
  return result(a,s.reduce((a,b)=>a+b,0)+' ribbons recorded','Each × stands for one ribbon.');
 }
 function clockArt(minutes){const x=360,y=144,R=116;const pos=(a,r)=>[x+Math.sin(a*Math.PI/180)*r,y-Math.cos(a*Math.PI/180)*r];let a=circle(x,y,R,'#fffdf6',blue,4);
@@ -102,11 +112,12 @@ function scaleArt(n){let delta=clamp((n-5)*7,-32,32),lx=140,rx=580,y1=130-delta,
  a+=text(rx,y2+113,n+' kg',22,ink);return a;}
 function scale(s){return result(scaleArt(s[0]),`5 kg compared with ${s[0]} kg`,'When the pans balance, the masses are equal.')}
 function chooseTool(s){const option=s[0];return option===0?result(clockArt(630),'Minutes · time','Use a clock to measure time.'):option===1?result(tankArt(2),'Liters · liquid volume','Use a measuring jug or container.'):result(scaleArt(5),'Kilograms · mass','Use a scale to measure mass.')}
-function rectangle(s,focus){let [w,h]=s,st=Math.min(55,220/h,470/w),x=360-w*st/2,y=145-h*st/2;let a=list(h,j=>list(w,i=>box(x+i*st,y+j*st,st-2,st-2,j%2?'#86d9ba':'#a5e4ca',2,'#fff',1.4)));
- const edge=focus==='edge'||focus==='answer'||focus==='explore';a+=box(x,y,w*st,h*st,'none',1,edge?coral:'#337e68',edge?5:2);
+function rectangle(s,focus,progress=1){let [w,h]=s,st=Math.min(55,220/h,470/w),x=360-w*st/2,y=145-h*st/2;let a=list(h,j=>list(w,i=>box(x+i*st,y+j*st,st,st,j%2?'#86d9ba':'#a5e4ca',2,'#fff',1.4)));
+ const edge=focus==='edge'||focus==='walk-edge'||focus==='answer'||focus==='explore';a+=box(x,y,w*st,h*st,'none',1,edge?coral:'#337e68',edge?5:2);
  a+=text(360,y-10,w+' units',22,edge?coral:muted)+text(x-13,145+7,h+' units',22,edge?coral:muted,'end');
+ if(focus==='walk-edge'){const sides=[[x,y,x+w*st,y],[x+w*st,y,x+w*st,y+h*st],[x+w*st,y+h*st,x,y+h*st],[x,y+h*st,x,y]],total=2*(w+h)*st;let distance=progress*total;for(const [x1,y1,x2,y2] of sides){const len=Math.hypot(x2-x1,y2-y1),p=Math.max(0,Math.min(1,distance/len));if(p>0)a+=line(x1,y1,x1+(x2-x1)*p,y1+(y2-y1)*p,blue,7);distance-=len;}}
  if(edge){a+=text(360,y+h*st+29,w+' units',22,coral)+text(x+w*st+13,145+7,h+' units',22,coral,'start')}
- let label=focus==='area'?`Area: ${w*h} square units`:focus==='edge'?`Perimeter: ${w}+ ${h}+ ${w}+ ${h} = ${2*(w+h)} units`:`Area ${w*h} square units · Perimeter ${2*(w+h)} units`;
+ let label=focus==='area'?`Area: ${w*h} square units`:(focus==='edge'||focus==='walk-edge')?`Perimeter: ${w}+ ${h}+ ${w}+ ${h} = ${2*(w+h)} units`:`Area ${w*h} square units · Perimeter ${2*(w+h)} units`;
  return result(a,label,'Inside space is area; the outside edge is perimeter.');
 }
 const shapes=[['Triangle','0,100 70,0 140,100',3],['Rectangle','0,0 190,0 190,111 0,111',4],['Square','0,0 130,0 130,130 0,130',4],['Pentagon','70,0 140,52 112,126 28,126 0,52',5]];
@@ -116,12 +127,13 @@ function polygon(s){let [name,points,n]=shapes[s[0]],x=s[0]===1?265:s[0]===2?295
  a+='</g>';a+=text(360,262,n+' straight sides · '+n+' corners',27);
  return result(a,name,s[0]===2?'Four equal sides and four right angles.':s[0]===1?'Four right angles.':'Count the sides and corners.');
 }
-function halves(s){let n=s[0],a=list(8,i=>box(176+i%4*92,52+Math.floor(i/4)*92,88,88,i<n?plum:'#e0d7f4',5,'#8c64ca',2));return result(a,`${n} shaded · ${8-n} not shaded`,n===4?'Equal parts cover the same area.':'Make two parts with equal areas.')}
-export function renderModel(u,k,s,focus){
+function halves(s,focus){let n=s[0],a=list(8,i=>box(176+i%4*92,52+Math.floor(i/4)*92,88,88,(focus==='vertical-halves'?i%4<2:i<n)?plum:'#e0d7f4',5,'#8c64ca',2));return result(a,`${n} shaded · ${8-n} not shaded`,n===4?'Equal parts cover the same area.':'Make two parts with equal areas.')}
+export function renderModel(u,k,s,focus,progress=1){
+ if(focus==='carry-add'||focus==='borrow-sub')return regroup(s,focus,progress);
  if(u===0)return [()=>place(s,focus),()=>round(s,focus),()=>columns(s,focus,'+'),()=>columns(s,focus,'−')][k]();
  if(u===1)return [()=>baskets(...s,focus),()=>array(...s,focus,'flower'),()=>divide(s,focus),()=>array(...s,focus,'coin')][k]();
  if(u===2)return [()=>grid(...s,focus),()=>grid(...s,focus),()=>story(s,focus),()=>graph(s,focus)][k]();
- if(u===3)return [()=>fraction(s,focus),()=>fractionLine(s,focus),()=>fractionLine(s,focus,true),()=>lineplot(s)][k]();
+ if(u===3)return [()=>fraction(s,focus),()=>fractionLine(s,focus),()=>fractionLine(s,focus,true),()=>lineplot(s,focus)][k]();
  if(u===4)return [()=>chooseTool(s),()=>clock(s),()=>tank(s),()=>scale(s)][k]();
- return [()=>rectangle(s,focus),()=>polygon(s),()=>rectangle(s,focus),()=>halves(s)][k]();
+ return [()=>rectangle(s,focus,progress),()=>polygon(s),()=>rectangle(s,focus,progress),()=>halves(s,focus)][k]();
 }

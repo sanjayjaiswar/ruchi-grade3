@@ -99,3 +99,41 @@ h2{font-size:clamp(25px,2.2vw,31px);margin-top:3px}
   #controls{padding:6px;gap:5px}.control-row button{min-height:32px}
   .mission-actions button{min-height:35px}.feedback{padding:7px 9px}
 }
+
+/* Video-style teaching: a single proportional visual canvas, no permanent
+   side text panel, compact chapter selectors and transport outside the picture. */
+:root{--blue:#2563eb;--page:#f2f5f9;--edge:#c4d4e7}.primary{background:#2563eb;border-color:#2563eb} button:not(.primary):not([aria-current=true]){color:#155eef}:root[data-tour-theme=dark] button:not(.primary):not([aria-current=true]){color:#b2ceff}
+.story[data-mode=teach] .stage-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+.story[data-mode=teach] .visual{border:2px solid #9db3cf;background:var(--card);border-radius:12px;min-height:0}
+.story[data-mode=teach] .visual-label{padding:4px 10px;font-size:13px;min-height:0}
+.story[data-mode=teach] .visual-label:has(#model-label[hidden]){display:none}
+.story[data-mode=teach] #model{flex:1;min-height:0;width:100%;height:clamp(280px,50vh,510px);padding:5px 10px}
+.story[data-mode=teach] .math-result{padding:5px 9px;min-height:36px;font-size:clamp(19px,1.7vw,26px);line-height:1.15}
+.story[data-mode=teach] .guide{padding:4px 8px;border:0;border-radius:0;background:var(--card);min-height:0}
+.story[data-mode=teach] #teach-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'beats content practice' 'play player player';gap:5px 10px;align-items:center}
+.story[data-mode=teach] .guide-tag{display:none}
+.story[data-mode=teach] #beats{grid-area:beats;gap:4px}.story[data-mode=teach] #beats button{min-width:28px;min-height:29px;padding:3px 5px;font-size:12px}
+.story[data-mode=teach] .guide-content{grid-area:content;min-height:0;display:flex;flex-direction:row;align-items:baseline;gap:9px;padding:0;flex-wrap:wrap}
+.story[data-mode=teach] .guide-content h3{font-size:clamp(17px,1.4vw,22px);line-height:1.15}
+.story[data-mode=teach] .guide-content p{font-size:clamp(14px,1.15vw,17px);line-height:1.25}
+.story[data-mode=teach] #try-now{grid-area:practice;min-height:30px;padding:3px 9px;font-size:13px}
+.story[data-mode=teach] #play{grid-area:play;min-height:34px;font-size:15px;padding:4px 10px;white-space:nowrap}
+.story[data-mode=teach] .player{grid-area:player;display:flex;min-width:0;gap:10px}.story[data-mode=teach] .transport{flex:1;min-width:0}.story[data-mode=teach] .tools{flex:none;gap:4px}.story[data-mode=teach] .tools button,.story[data-mode=teach] .tools select{min-height:30px;padding:3px 6px;font-size:12px;white-space:nowrap}
+.story[data-mode=teach] #audio-status{grid-column:1/-1}
+@media(min-width:1101px) and (min-height:720px){
+ body{height:100dvh;min-height:0;display:flex;flex-direction:column}body:has(.sources[open]){height:auto;min-height:100dvh}
+ .top{flex:none;padding:4px 15px} main{width:100%;max-width:none;padding:7px 13px 5px;display:flex;flex-direction:column;flex:1;min-height:0}
+ .intro{flex:none;margin-bottom:5px}.intro>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{font-size:28px}.intro p{font-size:14px;margin:0}.progress{min-width:112px;padding:3px 7px}.progress b{font-size:17px}.progress small{font-size:11px}
+ #units{flex:none;margin-bottom:5px}#units button{min-height:50px;padding:4px 7px}#units strong{font-size:13px}.unit-icon{height:32px;min-width:30px}#units small{font-size:11px}
+ #scenes{flex:none;margin-bottom:6px}#scenes button{min-height:32px;padding:3px 7px;font-size:14px}.num{width:20px;height:20px}
+ .story{flex:1;min-height:0;display:flex;flex-direction:column}.story-header{flex:none;padding:5px 10px}h2{font-size:24px;margin-top:1px}#unit-label{font-size:11px}.switch button{min-height:30px;padding:4px 8px;font-size:13px}
+ .stage-layout{flex:1;min-height:0;padding:6px 8px;gap:8px}.visual{min-height:0}.story[data-mode=teach] #model{height:auto;min-height:0;flex:1}.story[data-mode=explore] #model{height:auto;min-height:0;flex:1}
+ .story-footer{flex:none;padding:4px 9px}.story-footer button,.story-footer a{min-height:30px;padding:4px 8px;font-size:13px}.sources{flex:none;margin:3px 0 0;padding:1px 4px;font-size:11px}
+ .story[data-mode=explore] .guide{padding:8px 10px}.story[data-mode=explore] #explore-panel{gap:5px}.story[data-mode=explore] .control-row button{min-height:30px}.story[data-mode=explore] .guide p{font-size:15px}.story[data-mode=explore] .feedback{padding:6px 8px}
+}
+@media(max-width:1100px){.story[data-mode=teach] #teach-panel{grid-template-columns:auto 1fr;grid-template-areas:'beats practice' 'content content' 'play player'}.story[data-mode=teach] .player{display:grid}.story[data-mode=teach] .tools{flex-wrap:wrap}.story[data-mode=teach] .guide-content{flex-direction:column;align-items:flex-start;gap:3px}.story[data-mode=teach] .tools button,.story[data-mode=teach] .tools select{font-size:13px}}
+@media(max-width:600px){.story[data-mode=teach] #teach-panel{grid-template-columns:1fr;grid-template-areas:'beats' 'content' 'play' 'player' 'practice';gap:7px}.story[data-mode=teach] #model{height:260px}.story[data-mode=teach] .tools{justify-content:flex-start}.story[data-mode=teach] #beats{overflow:auto}.story[data-mode=teach] #beats button{flex:1}}
+body.immersive .top,body.immersive .intro,body.immersive #units,body.immersive #scenes,body.immersive .sources{display:none}body.immersive main{height:100dvh;max-width:none}body.immersive .story{height:100%;min-height:0}body.immersive .stage-layout{flex:1;min-height:0}
+
+@media(min-width:1101px) and (min-height:720px){.intro{min-height:36px;max-height:43px}.intro>div:first-child{flex-wrap:nowrap}.progress{grid-template-columns:auto 65px;align-items:center;column-gap:6px;row-gap:0;padding:4px 7px}.progress small{grid-column:1/-1;font-size:10px}.progress progress{height:6px}.progress b{font-size:16px}#units button{min-height:44px}#units strong{font-size:13px}#units small{font-size:10px}.story[data-mode=teach] #beats button{min-width:27px;height:29px;line-height:1.1}.story[data-mode=teach] #beats button.past{font-size:12px}.story[data-mode=teach] #beats button.past::first-letter{font-size:12px}}
+:root:fullscreen .top,:root:fullscreen .intro,:root:fullscreen #units,:root:fullscreen #scenes,:root:fullscreen .sources{display:none}:root:fullscreen main{height:100dvh;max-width:none}:root:fullscreen .story{height:100%;min-height:0}:root:fullscreen .stage-layout{flex:1;min-height:0}
