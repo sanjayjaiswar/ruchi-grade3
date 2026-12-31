@@ -1,20 +1,49 @@
-<!doctype html><html lang="en" data-tour-theme="light"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math Fundamentals | Grade 3 Math Adventure</title>
-<script src="portal-appearance-v3.js"></script><link rel="stylesheet" href="fundamentals.css">
-</head><body>
-<header><a class="brand" href="/ruchika/grade3/iready-interactive"><span id="pip"></span>Math Adventure</a><div class="head-actions"><a href="/math-tour/">Animated Tour</a><a href="/ruchika/grade3/iready-interactive">All math lessons</a><button id="theme" aria-label="Switch appearance">☾</button></div></header>
-<main><div class="intro"><div><p class="eyebrow">PIP'S MATH EXPLORER · 6 UNITS</p><h1>Math Fundamentals</h1><p>Watch the magic happen. Move the pieces. Solve a tiny mission. Then explore the full lessons!</p></div><div class="progress"><b id="stars">★ 0 / 24</b><progress id="progress" value="0" max="24"></progress><small>Explorer stars</small></div></div>
-<nav id="units" aria-label="Choose a unit"></nav>
-<div class="lesson-line"><div><span id="unit-label"></span><h2 id="title"></h2></div><nav id="scenes" aria-label="Four discoveries in this unit"></nav></div>
-<div class="playground">
-<section class="card watch"><div class="card-head"><span>1 · Watch &amp; understand</span><button id="cc" type="button" aria-pressed="true">CC</button></div>
-<div id="board" role="img" aria-label="Animated math concept"></div><p class="equation" id="equation"></p><p id="caption" class="caption" aria-live="off"></p>
-<div class="transport"><button id="play">▶ Play</button><button id="replay" aria-label="Replay narration">↻</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek narration"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><p id="audio-status" role="status" hidden></p>
-<div class="source" id="source"></div>
-</section>
-<section class="card mission"><div class="card-head"><span>2 · Build &amp; explore</span><span class="chip" id="status-chip">Try it</span></div><div class="mission-body"><h3 id="mission-title"></h3><p id="mission-goal"></p><div id="lab-art" role="img" aria-label="Interactive math model"></div><p id="lab-equation" class="equation" aria-live="polite"></p><div id="controls"></div><div class="mission-actions"><button id="check" class="primary">Check mission</button><button id="reset">Reset</button><button id="hint">Hint</button></div><p id="feedback" role="status" class="feedback">Try the controls. Watch the math change!</p></div></section>
-</div>
-<div class="bottom"><button id="prev">← Previous discovery</button><span id="position"></span><a id="full-lesson" href="/math-tour/">Explore the full lesson</a><button class="primary" id="next">Next discovery →</button></div>
-<p class="footnote">Fundamentals is an original supplemental learning lab. Narrated previews use the existing Math Adventure recordings; original missions are not official i-Ready book questions. Source links connect each discovery to the verified Worktext and teacher-guided lesson.</p>
-</main><script type="module" src="fundamentals.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-tour-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Math Fundamentals | Grade 3 Math Adventure</title>
+  <script src="portal-appearance-v3.js"></script><link rel="stylesheet" href="fundamentals.css?v=3">
+</head>
+<body>
+  <header class="top"><a class="brand" href="/ruchika/grade3/iready-interactive"><span id="pip"></span>Math Adventure</a><div class="actions"><a href="/math-tour/">Animated Tour</a><a href="/ruchika/grade3/iready-interactive">All lessons</a><button id="theme" aria-label="Switch appearance">☾</button></div></header>
+  <main>
+    <div class="intro"><div><h1>Math Fundamentals</h1><p>Look, listen, and discover. Then try it yourself!</p></div><div class="progress"><b id="stars">★ 0 / 24</b><progress id="progress" value="0" max="24"></progress><small>Discovery stars</small></div></div>
+    <nav id="units" aria-label="Choose a unit"></nav>
+    <nav id="scenes" aria-label="Discoveries in this unit"></nav>
+    <section class="story" aria-label="Learning playground">
+      <div class="story-header"><div><div id="unit-label"></div><h2 id="title"></h2></div><div class="switch" aria-label="Learn or explore"><button id="teach-mode" aria-pressed="true">▶ Watch &amp; learn</button><button id="explore-mode" aria-pressed="false">✦ Your turn</button></div></div>
+      <div class="stage-layout">
+        <section class="visual" aria-label="Math model">
+          <div class="visual-label"><span id="model-label">Let's look together</span><span id="status-chip" hidden>★</span></div>
+          <div id="model" role="img" aria-label="Math model"></div>
+          <div class="math-result" id="result" aria-live="off"></div>
+        </section>
+        <section class="guide" aria-label="Your math guide">
+          <div id="teach-panel">
+            <div class="guide-tag">Pip explains</div>
+            <div id="beats" aria-label="Choose teaching step"></div>
+            <div class="guide-content"><h3 id="beat-title"></h3><p id="caption"></p></div>
+            <button id="play" class="primary play">▶ Listen &amp; watch</button>
+            <div class="player"><div class="transport"><button id="replay" aria-label="Replay this discovery" title="Replay">↻</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek narration"><output id="clock">0:00</output></div><div class="tools"><button id="beat-prev">‹ Back</button><button id="beat-next">Next step ›</button><button id="cc" aria-pressed="true" title="Captions" aria-label="Toggle captions">CC</button><select id="speed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div>
+            <p id="audio-status" role="status" hidden></p>
+            <button id="try-now" class="secondary">Try the same model yourself →</button>
+          </div>
+          <div id="explore-panel" hidden>
+            <div class="guide-tag">Your little mission</div>
+            <h3 id="mission-title"></h3><p id="mission-goal"></p>
+            <p class="help">Use the controls beside the picture. Watch the pieces change.</p>
+            <div id="controls" hidden></div>
+            <div class="mission-actions"><button id="check" class="primary">Check it!</button><button id="reset">Start again</button><button id="hint">Hint</button></div>
+            <p id="feedback" role="status" class="feedback">Take your time. Explore the picture.</p>
+            <button id="watch-again" class="secondary">Watch how it works</button>
+          </div>
+        </section>
+      </div>
+      <div class="story-footer"><button id="prev">← Previous discovery</button><span id="position"></span><a id="full-lesson" href="/math-tour/">Full i-Ready lesson</a><button class="primary" id="next">Next discovery →</button></div>
+    </section>
+    <details class="sources"><summary>Source and teaching notes</summary><div id="source"></div><p>This original supplemental activity is not an official i-Ready exercise. Follow the links to the related Worktext and Teacher Guide.</p></details>
+  </main>
+  <script type="module" src="fundamentals.js?v=2"></script>
+</body>
+</html>
