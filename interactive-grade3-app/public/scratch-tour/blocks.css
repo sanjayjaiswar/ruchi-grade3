@@ -88,3 +88,19 @@ body.block-page.immersive-watch{overflow:hidden}
 .immersive-watch #full{background:var(--soft);color:var(--blue);white-space:nowrap}
 .stage-area{scroll-margin-top:104px;scroll-margin-bottom:12px}
 @media(max-width:620px){.stage-area{scroll-margin-top:150px}}
+
+/* Full editor is the normal view: preserve the source's native proportions and all tabs.
+   An optional scrollable zoom starts at the left-side palette, without translating away
+   the Code/Costumes/Sounds tabs or permanently clipping other parts of the workspace. */
+.learn-grid{grid-template-columns:minmax(0,1.52fr) minmax(310px,1fr);align-items:start}
+.reference-pane{align-self:start}
+.editor-photo,.editor-photo.focus{width:100%;height:auto;max-height:none;aspect-ratio:1363/936;overflow:hidden;background:#e5eaf6}
+.editor-photo img,.editor-photo.focus img,.editor-photo.focus[data-category=my] img{width:100%;height:auto;max-width:100%;object-fit:contain;object-position:top left;transform:none;transition:none}
+.editor-photo.focus{overflow:auto;overscroll-behavior:contain}
+.editor-photo.focus img,.editor-photo.focus[data-category=my] img{width:max(200%,1100px);max-width:none;height:auto}
+.editor-photo.focus:after{content:none}
+#focusRef[aria-pressed=true]{background:var(--soft);color:var(--blue)}
+@media(max-width:940px){.learn-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Override legacy reference placement inside the nested learning grid on small screens. */
+.learn-grid>.reference-pane{grid-column:auto;grid-row:auto;order:0;width:auto}
