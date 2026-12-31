@@ -1,0 +1,65 @@
+{
+  "motion": {
+    "transcript": "Blue Motion blocks move or turn a sprite. A step is one unit on the Scratch stage. Move ten steps means go ten units in the direction the cat faces. Zero steps means no movement. Change the number and watch the difference.",
+    "duration": 14.997,
+    "sha256": "ad52040c3ffc02f4ef9d49345876bcbf81ae2736203c22e7ded1d5b2460c7bb8",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "looks": {
+    "transcript": "Purple Looks blocks change what you see. A sprite is a character, and a costume is one picture of that character. A speech bubble can show words. Changing to another costume changes the picture, not the sprite or its code.",
+    "duration": 14.234,
+    "sha256": "119a6aacc19eac5c95ee13ece3b53ba9aac816e864614d989a2ab282e5c5c54e",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "sound": {
+    "transcript": "Pink Sound blocks play the sounds belonging to a sprite. The Sounds tab is where you choose or record the sound. A play sound until done block waits for the sound to finish. Volume controls how loud the sound plays, from zero to one hundred percent.",
+    "duration": 16.213,
+    "sha256": "5804c68552c3414adbb22fc1a0c6dd6f83c8ebfa8b7972c1091805b91f6e152c",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "events": {
+    "transcript": "Yellow Events blocks tell Scratch when to begin a script. A green flag starts the program. A sprite click event starts just that script when you click the sprite. They look like hats because other blocks go underneath. The event itself does not move or speak.",
+    "duration": 15.829,
+    "sha256": "e45d2584b6dd058493e4b14b28f26151fbded005a78557343d9cf513d3a8eec4",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "control": {
+    "transcript": "Orange Control blocks change the way a script runs. A repeat block does the instructions inside it again and again for a set number of times. Wait pauses the next instruction. The shape with an opening holds blocks inside it.",
+    "duration": 14.763,
+    "sha256": "0354ffa47b5f56f869a3f3ff33889cb6b66a1e3d964a50ee36c64d49743c0037",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "sensing": {
+    "transcript": "Light blue Sensing blocks help a sprite notice its world. The touching mouse pointer block reports true when the pointer touches the sprite and false when it does not. Key pressed also reports true or false. These blocks answer a question; they do not move the sprite by themselves.",
+    "duration": 17.301,
+    "sha256": "bce54dcd80aa3839265963c809abe6da9c6301a98563f344e36b7e6ea8abf792",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "operators": {
+    "transcript": "Green Operators blocks do math, compare things, or combine words. An oval operator returns a number or text. A pointed comparison returns true or false. You can put an operator inside another block's input, such as a Looks say block.",
+    "duration": 16.107,
+    "sha256": "dcf3a185c63dba7984607fd688a1789ef4d87be3387b285a27709b193f922ee4",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "variables": {
+    "transcript": "Orange Variables blocks store information with a name. Think of a variable as a little box that holds a value. Set score to zero empties the old score and writes zero. Change score by one adds one to the value already stored. A reporter lets you use the stored number elsewhere.",
+    "duration": 17.877,
+    "sha256": "8944df5aac9d1e6735fda9bd9bd10d9ca20fbb8c9999f1b7a41b50ad590a4471",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  },
+  "my": {
+    "transcript": "Rose My Blocks lets you make a named instruction of your own. Define tells Scratch what the new block means. When you call your named block, Scratch follows that definition. You can call it many times instead of copying the same steps.",
+    "duration": 14.123,
+    "sha256": "57cd5d671a906f7b57dbd77b92a3c45a17def9d858ca1445a31caab35a65f09c",
+    "voice": "Kokoro af_heart",
+    "speed": 0.95
+  }
+}
