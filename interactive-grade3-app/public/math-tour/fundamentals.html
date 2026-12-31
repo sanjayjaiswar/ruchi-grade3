@@ -8,7 +8,7 @@
 <body>
   <header class="top"><a class="brand" href="/ruchika/grade3/iready-interactive"><span id="pip"></span>Math Adventure</a><div class="actions"><a href="/math-tour/">Animated Tour</a><a href="/ruchika/grade3/iready-interactive">All lessons</a><button id="theme" aria-label="Switch appearance">☾</button></div></header>
   <main>
-    <div class="intro"><div><h1>Math Fundamentals</h1><p>Look, listen, and discover. Then try it yourself!</p></div><div class="progress"><b id="stars">★ 0 / 24</b><progress id="progress" value="0" max="24"></progress><small>Discovery stars</small></div></div>
+    <div class="intro"><div><h1>Math Fundamentals</h1><p>Watch all 24 discoveries as one math adventure. Practice anytime!</p></div><div class="progress"><b id="stars">★ 0 / 24</b><progress id="progress" value="0" max="24"></progress><small>Discovery stars</small></div></div>
     <nav id="units" aria-label="Choose a unit"></nav>
     <nav id="scenes" aria-label="Discoveries in this unit"></nav>
     <section class="story" aria-label="Learning playground">
@@ -25,9 +25,9 @@
             <div id="beats" aria-label="Choose teaching step"></div>
             <div class="guide-content"><h3 id="beat-title"></h3><p id="caption"></p></div>
             <button id="play" class="primary play">▶ Listen &amp; watch</button>
-            <div class="player"><div class="transport"><button id="replay" aria-label="Replay this discovery" title="Replay">↻</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek narration"><output id="clock">0:00</output></div><div class="tools"><button id="beat-prev">‹ Back</button><button id="beat-next">Next step ›</button><button id="cc" aria-pressed="true" title="Captions" aria-label="Toggle captions">CC</button><select id="speed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div>
+            <div class="player"><div class="transport"><button id="replay" aria-label="Replay this discovery" title="Replay">↻</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek the complete math tour"><output id="clock">0:00</output></div><div class="tools"><button id="beat-prev">‹ Back</button><button id="beat-next">Next step ›</button><button id="auto" aria-pressed="true" title="Automatically play the next discovery" aria-label="Automatically play next discovery">Auto ✓</button><button id="cc" aria-pressed="true" title="Captions" aria-label="Toggle captions">CC</button><select id="speed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div>
             <p id="audio-status" role="status" hidden></p>
-            <button id="try-now" class="secondary">Try the same model yourself →</button>
+            <button id="try-now" class="secondary">Practice whenever you like →</button>
           </div>
           <div id="explore-panel" hidden>
             <div class="guide-tag">Your little mission</div>
@@ -44,6 +44,6 @@
     </section>
     <details class="sources"><summary>Source and teaching notes</summary><div id="source"></div><p>This original supplemental activity is not an official i-Ready exercise. Follow the links to the related Worktext and Teacher Guide.</p></details>
   </main>
-  <script type="module" src="fundamentals.js?v=3"></script>
+  <script type="module" src="fundamentals.js?v=4"></script>
 </body>
 </html>

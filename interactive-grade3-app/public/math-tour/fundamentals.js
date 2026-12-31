@@ -50,6 +50,10 @@ const audioRequest=fetch('fundamentals-audio/manifest.json?v=2').then(r=>{if(!r.
 let teaching,manifest;
 try{[teaching,manifest]=await Promise.all([dataRequest,audioRequest]);}catch(e){$('title').textContent='Math Fundamentals could not load';$('caption').textContent='Please refresh the page to try again.';throw e;}
 let u=0,k=0,step=0,s=[],mode='teach',elapsed=0,playing=false,pending=false,token=0,raf=0,drawKey='',active=null,done=new Set();
+let autoNext=true,tourFinished=false,scrubResume=false,scrubbing=false;
+const timeline=[];let tourDuration=0;
+for(let unit=0;unit<6;unit++)for(let scene=0;scene<4;scene++){const duration=manifest?.[`u${unit+1}-d${scene+1}`]?.duration||0;timeline.push({unit,scene,start:tourDuration,duration});tourDuration+=duration;}
+const completeTimeline=timeline.every(entry=>entry.duration>0);
 try{done=new Set(JSON.parse(localStorage.getItem('math-fundamentals-stars-v1')||'[]').filter(v=>/^[0-5]-[0-3]$/.test(v)));}catch{}
 const audio=new Audio();audio.preload='metadata';audio.preservesPitch=true;
 const recordings=createRecordingCache();
@@ -66,9 +70,9 @@ const key=()=>u+'-'+k,clip=()=>`u${u+1}-d${k+1}`;
 function nav(){
  $('stars').textContent='★ '+done.size+' / 24';$('progress').value=done.size;
  $('units').innerHTML=units.map((unit,i)=>`<button data-u="${i}" style="--unit:${colors[i]}" aria-current="${u===i}"><span class="unit-icon">${unit[3]}</span><span><small>Unit ${i+1} · ${[0,1,2,3].filter(j=>done.has(i+'-'+j)).length}/4</small><strong>${unit[2]}</strong></span></button>`).join('');
- $('units').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.u,0));
+ $('units').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(+b.dataset.u,0));
  $('scenes').innerHTML=names[u].map((name,i)=>`<button data-k="${i}" aria-current="${k===i}"><span class="num">${i+1}</span>${name}${done.has(u+'-'+i)?'<span class="done">★</span>':''}</button>`).join('');
- $('scenes').querySelectorAll('button').forEach(b=>b.onclick=()=>load(u,+b.dataset.k));
+ $('scenes').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(u,+b.dataset.k));
 }
 function source(){
  const [lesson,session]=sourceMap[u][k],e=teacherExercise(lesson,session);
@@ -83,10 +87,12 @@ function paint(values,focus,animate=false){
  if(animate&&!reduced.matches){$('model').classList.remove('focus-in');void $('model').offsetWidth;$('model').classList.add('focus-in');}
 }
 function drawBeatButtons(){let beats=active.beats;$('beats').innerHTML=beats.map((b,i)=>`<button data-beat="${i}" title="${b[0]}" aria-label="Step ${i+1}: ${b[0]}" aria-current="${i===step}" class="${i<step?'past':''}">${i<step?'✓ ':''} ${i+1}</button>`).join('');$('beats').querySelectorAll('button').forEach(b=>b.onclick=()=>jumpBeat(+b.dataset.beat,playing))}
-function beatText(index){step=index;const b=active.beats[index];$('beat-title').textContent=b[0];$('caption').textContent=b[1];drawBeatButtons();$('beat-prev').disabled=step===0;$('beat-next').textContent=step===active.beats.length-1?'Your turn ›':'Next step ›';}
+function beatText(index){step=index;const b=active.beats[index];$('beat-title').textContent=b[0];$('caption').textContent=b[1];drawBeatButtons();$('beat-prev').disabled=step===0;$('beat-next').textContent=step===active.beats.length-1?'Next discovery ›':'Next step ›';}
 function updateSeek(){
- const dur=active.record?.duration||0;$('seek').value=dur?Math.round(elapsed/dur*1000):step*1000/(active.beats.length-1);
- $('clock').textContent=dur?fmt(elapsed)+' / '+fmt(dur):'Step '+(step+1)+' of '+active.beats.length;
+ const dur=active.record?.duration||0,position=timeline[u*4+k].start+elapsed;
+ $('seek').value=completeTimeline?Math.round(position/tourDuration*1000):dur?Math.round(elapsed/dur*1000):step*1000/(active.beats.length-1);
+ $('clock').textContent=completeTimeline?fmt(position)+' / '+fmt(tourDuration):dur?fmt(elapsed)+' / '+fmt(dur):'Step '+(step+1)+' of '+active.beats.length;
+ $('seek').setAttribute('aria-valuetext',completeTimeline?fmt(position)+' of '+fmt(tourDuration):$('clock').textContent);
 }
 function progressive(i,entry,fraction){
  if(reduced.matches||i===0||fraction>=1||u===4&&k===0||u===5&&k===1||u===3&&k===0)return entry[2];
@@ -105,7 +111,7 @@ function stop(){pause();$('play').textContent='▶ Listen & watch'}
 function jumpBeat(index,resume=false){const was=resume;pause();step=clamp(index,0,active.beats.length-1);let b=active.beats[step];elapsed=active.record?.cues[step]?.start||0;beatText(step);drawKey='';paint(b[2],b[3],true);updateSeek();if(was)play();}
 async function play(){
  if(!active.record){$('audio-status').hidden=false;$('audio-status').textContent='Recorded narration is unavailable. Use the teaching steps to continue.';return;}
- if(mode!=='teach'||pending)return;if(elapsed>=active.record.duration-.08){elapsed=0;jumpBeat(0);}
+ if(mode!=='teach'||pending)return;if(tourFinished){load(0,0);}if(elapsed>=active.record.duration-.08){elapsed=0;jumpBeat(0);}
  pending=true;$('audio-status').hidden=true;const my=++token;
  try{const selection=active;await prepareRecording(selection);if(my!==token||active!==selection)return;
  if(audio.readyState<1){await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Audio timed out')),8000);audio.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve()},{once:true});audio.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('Audio error'))},{once:true})});}
@@ -113,7 +119,12 @@ async function play(){
  }catch(e){if(my===token){pending=false;playing=false;$('play').textContent='▶ Retry narration';$('audio-status').hidden=false;$('audio-status').textContent='Narration could not play. Please retry or read the captions.';}}
 }
 function tick(){if(!playing)return;renderTime(audio.currentTime);if(audio.ended||audio.currentTime>=active.record.duration-.04){finishAudio();return}raf=requestAnimationFrame(tick)}
-function finishAudio(){pause();step=active.beats.length-1;let b=active.beats[step];beatText(step);paint(b[2],b[3],true);elapsed=active.record?.duration||0;updateSeek();$('play').textContent='↻ Listen again';$('try-now').classList.add('spark')}
+function finishAudio(){pause();step=active.beats.length-1;let b=active.beats[step];beatText(step);paint(b[2],b[3],true);elapsed=active.record?.duration||0;updateSeek();
+ if(autoNext&&u*4+k<23){var next=timeline[u*4+k+1];load(next.unit,next.scene);play();return;}
+ tourFinished=autoNext&&u*4+k===23;$('play').textContent=tourFinished?'↻ Watch all again':'↻ Listen again';$('try-now').classList.add('spark');}
+function navigate(unit,scene){const resume=playing||pending;load(unit,scene);if(resume)play();}
+function nextDiscovery(){const next=timeline[(u*4+k+1)%24];navigate(next.unit,next.scene);}
+function seekTo(value){const fraction=Number(value)/1000;if(completeTimeline){const time=clamp(fraction*tourDuration,0,tourDuration),entry=timeline.findLast(t=>t.start<=time+.001)||timeline[0];if(entry.unit!==u||entry.scene!==k)load(entry.unit,entry.scene);renderTime(clamp(time-entry.start,0,entry.duration),true);}else if(active.record)renderTime(fraction*active.record.duration,true);else jumpBeat(Math.round(fraction*3));}
 audio.addEventListener('ended',()=>{if(playing)finishAudio()});
 function resetExplore(){s=missions[u][k].controls.map(c=>c.start);drawControls();paint(s,'explore');feedback('Take your time. Explore the picture.');}
 function drawControls(){const controls=missions[u][k].controls;$('controls').innerHTML=controls.map((c,i)=>c.options?`<div class="choices" role="group" aria-label="${c.label}">${c.options.map((o,j)=>`<button data-option="${i},${j}" aria-pressed="${s[i]===j}">${o}</button>`).join('')}</div>`:`<div class="control-row"><span class="control-label">${c.label}</span><button data-change="${i},-1" aria-label="Decrease ${c.label}">−</button><output data-value="${i}">${s[i]}</output><button data-change="${i},1" aria-label="Increase ${c.label}">+</button><input type="range" data-i="${i}" aria-label="${c.label}" min="${c.min}" max="${u===3&&k===0&&i===1?s[0]:c.max}" step="${c.step}" value="${s[i]}"></div>`).join('');
@@ -128,14 +139,17 @@ function setMode(which){pause();mode=which;drawKey='';$('teach-mode').setAttribu
  if(which==='explore'){const mission=missions[u][k];$('mission-title').textContent=mission.title;$('mission-goal').textContent=mission.goal;resetExplore();$('status-chip').hidden=!done.has(key());}
  else{const b=active.beats[step];beatText(step);paint(b[2],b[3]);updateSeek();$('status-chip').hidden=true;$('play').textContent=elapsed>0?'▶ Continue narration':'▶ Listen & watch'}
 }
-function load(unit,scene){stop();u=unit;k=scene;step=0;elapsed=0;const [title,beats]=teaching[u][k];active={title,beats,record:manifest?.[clip()]||null};audio.removeAttribute('src');audio.load();if(active.record&&active.record.cues.length===beats.length){active.path=recordingPath(u,k);const next=k<3?recordingPath(u,k+1):recordingPath((u+1)%6,0);recordings.retain([active.path,next]);prepareRecording(active).catch(()=>{});recordings.prefetch(next);}else{active.record=null;recordings.retain([]);}
+function load(unit,scene){stop();tourFinished=false;u=unit;k=scene;step=0;elapsed=0;const [title,beats]=teaching[u][k];active={title,beats,record:manifest?.[clip()]||null};audio.removeAttribute('src');audio.load();if(active.record&&active.record.cues.length===beats.length){active.path=recordingPath(u,k);const next=k<3?recordingPath(u,k+1):recordingPath((u+1)%6,0);recordings.retain([active.path,next]);prepareRecording(active).catch(()=>{});recordings.prefetch(next);}else{active.record=null;recordings.retain([]);}
  audio.playbackRate=Number($('speed').value);$('title').textContent=title;$('unit-label').textContent=`Unit ${u+1} · ${units[u][2]}`;$('position').textContent=`Discovery ${k+1} of 4 · Unit ${u+1} of 6`;$('prev').disabled=u===0&&k===0;$('next').textContent=u===5&&k===3?'Explore from the beginning ↻':'Next discovery →';$('audio-status').hidden=true;$('try-now').classList.remove('spark');source();nav();setMode('teach');history.replaceState(null,'','?unit='+(u+1)+'&scene='+(k+1));}
-$('teach-mode').onclick=()=>{if(mode!=='teach')setMode('teach')};$('explore-mode').onclick=$('try-now').onclick=()=>{if(mode!=='explore')setMode('explore')};$('watch-again').onclick=()=>{if(mode!=='teach')setMode('teach');jumpBeat(0)};
-$('play').onclick=()=>playing||pending?pause():play();$('replay').onclick=()=>{jumpBeat(0);play()};$('beat-prev').onclick=()=>jumpBeat(step-1,playing);$('beat-next').onclick=()=>step===3?setMode('explore'):jumpBeat(step+1,playing);
-$('seek').oninput=()=>{pause();if(active.record){renderTime(Number($('seek').value)/1000*active.record.duration,true)}else jumpBeat(Math.round(Number($('seek').value)*3/1000))};$('speed').onchange=()=>audio.playbackRate=Number($('speed').value);
+$('teach-mode').onclick=()=>{if(mode!=='teach')setMode('teach')};$('explore-mode').onclick=$('try-now').onclick=()=>{if(mode!=='explore')setMode('explore')};$('watch-again').onclick=()=>{if(mode!=='teach')setMode('teach');jumpBeat(0);play();};
+$('play').onclick=()=>playing||pending?pause():play();$('replay').onclick=()=>{jumpBeat(0);play()};$('beat-prev').onclick=()=>jumpBeat(step-1,playing);$('beat-next').onclick=()=>step===3?nextDiscovery():jumpBeat(step+1,playing);
+$('seek').oninput=()=>{const v=$('seek').value;if(!scrubbing){scrubbing=true;scrubResume=playing||pending;}pause();tourFinished=false;seekTo(v);};
+$('seek').onchange=()=>{const resume=scrubResume;scrubbing=false;scrubResume=false;if(resume)play();};
+$('auto').onclick=()=>{autoNext=!autoNext;$('auto').setAttribute('aria-pressed',String(autoNext));$('auto').textContent=autoNext?'Auto ✓':'Auto off';};
+$('speed').onchange=()=>audio.playbackRate=Number($('speed').value);
 $('cc').onclick=()=>{const show=$('cc').getAttribute('aria-pressed')!=='true';$('cc').setAttribute('aria-pressed',String(show));$('caption').hidden=!show;};
 $('theme').onclick=()=>{let dark=document.documentElement.dataset.tourTheme!=='dark';if(window.SJPortalAppearance)SJPortalAppearance.save({...SJPortalAppearance.get(),theme:dark?'dark':'light'});else document.documentElement.dataset.tourTheme=dark?'dark':'light';$('theme').textContent=dark?'☀':'☾'};
 $('check').onclick=()=>{const mission=missions[u][k],valid=s.every((v,i)=>v===mission.target[i])||(u===5&&k===2&&s[0]*s[1]===12&&2*(s[0]+s[1])===16);if(valid){const fresh=!done.has(key());done.add(key());try{localStorage.setItem('math-fundamentals-stars-v1',JSON.stringify([...done]))}catch{}$('status-chip').hidden=false;$('status-chip').textContent='★ Earned';feedback((fresh?'★ New star! ':'★ ')+mission.success,'success');nav();$('stars').classList.remove('spark');void $('stars').offsetWidth;$('stars').classList.add('spark')}else feedback(mission.hint,'retry')};
 $('reset').onclick=resetExplore;$('hint').onclick=()=>feedback(missions[u][k].hint,'retry');
-$('next').onclick=()=>k<3?load(u,k+1):load((u+1)%6,0);$('prev').onclick=()=>k>0?load(u,k-1):u>0&&load(u-1,3);
+$('next').onclick=nextDiscovery;$('prev').onclick=()=>k>0?navigate(u,k-1):u>0&&navigate(u-1,3);
 load(u,k);
