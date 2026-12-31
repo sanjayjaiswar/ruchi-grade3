@@ -113,7 +113,7 @@ function sendFrame(){
  if(lastFrameKey===key)return;lastFrameKey=key;
  $('buildFrame').contentWindow.postMessage({type:'scratch-unified-frame',lesson:s.c.id,step:s.buildStep,progress:p,theme:document.documentElement.dataset.theme},location.origin);
 }
-window.addEventListener('message',e=>{if(e.source!==$('buildFrame').contentWindow||e.origin!==location.origin)return;if(e.data?.type==='scratch-unified-height'&&Number.isFinite(e.data.height)&&e.data.height>100){return}if(e.data?.type!=='scratch-unified-ready')return;embedReady=true;lastFrameKey='';$('buildLoading').hidden=true;sendFrame()});
+window.addEventListener('message',e=>{if(e.source!==$('buildFrame').contentWindow||e.origin!==location.origin)return;if(e.data?.type==='scratch-unified-height'&&Number.isFinite(e.data.height)&&e.data.height>100){$('buildVisual').style.setProperty('--embed-native-height',Math.ceil(e.data.height)+'px');return}if(e.data?.type!=='scratch-unified-ready')return;embedReady=true;lastFrameKey='';$('buildLoading').hidden=true;sendFrame()});
 $('buildFrame').src=$('buildFrame').dataset.src;
 $('referenceToggle').onclick=()=>{showActual=!showActual;frameVisual();lastFrameKey='';sendFrame()};
 function sceneChange(){
@@ -127,7 +127,12 @@ const rect=(x,y,w,h,fill,stroke='#a9bdd8',radius=10)=>'<rect x="'+x+'" y="'+y+'"
 const label=(x,y,t,fill='#23364f',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+fill+'">'+esc(t)+'</text>';
 const arrow=(x1,y1,x2,y2,color='#4879bb')=>'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>';
 function svg(inner){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 208" aria-hidden="true"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#4879bb"/></marker></defs>'+inner+'</svg>'}
-function tiles(arr,active){return '<div class="micro">'+arr.map((a,i)=>'<div class="tile '+(i===active?'active':'')+'" style="--tone:'+colors[i%colors.length]+'">'+esc(a[0])+'<small>'+esc(a[1])+'</small></div>'+(i===arr.length-1?'':'<span class="arrow">→</span>')).join('')+'</div>'}
+const tileIcons={
+ Imagine:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20a10 10 0 1 1 20 0c0 7-6 8-6 15h-8c0-7-6-8-6-15z" fill="#ffe06a" stroke="#ab7900" stroke-width="2.5"/><path d="M20 38h8m-7 4h6M24 2v5M6 11l4 4m28 0 4-4" stroke="#ab7900" stroke-width="2.5" stroke-linecap="round"/></svg>',
+ Build:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 7h28v11H6z" fill="#4c97ff" stroke="#2463ac" stroke-width="1.5"/><path d="M13 19h29v11H13z" fill="#9966ff" stroke="#663ab7" stroke-width="1.5"/><path d="M6 31h29v11H6z" fill="#ffbf00" stroke="#bb8800" stroke-width="1.5"/></svg>',
+ Save:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h28l6 6v30H8z" rx="4" fill="#7ed6c3" stroke="#16816d" stroke-width="2.5"/><rect x="15" y="7" width="20" height="12" rx="2" fill="#fff"/><rect x="15" y="26" width="20" height="15" rx="2" fill="#f3fffd" stroke="#16816d" stroke-width="2"/><path d="M20 32h10m-10 4h10" stroke="#16816d" stroke-width="2"/></svg>'
+};
+function tiles(arr,active){return '<div class="micro">'+arr.map((a,i)=>'<div class="tile '+(i===active?'active':'')+'" style="--tone:'+colors[i%colors.length]+'">'+(tileIcons[a[0]]||'')+esc(a[0])+'<small>'+esc(a[1])+'</small></div>'+(i===arr.length-1?'':'<span class="arrow">→</span>')).join('')+'</div>'}
 function visual(s,t){
  const v=s.variant||0,p=(t%5)/5,n=manual||Math.floor(t/1.1)%4,base=rect(8,7,364,194,'#fff','#afc5e1',14),k=s.kind;
  if(k==='motion'||k==='welcome'){const xx=80+Math.min(1,v===2?Math.max(0,(p-.45)*2):p*2)*(v===1?240:105);return svg(base+label(190,26,k==='welcome'?'Press the flag: move → speak':'Compare movement')+arrow(78,116,v===1?320:185,116)+sprite('cat',manual?(v===1?320:185):xx,111,57)+rect(44,151,130,35,'#e8f1ff')+label(109,174,'move '+(v===1?'40':'10')+' steps')+rect(208,151,130,35,'#eee2ff')+label(273,174,v===2?(p<.45?'Speak first':'Then move'):'Hello! ✦'))}

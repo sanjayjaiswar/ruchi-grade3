@@ -174,6 +174,17 @@ The portal migration is not complete unless all of the following are true:
 | E — Reading isolation | Reading shell works independently and Math still matches the protected baseline | Portal organization |
 | F — Portal increment | Each richer portal/progress/resume change passes focused Math and Reading regression checks | Next portal increment |
 
+### 9.1 Primary learning-device design and acceptance criteria
+
+Owner-confirmed 2026-12-30: all Grade 3 learning experiences should be designed for the learner's 14-inch MacBook Pro (2021, M1 Pro) rather than the larger monitor used to author them. Apple's [14-inch 2021 MacBook Pro specifications](https://support.apple.com/en-us/111902) list a 3024 × 1964 Retina display. A representative half-scale logical fullscreen viewport is 1512 × 982 CSS pixels; actual browser content height varies with chrome, macOS display scaling, and browser zoom.
+
+- Primary browser visual QA: 1512 × 850 and 1512 × 880 CSS pixels. Also check a representative scaled browser at 1440 × 790, a smaller 1280 × 720 viewport, and fullscreen at 1512 × 982.
+- For animated/video-style lessons, the complete teaching scene, navigation, caption or short explanation, and playback controls must stay simultaneously visible in one viewport. No page-level vertical or horizontal scrolling, repeated footer/disclaimer text, clipped action, or controls below the fold. Static reading and source-detail pages may scroll where appropriate.
+- Center a height-limited, proportional player frame. Do not stretch video compositions, screenshots, SVG diagrams, sprites, or stages across the width of a large authoring monitor. Preserve source-image aspect ratios and native stage geometry; scale the actual visual/action, not empty colored backgrounds.
+- Show one teaching beat/action at a time, progressive explanation and a clearly visible demonstration; use compact controls outside the scene. Color distinguishes the concept or category inside a crisp frame; neutral surroundings and readable, normally sized typography preserve focus.
+- Validate representative screenshots and actual interactions at the target sizes, including first, longest/most dense, and last scenes, direct navigation, playback, seek and fullscreen/exit. Keep the expected audio, learning content and prior working interactions intact. Use synthetic examples for visual QA, not private learner data.
+- Current implementation scope is Scratch only; these criteria apply to future changes across all Grade 3 learning areas. Do not rework other existing subjects merely to apply this new criterion.
+
 ## 10. Rollback Rule
 
 - Keep the pre-change route map documented so the route-only restructure can be reversed without restoring Math implementation files.

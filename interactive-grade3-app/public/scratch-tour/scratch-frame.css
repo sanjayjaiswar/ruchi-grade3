@@ -174,3 +174,75 @@ body.guide-page,body.block-page{height:100dvh;min-height:0;display:flex;flex-dir
 
 /* The animated build speaks for itself; reclaim the repeated caption for the workspace. */
 .guide-page.build-scene .photoNote{display:none}
+
+/* Laptop video composition: fit the player to the available height, not the full display width.
+   The teaching frame remains proportional at 14-inch MacBook points and during full screen. */
+@media(min-width:800px){
+ .guide-page #player,.block-page main.blockworld,.block-page.immersive-watch main.blockworld{
+   --player-width:clamp(1080px,147dvh,1360px);
+   width:min(100%,var(--player-width));max-width:var(--player-width);margin-inline:auto;
+ }
+ .guide-page .teaching,.guide-page.build-scene .teaching,.guide-page.maximized .teaching{
+   grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr);
+ }
+ .guide-page .explain h2{font-size:clamp(20px,1.55vw,25px)}
+ .guide-page .explain>p,.guide-page.build-scene .explain>p{font-size:clamp(15px,1.06vw,17px)}
+ .guide-page .demo svg{height:100%;width:100%;max-width:100%;object-fit:contain}
+ .guide-page.build-scene .build-visual{display:grid;place-items:center;background:#e3eaf7}
+ :root[data-theme=dark] .guide-page.build-scene .build-visual{background:#1c304e}
+ .guide-page.build-scene .build-visual iframe{position:static;inset:auto;width:100%;height:min(100%,var(--embed-native-height,425px))!important}
+ .guide-page.build-scene .explain h2{margin-top:auto}
+ .guide-page.build-scene .explain .think{margin-bottom:auto}
+ .block-page .lab-grid{grid-template-columns:clamp(124px,9vw,145px) minmax(0,1fr)}
+ .block-page .learn-grid{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}
+ .block-page .explain-row{padding:clamp(12px,1.5vw,20px)}
+ .block-page .explain-row p{font-size:clamp(18px,1.34vw,21px);line-height:1.37}
+ .block-page .explain-row b{font-size:clamp(16px,1.22vw,19px)}
+ .block-page .play-body{grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr)}
+ .block-page .stage-area .stage,.block-page.immersive-watch .stage-area .stage{
+   width:min(100%,calc(max(0px,100cqh - 112px)*1.333),640px);
+ }
+}
+
+/* Neutral cinema surround; color belongs to the Scratch lesson, not the whole screen. */
+body.guide-page,body.block-page{background:#f1f0ed}
+:root[data-theme=dark] body.guide-page,:root[data-theme=dark] body.block-page{background:#1b1c20}
+@media(min-width:800px){
+ .guide-page .reference{background:#ececea;border-color:#c8c8c5}
+ .guide-page .explain{border-color:#d1d1cf;border-top-color:#7b55c9}
+ .guide-page .demo{max-height:clamp(155px,34dvh,300px);background:#f7f7f5;border-color:#c9cdd2}
+ .guide-page .demo .micro{width:100%;max-width:none;display:flex;flex-wrap:nowrap;gap:5px;padding:5px}
+ .guide-page .micro .tile{flex:1 1 0;min-width:0;max-width:none;padding:clamp(9px,1vw,16px) 6px;font-size:clamp(16px,1.27vw,21px);line-height:1.22}
+ .guide-page .micro .tile small{font-size:clamp(12px,.95vw,15px);line-height:1.24;margin-top:6px}
+ .guide-page .micro .arrow{font-size:clamp(23px,2vw,32px);flex:none}
+ .guide-page .explain h2{margin-top:auto}
+ .guide-page .explain .think{margin-bottom:auto}
+ .guide-page .explain:has(.test-actions:not(:empty):not([hidden])) .think{margin-bottom:4px}
+ .guide-page .explain .test-actions:empty{display:none}
+ .guide-page .explain .test-actions{margin-bottom:auto}
+ .block-page .category-pane{background:#eae9e5;border-color:#cdcec9}
+ .block-page .learn-grid>.reference-pane{background:#ececea;border-color:#c8c8c5}
+ .block-page .toolbox-explain{background:#f8f8f6;border:1px solid #dededb;border-radius:10px;padding:clamp(9px,1vw,15px)}
+ .block-page .explain-row{min-height:unset;padding:clamp(13px,1.7vw,24px)}
+ .block-page .explain-row[data-explain-beat="1"]{gap:5px}
+ .block-page .why-visual{margin-top:8px;background:#fff;border:1px solid color-mix(in srgb,var(--tone) 48%,#c3cad5);border-radius:9px;width:100%;height:auto;aspect-ratio:12/5;overflow:hidden}
+ .block-page .why-visual svg{display:block;width:100%;height:100%}
+ .block-page .why-visual text{font:bold 15px Arial,sans-serif;text-anchor:middle;fill:#253651}
+ .block-page .example-row .block{font-size:clamp(18px,1.45vw,23px);padding:11px 15px}
+}
+:root[data-theme=dark] .guide-page .reference,:root[data-theme=dark] .guide-page .demo,:root[data-theme=dark] .block-page .category-pane,:root[data-theme=dark] .block-page .learn-grid>.reference-pane,:root[data-theme=dark] .block-page .toolbox-explain{background:#242831;border-color:#475364}
+.palette-highlight{position:absolute;outline:3px solid #f2a900;box-shadow:0 0 0 4px #ffe18590;border-radius:6px;pointer-events:none;z-index:3}
+.why-visual .why-walk{animation:whyWalk 2.4s ease-in-out infinite}
+.why-visual .why-wave{animation:whyPulse 1.4s ease-in-out infinite}
+.why-visual .why-pop{animation:whyPulse 1.6s ease-in-out infinite}
+.why-visual .why-point{animation:whyPoint 1.8s ease-in-out infinite}
+@keyframes whyWalk{0%,15%{transform:translateX(0)}75%,100%{transform:translateX(172px)}}
+@keyframes whyPulse{50%{opacity:.45}}
+@keyframes whyPoint{50%{transform:translate(-35px,20px)}}
+@media(max-width:799px){.block-page .why-visual{display:none}}
+@media(min-width:800px){
+ .block-page #categories button{white-space:nowrap;gap:5px;padding-inline:4px;font-size:clamp(13px,.94vw,15px)}
+ .guide-page .demo:has(.micro){max-height:clamp(155px,26dvh,220px)}
+ .guide-page .micro .tile{min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .guide-page .micro .tile>svg{width:44px;height:44px;max-height:44px;margin-bottom:6px;flex:none}
+}
