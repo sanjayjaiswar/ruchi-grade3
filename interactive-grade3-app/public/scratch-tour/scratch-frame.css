@@ -429,3 +429,120 @@ body.guide-page,body.block-page{background:#f2f5f9}
 :root[data-theme=dark] .guide-page .control-row button:not(.play):not([aria-pressed=true]),
 :root[data-theme=dark] .block-page .voice-bar button:not(.play-voice):not([aria-pressed=true]),
 :root[data-theme=dark] .block-page .voice-bar select{color:#92b6ff}
+
+/* Editor-first video mode. The actual editor owns the single outlined frame.
+   Teaching cues are transient, independently dismissible callouts on the canvas. */
+.guide-page .teaching,.guide-page.build-scene .teaching,.guide-page.maximized .teaching{
+ display:block;position:relative;isolation:isolate
+}
+.guide-page .reference,.guide-page.build-scene .reference{
+ width:100%;height:100%;border:none;display:flex;flex-direction:column;min-height:0
+}
+.guide-page .reference .paneltop,.block-page .reference-pane .paneltop{justify-content:space-between}
+.canvas-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.canvas-actions button{font-size:13px!important;min-height:29px!important;padding:4px 8px!important}
+.guide-page .photo,.block-page .editor-photo:not(.focus){flex:1;min-height:0;background:#edf0f3}
+.guide-page .photo-canvas{transform-origin:0 0;transition:transform .85s cubic-bezier(.22,.7,.22,1)}
+.guide-page .focusbox{animation:focusPulse 1.6s ease-in-out infinite}
+.guide-page .pointer{animation:cameraPointerPulse 1.6s ease-in-out infinite}
+@keyframes cameraPointerPulse{0%,100%{box-shadow:0 1px 5px #17171755}50%{box-shadow:0 0 0 6px #ffdb5060,0 2px 5px #17171755}}
+.guide-page .explain,.guide-page.build-scene .explain{
+ position:absolute;z-index:5;top:45px;left:45%;width:min(410px,38%);height:auto;max-height:calc(100% - 56px);
+ min-height:0;display:flex;flex-direction:column;padding:12px;gap:5px;overflow:auto;
+ background:#fff;border:2px solid #2563eb;border-radius:12px;box-shadow:0 6px 20px #14284733;
+ color:#172033;animation:sceneCueIn .24s ease-out
+}
+.guide-page .explain .paneltop{display:none}
+.guide-page .explain h2,.guide-page.build-scene .explain h2{font-size:clamp(17px,1.25vw,21px);line-height:1.2;margin:0}
+.guide-page .explain>p,.guide-page.build-scene .explain>p{font-size:15px;font-weight:600;line-height:1.35;margin:2px 0}
+.guide-page .explain .demo{flex:none;margin:3px 0;min-height:0;height:auto;max-height:145px;padding:4px;border:0;background:#f8fafc}
+.guide-page .explain .demo svg{width:100%;height:auto;max-height:140px}
+.guide-page .explain .demo:has(.micro){max-height:150px}
+.guide-page .explain .micro .tile{min-height:65px;padding:6px 3px;font-size:14px}
+.guide-page .explain .micro .tile small{font-size:11px}
+.guide-page .explain .micro .tile>svg{width:27px;height:27px;max-height:27px;margin-bottom:3px}
+.guide-page .explain .micro .arrow{font-size:19px}
+.guide-page .think,.guide-page.build-scene .think{margin:3px 0;padding:6px;background:#f2f5f9}
+.guide-page .think strong,.guide-page .think p{font-size:13px;line-height:1.25}
+.guide-page .think button,.guide-page .test-actions button{font-size:12px;min-height:27px;padding:3px 7px}
+.guide-page .test-actions{margin:2px 0;gap:4px}
+.guide-page .build-visual{display:grid;place-items:center;background:#edf0f3}
+.guide-page.build-scene .build-visual iframe{width:100%;height:min(100%,var(--embed-native-height,425px))!important}
+.block-page .world-head{display:flex;align-items:center;gap:8px}
+.block-page .world-head .beat-nav{display:flex;gap:4px;margin-left:auto}
+.block-page .world-head .beat-nav button{min-height:29px;min-width:60px;padding:4px 8px;font-size:13px}
+.block-page[data-block-phase=watch] .world-head .beat-nav{visibility:hidden}
+.block-page .learn-grid{display:block;position:relative;isolation:isolate;min-height:0}
+.block-page .learn-grid>.reference-pane{width:100%;height:100%;border:none}
+.block-page .toolbox-explain{
+ position:absolute;z-index:5;width:min(400px,38%);height:auto;max-height:calc(100% - 55px);
+ top:55px;left:42%;display:flex;flex-direction:column;gap:5px;padding:10px 13px;
+ background:#fff;color:#172033;border:2px solid var(--tone,#4c97ff);border-radius:12px;
+ box-shadow:0 6px 20px #14284733;overflow:auto;animation:sceneCueIn .24s ease-out
+}
+.block-page .toolbox-explain .explain-row{border:none;box-shadow:none;border-radius:0;background:transparent;color:#172033;margin:0;padding:0;min-height:0;gap:4px}
+.block-page .toolbox-explain .explain-row b{font-size:16px;margin:0 0 2px;color:#172033}
+.block-page .toolbox-explain .explain-row p{font-size:15px;line-height:1.35;color:#172033;margin:3px 0}
+.block-page .toolbox-explain .example-row .block{font-size:17px;padding:6px 9px;margin:4px 0}
+.block-page .toolbox-explain .why-visual{max-height:135px;aspect-ratio:12/5;margin:4px 0 0}
+.block-page .toolbox-explain .transcript-box{font-size:12px;padding:0}
+.block-page .toolbox-explain .transcript-box[open] p{position:static;max-height:160px;overflow:auto;color:#172033;background:#f2f5f9}
+.camera-pointer{position:absolute;z-index:4;transform:translate(-40%,-30%);display:grid;place-items:center;width:35px;height:35px;font-weight:900;font-size:25px;background:#ffdc53;border:2px solid #b37d00;border-radius:50%;color:#14233c;pointer-events:none;animation:cameraPointerPulse 1.6s ease-in-out infinite}
+.block-page .play-body{grid-template-columns:minmax(255px,.75fr) minmax(0,1.25fr);align-items:stretch;padding:8px 12px;gap:12px}
+.block-page .code-area{position:relative;min-height:0;display:flex;flex-direction:column;padding:10px;background:#f3f6fc;border:1px solid #bfcde3;border-radius:8px}
+.block-page .code-area h3{font-size:22px;margin:0 0 4px}
+.block-page .code-area .code-stack{flex:1;min-height:0;padding:14px;border:1px solid #aac0e2;background-color:#eef5ff;background-image:radial-gradient(#c2d1e8 1px,transparent 1px);background-size:14px 14px}
+.block-page .code-area .code-stack .block{font-size:19px;padding:12px 14px}
+.block-page .code-area .code-stack .block input{font-size:17px}
+.block-page .watch-cue{position:absolute;z-index:4;bottom:14px;left:16px;right:16px;background:#fff;border:2px solid var(--tone,#4c97ff);border-radius:10px;box-shadow:0 4px 12px #14284733;padding:9px 12px;animation:sceneCueIn .24s ease-out}
+.block-page .watch-cue p{font-size:15px;line-height:1.3;margin:4px 0}
+.block-page .watch-cue .try{font-size:14px!important;margin:5px 0 0!important}
+.block-page #watchCueToggle{font-size:13px;min-height:31px;padding:4px 8px;color:var(--scratch-link)}
+.block-page .stage-area .stage,.block-page.immersive-watch .stage-area .stage{width:min(100%,calc(max(0px,100cqh - 104px)*1.333),820px)}
+@keyframes sceneCueIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+:root[data-theme=dark] .guide-page .photo,:root[data-theme=dark] .block-page .editor-photo:not(.focus),:root[data-theme=dark] .guide-page .build-visual{background:#29323d}
+:root[data-theme=dark] .block-page .code-area{background:#25364a;border-color:#536271}
+:root[data-theme=dark] .block-page .code-area h3{color:var(--ink)}
+@media(max-width:799px){
+ .guide-page .explain,.guide-page.build-scene .explain{padding:7px;max-height:calc(100% - 40px)}
+ .guide-page .explain h2{font-size:16px}.guide-page .explain>p{font-size:13px}
+ .block-page .world-head .beat-nav{margin-left:0}.block-page .world-head .beat-nav button{min-width:45px;font-size:12px}
+ .block-page .toolbox-explain{padding:7px}
+ .block-page .toolbox-explain .explain-row p{font-size:13px}
+ .block-page .play-body{grid-template-columns:1fr;grid-template-rows:minmax(130px,.8fr) minmax(0,1.2fr);gap:5px;padding:5px}
+ .block-page .code-area .code-stack .block{font-size:13px;padding:5px 7px}
+ .block-page .watch-cue p{font-size:12px}
+}
+.audio-status{font-size:12px;font-weight:700;color:var(--muted);max-width:190px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(max-width:799px){.audio-status{font-size:11px;max-width:110px}}
+
+/* Camtasia-style precise callouts: native text labels and thin target rings,
+   never a giant arrow or bitmap enlargement beyond the source resolution. */
+.guide-page .focusbox,.block-page .palette-highlight{
+ outline:2px solid #2563eb;box-shadow:0 0 0 2px #fff9;border-radius:5px;animation:none
+}
+.block-page .palette-highlight,.block-page .editor-photo.focus .palette-highlight{outline:2px solid var(--tone,#2563eb);box-shadow:0 0 0 2px #fff9}
+.guide-page .pointer,.camera-pointer{width:11px;height:11px;border:2px solid #2563eb;background:#fff;
+ border-radius:50%;box-shadow:0 0 0 3px #2563eb32;color:transparent;animation:focusMarkerPulse 1.4s ease-in-out infinite}
+@keyframes focusMarkerPulse{50%{box-shadow:0 0 0 5px #2563eb20}}
+.focus-label{position:absolute;z-index:4;max-width:calc(100% - 12px);background:#fff;color:#155eef;
+ border:1px solid #2563eb;padding:5px 8px;border-radius:5px;font:700 14px/1.2 Arial,Helvetica,sans-serif;
+ box-shadow:0 2px 5px #17203322;pointer-events:none;white-space:normal}
+.block-page .focus-label{border-color:var(--tone,#2563eb);color:#172033}
+.block-page .editor-photo.focus img{width:min(1363px,max(1100px,100%));max-width:none;max-height:none}
+.block-page .toolbox-explain .explain-row b{display:none}
+.block-page .toolbox-explain .example-row .block{display:inline-flex}
+.guide-page .photo-canvas,.block-page .editor-photo img{image-rendering:auto}
+.guide-page .photo[data-ready=true] .focusbox{animation:none;outline-color:#2563eb}
+.block-page .editor-photo:not(.focus) img{width:min(100%,calc(100cqh * 1.456),1363px)}
+/* During continuous playback, only the current action cue is shown. Pausing
+   or explicitly requesting the cue exposes the complete teaching/try content. */
+.guide-page .explain.compact-cue{padding:10px 12px;gap:4px}
+.guide-page .explain.compact-cue #sceneTitle,.guide-page .explain.compact-cue #sceneText,
+.guide-page .explain.compact-cue .think,.guide-page .explain.compact-cue .test-actions,
+.guide-page .explain.compact-cue:not(.cue-diagram) .demo{display:none!important}
+.guide-page .explain .short-cue{font-size:16px;font-weight:700;line-height:1.35;color:#172033;margin:0}
+.guide-page .explain.compact-cue.cue-diagram .demo{max-height:115px}
+.guide-page .explain.compact-cue.cue-diagram .demo svg{max-height:110px}
+.guide-page .focusbox{transition:left .25s,top .25s,width .25s,height .25s}
+.guide-page .pointer{transition:left .25s,top .25s}
