@@ -1,0 +1,15 @@
+/* Shared header shell for the Scratch tutorial and animated tour. */
+.top{min-height:58px;padding:8px clamp(10px,2vw,24px);gap:10px}
+.top .brand{font:800 20px/1.2 Arial,Helvetica,sans-serif;gap:9px;color:var(--ink)}
+.top .brand span{display:grid;place-items:center;min-width:38px;height:38px;padding:4px 8px;background:#ede9ff;border:1px solid #c9bcf0;border-radius:9px}
+.top nav{gap:7px;justify-content:flex-end;flex-wrap:wrap}
+.top .scratch-nav{display:inline-flex;align-items:center;justify-content:center;min-height:39px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:nowrap;text-decoration:none;font:750 15px/1.2 Arial,Helvetica,sans-serif;background:var(--panel);color:var(--blue)}
+.top .nav-tour{border-color:#b0a0e7;color:#59439f;background:#f3efff}
+.top .nav-blocks{border-color:#a4bedf;color:#1f56aa;background:#eef5ff}
+.top .nav-real{border-color:#91cdb7;color:#08744f;background:#edf9f3}
+.top .nav-home{color:var(--blue)}
+.top .scratch-nav[aria-current=page]{background:#245bcc;color:#fff;border-color:#245bcc}
+:root[data-theme=dark] .top .nav-tour:not([aria-current]){background:#3c305f;color:#ddd0ff;border-color:#7e67b8}
+:root[data-theme=dark] .top .nav-blocks:not([aria-current]){background:#244269;color:#c2dbff;border-color:#577fae}
+:root[data-theme=dark] .top .nav-real{background:#194a3c;color:#b8f5db;border-color:#47836d}
+@media(max-width:760px){.top{flex-wrap:wrap}.top nav{justify-content:flex-start}.top .brand{font-size:18px}.top .scratch-nav{font-size:13px;padding:7px 9px;min-height:36px}}

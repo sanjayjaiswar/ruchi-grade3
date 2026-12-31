@@ -1,64 +1,64 @@
 {
   "motion": {
-    "transcript": "Blue Motion blocks move or turn a sprite. A step is one unit on the Scratch stage. Move ten steps means go ten units in the direction the cat faces. Zero steps means no movement. Change the number and watch the difference.",
-    "duration": 14.997,
-    "sha256": "ad52040c3ffc02f4ef9d49345876bcbf81ae2736203c22e7ded1d5b2460c7bb8",
+    "transcript": "Motion means movement. The blue Motion blocks change a sprite's position, or the direction it faces. A sprite is your character, and the stage is the little world where it lives. Use Motion to walk your character across the stage, turn it toward a friend, or steer it through a maze. Let's look at one real block: move ten steps. Ten is how far the character moves, measured in stage units. Zero means stay exactly where you are. A negative number moves backward. Turn fifteen degrees changes the direction instead of the position. Try the two experiments below, and change just one number at a time.",
+    "duration": 38.544,
+    "sha256": "1968a591cc0de82b3d61040f56280cff0c5529ac34d529a7912f70a5a43debb9",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "looks": {
-    "transcript": "Purple Looks blocks change what you see. A sprite is a character, and a costume is one picture of that character. A speech bubble can show words. Changing to another costume changes the picture, not the sprite or its code.",
-    "duration": 14.234,
-    "sha256": "119a6aacc19eac5c95ee13ece3b53ba9aac816e864614d989a2ab282e5c5c54e",
+    "transcript": "Looks means what you can see. The purple Looks blocks change a sprite's appearance, show words in a speech bubble, or switch costumes. A costume is one picture of your sprite, like another pose. Use Looks when the character tells a story, changes pose to appear to walk, or grows and shrinks. Here is a real block: say Hello for two seconds. Hello appears in a speech bubble, and the two tells how long you see it. It doesn't play a sound. Next costume changes the cat's picture, not which sprite it is or what its code does. Try changing the words, then switch costumes.",
+    "duration": 35.784,
+    "sha256": "0b7e2a6c3350320517d0190e716885135894b889d995b95ea0fbbb2665d022d8",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "sound": {
-    "transcript": "Pink Sound blocks play the sounds belonging to a sprite. The Sounds tab is where you choose or record the sound. A play sound until done block waits for the sound to finish. Volume controls how loud the sound plays, from zero to one hundred percent.",
-    "duration": 16.213,
-    "sha256": "5804c68552c3414adbb22fc1a0c6dd6f83c8ebfa8b7972c1091805b91f6e152c",
+    "transcript": "Sound is what you hear. The pink Sound blocks play and change the sounds belonging to a sprite. In the Sounds tab at the top of Scratch, you can choose or record the sound. Then a Sound block tells Scratch when to play it. Use sound for the cat's meow, for a celebration, or to let a player know something happened. Play sound Meow until done is a real block. It plays Meow and waits until the sound finishes before the next block runs. Volume is how loud it is: zero means silent, one hundred means full volume. Setting volume doesn't make a sound by itself. Try the meow, then change its volume.",
+    "duration": 38.856,
+    "sha256": "0d3b1bf3a9cf27b2ad9145bb6b0dee4e309d10949c4b9c5b95538b00957b9b04",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "events": {
-    "transcript": "Yellow Events blocks tell Scratch when to begin a script. A green flag starts the program. A sprite click event starts just that script when you click the sprite. They look like hats because other blocks go underneath. The event itself does not move or speak.",
-    "duration": 15.829,
-    "sha256": "e45d2584b6dd058493e4b14b28f26151fbded005a78557343d9cf513d3a8eec4",
+    "transcript": "Events are start signals. The yellow Events blocks tell Scratch when to start running a script. A script is a group of blocks attached together. Think of an event like the starting whistle in a race. Nothing runs until the start signal happens. Use events to start a story with the green flag or make a character react when a player clicks it. Here is a real block: when green flag clicked. The curved hat shape goes at the top of a script. Put a purple say block underneath to make the cat say Hello when the flag is clicked. The event starts the script; the other block does the action. Try the flag and the sprite-click examples below.",
+    "duration": 38.976,
+    "sha256": "652acc8e317df6710d3b5e43c05b564069184611197eaf14aad86da8e710f707",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "control": {
-    "transcript": "Orange Control blocks change the way a script runs. A repeat block does the instructions inside it again and again for a set number of times. Wait pauses the next instruction. The shape with an opening holds blocks inside it.",
-    "duration": 14.763,
-    "sha256": "0354ffa47b5f56f869a3f3ff33889cb6b66a1e3d964a50ee36c64d49743c0037",
+    "transcript": "Control helps decide how your instructions run. The amber Control blocks can repeat a group of instructions, wait before the next instruction, or make a choice. You don't want to copy the same dance step ten times, do you? Put it inside a repeat block instead. The C shape holds the instructions. Repeat three, with move thirty steps inside, means Scratch moves thirty steps, then thirty more, then thirty more. That's ninety steps altogether. Wait one second pauses this script for one second, then the next instruction runs. It does not stop the whole project. Try changing the repeat number and the waiting time.",
+    "duration": 38.88,
+    "sha256": "0ecd63f870a2950f264484b92491f3a07c2da6e5a0c98f4af65135fc01e63633",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "sensing": {
-    "transcript": "Light blue Sensing blocks help a sprite notice its world. The touching mouse pointer block reports true when the pointer touches the sprite and false when it does not. Key pressed also reports true or false. These blocks answer a question; they do not move the sprite by themselves.",
-    "duration": 17.301,
-    "sha256": "bce54dcd80aa3839265963c809abe6da9c6301a98563f344e36b7e6ea8abf792",
+    "transcript": "Sensing means noticing what's happening around you. The light-blue Sensing blocks help a character notice its world. A sprite can tell whether it touches another character, whether the mouse pointer touches it, or whether a key is being held. Imagine navigating a maze. Your character needs a way to notice a wall before you tell it what to do. The real block touching mouse pointer asks a question. When the pointer touches the cat, the answer is true. When it leaves the cat, the answer is false. This pointed shape reports yes or no; it doesn't move the cat by itself. Try touching the cat and holding the Space key.",
+    "duration": 38.136,
+    "sha256": "206156fc5ead8bc0f2b51b9ece03ab6346456348158495f65ebf3dba3b497cfd",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "operators": {
-    "transcript": "Green Operators blocks do math, compare things, or combine words. An oval operator returns a number or text. A pointed comparison returns true or false. You can put an operator inside another block's input, such as a Looks say block.",
-    "duration": 16.107,
-    "sha256": "dcf3a185c63dba7984607fd688a1789ef4d87be3387b285a27709b193f922ee4",
+    "transcript": "Operators are little helpers that work things out for you. Green blocks can add numbers, compare values, join words, and even pick a random number. Use them to work out the score in a game or choose a different result each time a character moves. Here is a real oval block: three plus four. It reports seven. The oval fits into the input of another block. Put three plus four inside a purple say block, and the cat displays seven. A pointed comparison reports true or false instead. Pick random one to six chooses a number including either endpoint, like rolling a die. Change the numbers and watch the result.",
+    "duration": 39.648,
+    "sha256": "a7da19e3a7a986fe17477098711850819df2eed4a2cdd18e0c0d2959d3f8ddf2",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "variables": {
-    "transcript": "Orange Variables blocks store information with a name. Think of a variable as a little box that holds a value. Set score to zero empties the old score and writes zero. Change score by one adds one to the value already stored. A reporter lets you use the stored number elsewhere.",
-    "duration": 17.877,
-    "sha256": "8944df5aac9d1e6735fda9bd9bd10d9ca20fbb8c9999f1b7a41b50ad590a4471",
+    "transcript": "A variable is like a little memory box with a name on it. The orange Variables blocks save information, so that Scratch can remember something while your program runs. Make a box called score, and Scratch can remember how many points you earned in a game. Set score to zero is a real block. It replaces the old number with zero when the game begins. Change score by one adds one to whatever is already in the box. If score was two, it becomes three. The little score oval lets another block read the saved value, and the monitor on the stage shows it. Try setting the score, then changing it a few times.",
+    "duration": 37.704,
+    "sha256": "f1badcb16b5ed3c7e7411db4fe04d3b1e6c352c850b7a7b2726afb2f18363668",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   },
   "my": {
-    "transcript": "Rose My Blocks lets you make a named instruction of your own. Define tells Scratch what the new block means. When you call your named block, Scratch follows that definition. You can call it many times instead of copying the same steps.",
-    "duration": 14.123,
-    "sha256": "57cd5d671a906f7b57dbd77b92a3c45a17def9d858ca1445a31caab35a65f09c",
+    "transcript": "My Blocks lets you make a block of your own. These rose-colored blocks are for reusable instructions. Think of a recipe that tells you exactly how to make a dance: move forward, then turn. Instead of copying those instructions all over your project, click Make a Block in Scratch and give your recipe a name, like little dance. Define little dance tells Scratch what that name means. Defining it is not the same as running it. Put the move and turn instructions underneath the definition. Now call the little dance block to perform the recipe. Call it twice, and both calls use the same definition. Change one step in the recipe, and both calls change. Try it below.",
+    "duration": 41.424,
+    "sha256": "5c727d84e8c5101e0e29ec3d67b364937c93bef6865928bd30f97457a47dd512",
     "voice": "Kokoro af_heart",
     "speed": 0.95
   }
