@@ -1,0 +1,11 @@
+/* Shared Grade 3 portal navigation roles. Only these opt-in classes are styled. */
+.sj-home-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;min-width:0;margin-left:auto}
+a.sj-clickable-brand{color:inherit;text-decoration:none}
+a.sj-parent-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;min-height:36px;padding:5px 9px;text-decoration:none;border:1px solid var(--edge,var(--line,#c4d2e5));border-radius:8px;background:var(--panel,#fff);color:var(--fg,var(--ink,#1854c5));font:600 14px/1.3 Arial,Helvetica,sans-serif}
+a.sj-global-home{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;box-sizing:border-box!important;padding:0!important;border:1px solid var(--edge,var(--line,#c4d2e5))!important;border-radius:8px!important;background:var(--panel,#fff)!important;color:var(--fg,var(--ink,#172033))!important;text-decoration:none!important;margin-left:auto}
+a.sj-global-home svg{display:block;flex:none;width:20px;height:20px}
+a.sj-global-home:hover,a.sj-parent-link:hover{border-color:#2563eb!important}
+a:is(.sj-global-home,.sj-parent-link,.sj-clickable-brand):focus-visible{outline:2px solid #2563eb!important;outline-offset:2px}
+@media(max-width:640px){.sj-home-actions{gap:5px}.sj-home-actions .sj-parent-link{padding-inline:6px}}
+
+.sj-brand-icon{display:block;flex:0 0 auto;width:42px;height:42px;border-radius:9px}

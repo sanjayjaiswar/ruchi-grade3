@@ -1,12 +1,12 @@
 <main class="iready-page">
   <header class="iready-header">
-    <div class="brand-lockup">
+    <a class="brand-lockup sj-clickable-brand" routerLink="/ruchika/grade3/iready" aria-label="i-Ready Math home">
       <span class="brand-mark" aria-hidden="true">iR</span>
       <div>
         <strong>Ruchika Grade 3 · i-Ready Math</strong>
         <small>Current mathematics workspace</small>
       </div>
-    </div>
+    </a>
     <nav class="iready-tabs" aria-label="i-Ready Math sections">
       <a
         *ngFor="let tab of tabs"
@@ -16,12 +16,7 @@
         {{ tab.label }}
       </a>
     </nav>
-    <a class="portal-return" routerLink="/ruchika/grade3" aria-label="Return to Grade 3 portal">
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-        <path d="M3.5 10.8 12 3.9l8.5 6.9v8.3a1 1 0 0 1-1 1h-5.1v-5.7H9.6v5.7H4.5a1 1 0 0 1-1-1z"></path>
-      </svg>
-      <span class="portal-return-label">Grade 3</span>
-    </a>
+    <div class="sj-home-actions"><a class="sj-parent-link" routerLink="/ruchika/grade3" aria-label="Grade 3 subjects">Grade 3</a><a class="sj-global-home" href="https://sanjay.edzilla.chatgpt.site/" aria-label="Sanjay Home" title="Sanjay Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div>
   </header>
 
   <div class="iready-content">

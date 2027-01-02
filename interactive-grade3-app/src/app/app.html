@@ -1,18 +1,8 @@
 <div class="app-shell" [class.drawer-is-collapsed]="drawerCollapsed" [class.subject-chrome]="subjectChrome">
   <header *ngIf="!subjectChrome" class="topbar">
     <div class="topbar-left">
-      <button
-        class="drawer-toggle"
-        type="button"
-        (click)="toggleDrawer()"
-        [attr.aria-expanded]="!drawerCollapsed"
-        aria-label="Toggle curriculum drawer">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
       <a class="brand" routerLink="/ruchika-grade3" aria-label="Ruchika Grade 3 Maths home">
-        <span class="brand-mark">3</span>
+        <img class="sj-brand-icon" src="/favicon.svg" alt="" width="42" height="42" />
         <span>
           <strong>Ruchika Grade 3 Maths</strong>
           <small>Eureka-aligned interactive lessons</small>
@@ -72,29 +62,17 @@
         </label>
         <button type="submit">Search</button>
       </form>
-      <a
-        class="portal-home-link"
-        routerLink="/ruchika/grade3"
-        aria-label="All subjects"
-        title="All subjects">
-        <span class="portal-home-icon" aria-hidden="true">R</span>
-      </a>
+      <div class="sj-home-actions"><a class="sj-parent-link" routerLink="/ruchika/grade3" aria-label="Grade 3 subjects">Grade 3</a><a class="sj-global-home" href="https://sanjay.edzilla.chatgpt.site/" aria-label="Sanjay Home" title="Sanjay Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div>
     </div>
   </header>
 
   <div class="app-layout">
     <aside *ngIf="!subjectChrome" class="curriculum-drawer" aria-label="Curriculum navigation">
       <div class="drawer-header">
-        <a class="drawer-home" routerLink="/ruchika-grade3" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-          <span class="brand-mark">3</span>
-          <span class="drawer-label">
-            <strong>Home</strong>
-            <small>Year path</small>
-          </span>
-        </a>
+        <strong class="drawer-heading">Curriculum</strong>
+        <button class="drawer-toggle" type="button" (click)="toggleDrawer()" [attr.aria-expanded]="!drawerCollapsed" aria-controls="curriculum-modules" [attr.aria-label]="drawerCollapsed ? 'Expand curriculum menu' : 'Collapse curriculum menu'">{{ drawerCollapsed ? '+' : '−' }}</button>
       </div>
-
-      <nav class="drawer-nav" aria-label="Modules and lessons">
+      <nav [hidden]="drawerCollapsed" id="curriculum-modules" class="drawer-nav" aria-label="Modules and lessons">
         <a class="lesson-link" href="#backups" data-site-backups>Backups</a>
         <section
           class="module-nav-group"

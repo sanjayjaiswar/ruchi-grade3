@@ -267,3 +267,5 @@
     grid-row: 1 / span 2;
   }
 }
+
+.homework-nav { justify-content: space-between; gap: 10px; }

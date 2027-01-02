@@ -1,0 +1,36 @@
+/* Navigation layout contract: reserve a real column for parent + global Home.
+   :has scopes the adjustment to updated headers; other app layouts are untouched. */
+header.reading-header:has(> .sj-home-actions),
+header.reference-header:has(> .sj-home-actions) {
+  grid-template-columns: minmax(240px, 1fr) minmax(0, auto) auto;
+}
+header.reading-header:has(> .sj-home-actions) > nav,
+header.reference-header:has(> .sj-home-actions) > nav {
+  min-width: 0; overflow-x: auto; scrollbar-width: thin;
+}
+header.reference-header:has(> .sj-home-actions) .reference-brand strong {
+  white-space: normal;
+}
+header.homework-header:has(> .sj-home-actions) {
+  grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px;
+}
+@media (max-width: 960px) {
+  header.reading-header:has(> .sj-home-actions),
+  header.reference-header:has(> .sj-home-actions),
+  header.homework-header:has(> .sj-home-actions) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  header.reading-header:has(> .sj-home-actions) > nav,
+  header.reference-header:has(> .sj-home-actions) > nav {
+    grid-column: 1 / -1; grid-row: 2; justify-content: flex-start;
+  }
+  header:is(.reading-header,.reference-header,.homework-header):has(> .sj-home-actions) > .sj-home-actions {
+    grid-column: 2; grid-row: 1;
+  }
+  header.homework-header:has(> .sj-home-actions) > .back-link {
+    grid-column: 1; grid-row: 1;
+  }
+  header.homework-header:has(> .sj-home-actions) > div:not(.sj-home-actions) {
+    grid-column: 1 / -1;
+  }
+}

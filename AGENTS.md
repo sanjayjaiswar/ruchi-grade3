@@ -112,3 +112,7 @@ Read [the tutorial standard](docs/interactive-grade3/animation-tutorial-standard
 - Do not provide one-line plain-text commit messages for this repository. Commit-message output must follow the required wrapper and Markdown structure in `.agents/skills/commit-message-preparation/SKILL.md`, unless the skill blocks the message.
 - When the user wants to save work, provide only the skill-formatted commit message and let the user perform the commit unless they explicitly authorize commit execution in the current turn.
 - Before writing any commit message, review the actual changes being committed and do not guess or summarize from memory.
+
+## Portal navigation standard
+
+For navigation and branding changes, follow [the shared portal navigation contract](interactive-grade3-app/docs/portal-navigation-standard.md). Keep current-area brand, overarching Sanjay Home, and menu-group controls distinct; do not duplicate Home in sidebars.

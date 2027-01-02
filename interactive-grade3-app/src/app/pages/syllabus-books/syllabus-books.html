@@ -14,9 +14,7 @@
       <a routerLink="/ruchika/grade3/syllabus-books/sources" [class.active]="pageKind === 'sources'" [attr.aria-current]="pageKind === 'sources' ? 'page' : null">Sources</a>
     </nav>
 
-    <a class="portal-link" routerLink="/ruchika/grade3" aria-label="Grade 3 home" title="All Grade 3 learning areas">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2v8.3a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5z" /></svg>
-    </a>
+    <div class="sj-home-actions"><a class="sj-parent-link" routerLink="/ruchika/grade3" aria-label="Grade 3 subjects">Grade 3</a><a class="sj-global-home" href="https://sanjay.edzilla.chatgpt.site/" aria-label="Sanjay Home" title="Sanjay Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div>
   </header>
 
   <section *ngIf="pageKind === 'overview'" class="reference-content">

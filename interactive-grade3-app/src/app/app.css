@@ -714,3 +714,19 @@
 /* Social Studies and Spelling own their navigation before lazy loading. */
 .app-shell.subject-chrome .app-layout { display: block; }
 .app-shell.subject-chrome .app-content { width: 100%; padding: 0; min-width: 0; }
+
+/* Navigation roles: brand in topbar; expand/collapse alongside Curriculum. */
+.drawer-is-collapsed .app-layout { grid-template-columns: 48px minmax(0,1fr); }
+.drawer-is-collapsed .curriculum-drawer { display: block; min-height: 0; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px; }
+.drawer-header .drawer-toggle { flex: 0 0 auto; width: 34px; height: 34px; font-size: 21px; font-weight: 700; line-height: 1; }
+.drawer-header .drawer-toggle:focus-visible { outline: 2px solid var(--google-blue); outline-offset: 2px; }
+.drawer-is-collapsed .drawer-header { justify-content: center; padding: 6px; }
+.drawer-is-collapsed .drawer-heading { display: none; }
+@media (max-width: 920px) {
+  .drawer-is-collapsed .app-layout { grid-template-columns: 1fr; }
+  .drawer-is-collapsed .drawer-header { justify-content: space-between; }
+  .drawer-is-collapsed .drawer-heading { display: block; }
+}
+
+.drawer-nav[hidden] { display: none; }
