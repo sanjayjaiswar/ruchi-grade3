@@ -31,7 +31,7 @@ function refreshTypography(){paintTypography();mounted?.onTypographyChange?.(get
 function getPreferences(){return {...prefs}}
 function setTypography(patch){Object.assign(prefs,patch);save();refreshTypography();syncFields()}
 function syncFields(){if(!mounted)return;for(const [k,v] of Object.entries(mounted.fields))v.value=String(prefs[k]);}
-function setVolume(v){prefs.volume=clamp(Number(v)||0,0,1);if(prefs.volume>0)prefs.lastVolume=prefs.volume;save();paintVolume()}
+function setVolume(v){prefs.volume=clamp(Number(v)||0,0,1);if(prefs.volume>0)prefs.lastVolume=prefs.volume;if(mounted?.volumeOnly){try{const prior=JSON.parse(localStorage.getItem(STORAGE)||'{}');localStorage.setItem(STORAGE,JSON.stringify({...prior,volume:prefs.volume,lastVolume:prefs.lastVolume}));}catch{}}else save();paintVolume()}
 function paintVolume(){
  if(!mounted?.volume?.available)return;
  const {range,mute,indicator}=mounted;
@@ -71,5 +71,14 @@ function mount({toolbar,transport,volume,onTypographyChange,managedTypography=fa
  let pending;window.addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(refreshTypography,120)});
  document.addEventListener('fullscreenchange',()=>requestAnimationFrame(refreshTypography));
 }
-window.SJPlayerPreferences={mount,attachTransport,font,getPreferences,refreshTypography,setVolume};
+// Opt-in for a player that needs only the same transport audio control, without
+// mounting the appearance settings, changing its typography, or replacing its theme.
+function mountVolumeOnly({transport,volume}={}){
+ if(mounted)return;
+ if(typeof transport==='string')transport=document.querySelector(transport);
+ if(!transport||!volume?.available)return;
+ mounted={transport,volume,volumeOnly:true,managedTypography:true,fields:{},...addVolume(transport,volume)};
+ paintVolume();
+}
+window.SJPlayerPreferences={mount,mountVolumeOnly,attachTransport,font,getPreferences,refreshTypography,setVolume};
 })();

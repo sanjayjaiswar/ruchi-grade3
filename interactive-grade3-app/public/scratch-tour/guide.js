@@ -84,6 +84,68 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),esc=s=>String(s).replace(/[&<>"']
 // One prerecorded human-sounding neural voice track per real scene. The media clock,
 // not a synthetic animation timer, controls the camera, scene duration, and transport.
 const narration=new Audio(),guideRecordings=createRecordingCache();narration.preload='metadata';narration.preservesPitch=true;
+const ccStorage='scratch-guide-cc-v1';
+let captionsOn=true,transcriptScene=-1;
+try{captionsOn=localStorage.getItem(ccStorage)!=='off';}catch{}
+// Use the already measured recording intervals and exact spoken strings. The
+// existing instructional reveal boundary is reused inside the second segment
+// when it contains a question and answer; it is not a word-level timestamp.
+function narrationCues(scene){
+ const a=scene.audio;if(!a)return [];
+ const cues=[{start:0,end:a.firstDuration,text:a.first}];
+ if(scene.kind==='build'){cues.push({start:a.secondStart,end:a.duration,text:a.second});return cues;}
+ const revealAt=Math.min(a.duration*.91,a.secondStart+(a.duration-a.secondStart)*.55);
+ const spokenPrompt=String(scene.prompt??'').replaceAll('×','times').trim(),second=String(a.second??'');
+ if(spokenPrompt&&second.startsWith(spokenPrompt)){
+  const question=second.slice(0,spokenPrompt.length).trim(),answer=second.slice(spokenPrompt.length).trim();
+  if(question)cues.push({start:a.secondStart,end:revealAt,text:question});
+  if(answer)cues.push({start:revealAt,end:a.duration,text:answer});
+ }else if(second){
+  // Fail safe: an unmatched future question never reveals its answer early.
+  cues.push({start:revealAt,end:a.duration,text:second});
+ }
+ return cues;
+}
+let captionScene=-1,captionCues=[];
+function renderNarrationCaption(){
+ const strip=$('guideCaption');
+ if(captionScene!==index){captionScene=index;captionCues=narrationCues(sc());}
+ const cue=captionCues.find(c=>time>=c.start&&time<c.end);
+ const text=cue?.text??'';
+ if(strip.textContent!==text)strip.textContent=text;
+ strip.hidden=!captionsOn||!sc().audio;
+ $('cc').setAttribute('aria-pressed',String(captionsOn));
+}
+function renderGuideTranscript(){
+ const panel=$('guideTranscript');if(panel.hidden)return;
+ const s=sc(),a=s.audio;
+ if(transcriptScene!==index){
+  transcriptScene=index;$('guideTranscriptTitle').textContent=s.title;
+  $('guideTranscriptNote').hidden=!a||s.kind==='build';
+  const rows=$('guideTranscriptRows');rows.replaceChildren();
+  if(!a){rows.append(el('p','Narration unavailable.'));return;}
+  for(const [offset,text] of [[0,a.first],[a.secondStart,a.second]]){
+   const button=el('button','');button.type='button';button.className='guide-transcript-row';button.dataset.offset=String(offset);
+   const stamp=el('b',fmt(starts[index]+offset-starts[range().first]));const line=el('span',text);
+   button.append(stamp,line);button.addEventListener('click',()=>jump(index,offset,playing));rows.append(button);
+  }
+ }
+ for(const row of $('guideTranscriptRows').querySelectorAll('button[data-offset]')){
+  const active=!!a&&(Number(row.dataset.offset)===0?time<a.firstDuration:time>=a.secondStart&&time<a.duration);
+  if(row.getAttribute('aria-current')!==String(active))row.setAttribute('aria-current',String(active));
+ }
+}
+function setGuideTranscript(open,restoreFocus=false){
+ $('guideTranscript').hidden=!open;$('transcript').setAttribute('aria-expanded',String(open));
+ if(open){transcriptScene=-1;renderGuideTranscript();}
+ else if(restoreFocus)$('transcript').focus();
+}
+$('cc').addEventListener('click',()=>{captionsOn=!captionsOn;try{localStorage.setItem(ccStorage,captionsOn?'on':'off');}catch{}renderNarrationCaption();});
+$('transcript').addEventListener('click',()=>setGuideTranscript($('guideTranscript').hidden));
+$('guideTranscriptClose').addEventListener('click',()=>setGuideTranscript(false,true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guideTranscript').hidden){e.preventDefault();e.stopImmediatePropagation();setGuideTranscript(false,true);}},true);
+window.SJPlayerPreferences.mountVolumeOnly({transport:'.control-row',volume:{available:true,apply:v=>{narration.volume=v;narration.muted=v===0;}}});
+
 let voiceIndex=-1,voiceLoadedIndex=-1,voicePendingSeek=null,voicePendingPlay=false,voiceToken=0,voiceLoadToken=0,voiceReadyPromise=Promise.resolve(false),voiceError=false;
 function voiceStatus(message){$('guideVoiceStatus').textContent=message;}
 function applyVoiceSeek(){if(voicePendingSeek===null||voiceLoadedIndex!==voiceIndex||narration.readyState<1)return;try{narration.currentTime=Math.min(voicePendingSeek,Number.isFinite(narration.duration)?narration.duration:sc().duration);voicePendingSeek=null;}catch{}}
@@ -220,6 +282,7 @@ function render(){
  if(s.kind==='build'){sendFrame()}else{const content=visual(s,Math.floor(time*20)/20);if($('demo').innerHTML!==content)$('demo').innerHTML=content;}
  const r=range(),start=starts[r.first],end=starts[r.last]+plan[r.last].duration;let now=starts[index]+time-start;
  $('seek').value=Math.round(now/(end-start)*1000);$('clock').textContent=fmt(now)+' / '+fmt(end-start);$('play').textContent=playing?'Ⅱ':'▶';$('play').setAttribute('aria-label',playing?'Pause':'Play');$('prev').disabled=index===r.first;$('next').disabled=index===r.last;$('speed').textContent=speed+'×';$('auto').setAttribute('aria-pressed',String(auto));$('scope').textContent='All';
+ renderNarrationCaption();renderGuideTranscript();
 }
 function jump(i,offset=0,start=false){index=clamp(i,0,plan.length-1);time=clamp(offset,0,sc().duration);lastScene=-1;playing=start;last=0;replay=false;const ready=loadVoice(index,time);if(!ready)playing=false;else voiceStatus(start?'Preparing narration…':time?'Paused':'Press play for narration');render();if(playing)beginVoice();}
 function tick(ts){last=ts;if(playing){if(sc().kind==='build'&&!embedReady){if(!narration.paused)narration.pause();if(performance.now()-embedStart>12000&&!embedError){embedError=true;const b=el('button','Retry animation');b.onclick=()=>{embedStart=performance.now();embedError=false;$('buildLoading').textContent='Preparing the Scratch workspace…';$('buildFrame').src=$('buildFrame').dataset.src};$('buildLoading').replaceChildren(el('span','The example is still loading.'),b)}render();requestAnimationFrame(tick);return;}if(voiceLoadedIndex===index&&voicePendingSeek===null&&Number.isFinite(narration.currentTime))time=clamp(narration.currentTime,0,sc().duration);if(voiceLoadedIndex===index&&narration.ended)finishVoice();else if(narration.paused&&!voicePendingPlay&&!voiceError)beginVoice();}render();requestAnimationFrame(tick)}
