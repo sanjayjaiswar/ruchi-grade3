@@ -9,3 +9,5 @@
 - Grade 3’s education/book icon is the existing favicon and its root brand asset. Standalone tours also declare that favicon; existing in-tour mascots and distinctive subject icons remain intact.
 
 The Reading, Classroom Books & Syllabus, and Homework header layouts explicitly reserve intrinsic width for the right home destination so the icon remains visible rather than being clipped or moved under the title.
+
+- Standalone animated tutorial and tour launch links (including Scratch’s redirect entry, Math Fundamentals and links to a separate complete lesson tour) open in a new tab with `target="_blank" rel="noopener noreferrer"`. Ordinary reader routes, active tour navigation, embedded animation and scene/transport controls stay in their current view.
